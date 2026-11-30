@@ -54,7 +54,7 @@ Notice, though, what the workflow assumes: **you**. You send the prompts. You co
 
 The Swain Office starts from the opposite question: what if you *don't* sit there?
 
-It's a local-first Electron app that turns the same agent CLIs — Claude Code, Codex, Antigravity, OpenCode, Crush, pi.dev, and GitHub Copilot CLI — into a **coordinated office**. Each agent is a real CLI process in its own pseudo-terminal and isolated worktree (same isolation idea as Orca — we've written about [how worktrees and the hive fit together](/blog/claude-code-git-worktrees-vs-hive/)), visualized as an affectionate parody of The Office cast on a pixel-art floor. The differences stack up above that:
+It's a local-first Electron app that turns the same agent CLIs — Claude Code, Codex, Antigravity, OpenCode, Crush, pi.dev, and GitHub Copilot CLI — into a **coordinated office**. Each agent is a real CLI process in its own pseudo-terminal and isolated worktree (same isolation idea as Orca — we've written about [how worktrees and the hive fit together](/blog/claude-code-git-worktrees-vs-hive/)), visualized as an office of AI agents metaphor cast on a pixel-art floor. The differences stack up above that:
 
 - A **GOD orchestrator** ("Michael") is the one agent you talk to. It routes tasks between workers, adjudicates their messages, resolves routine questions itself, and escalates only critical items to you. ([How the GOD orchestrator works.](/blog/how-the-god-orchestrator-works/))
 - Agents share **long-term memory** — markdown-first, with a semantic recall index — so what one agent learns, the office remembers across sessions.

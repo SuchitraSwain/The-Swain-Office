@@ -99,7 +99,7 @@ This is the one people don't believe until they see it. When agents are mid-turn
 
 ### 🏢 yes, it really looks like *The Office*
 
-The whole point of a floor is that you can *watch* it. Every agent is a real terminal under the hood — `claude`, `agy`, or `codex` — rendered as a little pixel coworker doing its thing. The cast is an affectionate *Office* parody (Michael runs the floor; the rest of the gang fills the desks), they take coffee breaks when idle, and you can see at a glance who's working, who's thinking, and who's stuck. It's genuinely fun to leave running on a second monitor. Identity theft is not a joke, Jim.
+The whole point of a floor is that you can *watch* it. Every agent is a real terminal under the hood — `claude`, `agy`, or `codex` — rendered as a little pixel coworker doing its thing. The cast is an affectionate *Office* parody (Morgan runs the floor; the rest of the cast fills the desks), they take coffee breaks when idle, and you can see at a glance who's working, who's thinking, and who's stuck. It's genuinely fun to leave running on a second monitor. 
 
 {% img "note-2" %}
 

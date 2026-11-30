@@ -66,5 +66,4 @@ auto-spawns — a human reviews the final command and clicks spawn.
 
 ## License
 
-MIT. Not affiliated with NBC's *The Office*, Dunder Mifflin, or (yet) The Swain Office
-project — the integration PR lives in [`../app-pr`](../app-pr).
+MIT. ./app-pr`](../app-pr).

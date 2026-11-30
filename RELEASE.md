@@ -373,4 +373,4 @@ Full notes in the [CHANGELOG](https://github.com/SuchitraSwain/The-Swain-Office/
 [Issues](https://github.com/SuchitraSwain/The-Swain-Office/issues) ·
 [Contribute](https://github.com/SuchitraSwain/The-Swain-Office/blob/main/CONTRIBUTING.md)
 
-MIT-licensed. An affectionate parody — not affiliated with NBC's *The Office* or Dunder Mifflin.
+MIT-licensed. Third-party names and logos belong to their owners.

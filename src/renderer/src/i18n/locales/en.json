@@ -758,16 +758,16 @@
       "I was JUST about to do exactly that!",
       "love the tie today, {{godName}}",
       "working hard, boss! 💪",
-      "best boss ever. genuinely."
+      "best lead on the floor. genuinely."
     ],
     "gossip": [
       "has he ever actually written code?",
       "another 'quick sync' that took an hour…",
-      "'world's best boss' — he bought that mug himself",
+      "'keeps the board moving' — and owns the mug",
       "he pinned MY task as his idea",
-      "the cigar smell, honestly…",
+      "the coffee smell, honestly…",
       "he watered the plant. ONE plant. his own.",
-      "did you hear him? 'I DECLARE… a break'"
+      "did you hear him? 'I CALL… a break'"
     ],
     "cheer": [
       "done! ✔",
@@ -1486,14 +1486,14 @@
   },
   "stage": {
     "title": "STAGE",
-    "lead": "The crazy floor shows. Dundies, fire drills, the camera tour, the Annex, and Schrute Farms — all next to {{godName}}.",
-    "schruteTitle": "Schrute Farms Mode",
-    "schruteLead": "Dwight's rules: every plan needs a written threat model and a rollback before merge. Conference and dispatch briefs pick this up when it is on.",
-    "schruteOn": "Schrute Farms ON",
-    "schruteOff": "Schrute Farms OFF",
+    "lead": "The crazy floor shows. Dundies, fire drills, the camera tour, the Annex, and Strict Mode — all next to {{godName}}.",
+    "schruteTitle": "Strict Mode",
+    "schruteLead": "Strict rules: every plan needs a written threat model and a rollback before merge. Conference and dispatch briefs pick this up when it is on.",
+    "schruteOn": "Strict Mode ON",
+    "schruteOff": "Strict Mode OFF",
     "schruteOnHint": "Threat model + rollback required on new work.",
     "schruteOffHint": "Normal floor rules.",
-    "schruteBrief": "SCHRUTE FARMS MODE IS ON. For every concrete step: (1) write a short threat model (what can go wrong), (2) write a rollback (how to undo), (3) do not mark done until both are on the card.",
+    "schruteBrief": "STRICT MODE IS ON. For every concrete step: (1) write a short threat model (what can go wrong), (2) write a rollback (how to undo), (3) do not mark done until both are on the card.",
     "dundieTitle": "The Dundie Awards",
     "dundieLead": "Hand out the night's Dundies from live floor stats — tokens, stalls, finishes, blockers, inbox pile-ups.",
     "dundieHandOut": "hand out the Dundies",
@@ -1531,7 +1531,7 @@
     "drillGodBody": "Fire drill in progress. {{interim}} is interim. Stay held until All clear.",
     "drillClearSubject": "FIRE DRILL — all clear",
     "drillClearBody": "All clear. {{interim}} stands down. {{godName}} resumes the chair.",
-    "cameraTitle": "Dunder Mifflin Camera",
+    "cameraTitle": "Floor Camera",
     "cameraLead": "A live tour of every desk — status, last tool, tokens, quiet time. Standup as narration.",
     "cameraStart": "start tour",
     "cameraStop": "pause tour",

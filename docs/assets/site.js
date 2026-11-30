@@ -681,7 +681,7 @@
       clearTimeout(recT); recT = setTimeout(function () { disc.classList.remove('rec'); }, a === 'meeting' ? 6200 : 4200);
       if (a === 'screenshot') {
         var f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
-        show('<h6>' + S.glyph('screenshot', 14) + 'Screenshot to Ryan</h6><div class="shot"></div><div>Note: <b>The spacing on this card is off.</b></div><div style="margin-top:8px"><span class="st st-work"><i></i>Sent to your orchestrator</span></div>');
+        show('<h6>' + S.glyph('screenshot', 14) + 'Screenshot to Remy</h6><div class="shot"></div><div>Note: <b>The spacing on this card is off.</b></div><div style="margin-top:8px"><span class="st st-work"><i></i>Sent to your orchestrator</span></div>');
       } else if (a === 'meeting') {
         show('<h6>' + S.glyph('video', 14) + 'Recording meeting</h6>' + wave() + '<div id="tr" style="display:grid;gap:4px"></div>', 6200);
         var lines = ['<b>Remy:</b> Themes ship first.', '<b>Piper:</b> Gallery by Thursday.', '<b>Kira:</b> I will tell the customers.'], tr = $('#tr');

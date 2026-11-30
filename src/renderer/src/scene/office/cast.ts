@@ -24,21 +24,21 @@ export interface CastMember {
 
 /** Selectable roster, in display order. */
 export const OFFICE_CAST: CastMember[] = [
-  { name: 'michael',  displayName: 'Michael',  shirt: '#6a5e4e', blurb: "World's best boss" },
-  { name: 'jim',      displayName: 'Jim',      shirt: '#5f8aaa', blurb: 'Salesman, prankster' },
-  { name: 'pam',      displayName: 'Pam',      shirt: '#7e8f6e', blurb: 'Receptionist, artist' },
-  { name: 'dwight',   displayName: 'Dwight',   shirt: '#c9a85a', blurb: 'Assistant (to the) RM' },
-  { name: 'kevin',    displayName: 'Kevin',    shirt: '#4f6f94', blurb: 'Accounting' },
-  { name: 'angela',   displayName: 'Angela',   shirt: '#7a7488', blurb: 'Head of accounting' },
-  { name: 'oscar',    displayName: 'Oscar',    shirt: '#7a4b5c', blurb: 'Accountant' },
-  { name: 'stanley',  displayName: 'Stanley',  shirt: '#8a5a48', blurb: 'Sales, crossword' },
-  { name: 'phyllis',  displayName: 'Phyllis',  shirt: '#9a7a9e', blurb: 'Sales' },
-  { name: 'andy',     displayName: 'Andy',     shirt: '#6a8a62', blurb: 'Cornell, a cappella' },
-  { name: 'kelly',    displayName: 'Kelly',    shirt: '#c47a96', blurb: 'Customer service' },
-  { name: 'ryan',     displayName: 'Ryan',     shirt: '#3a3632', blurb: 'The temp' },
-  { name: 'toby',     displayName: 'Toby',     shirt: '#8a7c56', blurb: 'Human resources' },
-  { name: 'creed',    displayName: 'Creed',    shirt: '#6a6e4e', blurb: 'Quality assurance' },
-  { name: 'meredith', displayName: 'Meredith', shirt: '#a85a50', blurb: 'Supplier relations' },
+  { name: 'michael',  displayName: 'Morgan',   shirt: '#6a5e4e', blurb: 'Keeps the board moving' },
+  { name: 'jim',      displayName: 'Jules',    shirt: '#5f8aaa', blurb: 'Account executive' },
+  { name: 'pam',      displayName: 'Piper',    shirt: '#7e8f6e', blurb: 'Product designer' },
+  { name: 'dwight',   displayName: 'Drake',    shirt: '#c9a85a', blurb: 'Sales development' },
+  { name: 'kevin',    displayName: 'Kai',      shirt: '#4f6f94', blurb: 'QA engineer' },
+  { name: 'angela',   displayName: 'Avery',    shirt: '#7a7488', blurb: 'Bookkeeper' },
+  { name: 'oscar',    displayName: 'Omar',     shirt: '#7a4b5c', blurb: 'Research analyst' },
+  { name: 'stanley',  displayName: 'Sam',      shirt: '#8a5a48', blurb: 'Operations' },
+  { name: 'phyllis',  displayName: 'Paige',    shirt: '#9a7a9e', blurb: 'Social media' },
+  { name: 'andy',     displayName: 'Arlo',     shirt: '#6a8a62', blurb: 'Growth marketer' },
+  { name: 'kelly',    displayName: 'Kira',     shirt: '#c47a96', blurb: 'Customer support' },
+  { name: 'ryan',     displayName: 'Remy',     shirt: '#3a3632', blurb: 'Orchestrator' },
+  { name: 'toby',     displayName: 'Tess',     shirt: '#8a7c56', blurb: 'HR and recruiting' },
+  { name: 'creed',    displayName: 'Cole',     shirt: '#6a6e4e', blurb: 'Security engineer' },
+  { name: 'meredith', displayName: 'Mira',     shirt: '#a85a50', blurb: 'Community manager' },
 ];
 
 export const CAST_BY_NAME: Record<OfficeCharacterName, CastMember> =

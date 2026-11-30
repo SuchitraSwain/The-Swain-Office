@@ -162,6 +162,5 @@ swarm is leaner because it stops paying frontier prices for routine work, and it
 specialization and delegation beat undifferentiated horsepower. Don't buy more of the best agent. Build a
 team out of the right ones.
 
-Want to run a swarm that routes by capability instead of brute-forcing with clones? [Download Munder
-Difflin](https://the-swain-office.vercel.app/#install) — a local, 24/7 virtual office of AI agents. It's free and open
+Want to run a swarm that routes by capability instead of brute-forcing with clones? [Download The Swain Office](https://the-swain-office.vercel.app/#install) — a local, 24/7 virtual office of AI agents. It's free and open
 source.

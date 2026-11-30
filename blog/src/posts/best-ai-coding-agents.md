@@ -73,7 +73,7 @@ dedicated app, it's the benchmark. Our [Claude Code vs Cursor](/blog/claude-code
 your API keys or free local models via Ollama), and per 2026 roundups
 [its CLI 2.0 added parallel terminal agents](https://www.morphllm.com/best-ai-coding-agents-2026). Best
 if you want a Cursor-like agent inside VS Code without a subscription. (We compare it directly in
-[Cline vs The Swain Office](/blog/cline-vs-munder-difflin/).)
+[Cline vs The Swain Office](/blog/cline-vs-the-swain-office/).)
 
 **Aider** — the open-source, git-native **CLI** agent: free, you pay only model API costs, auto-commits
 as it works. Best for terminal-centric, version-control-disciplined workflows. Check its pulse first, though: its last release shipped in February 2026, and [Aider vs Claude Code](/blog/aider-vs-claude-code/) has the details.
@@ -113,8 +113,8 @@ enough. If that's your need specifically with Claude Code, the
 - **You want a coordinated *team* of agents, local and private** → a multi-agent hive.
 
 For a structured rubric across all of these, see [how to choose a multi-agent tool](/blog/how-to-choose-a-multi-agent-tool/);
-for two head-to-heads, [Cline vs](/blog/cline-vs-munder-difflin/) and
-[Claude Squad vs The Swain Office](/blog/claude-squad-vs-munder-difflin/). Choosing between two terminal agents? [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/) compares them head to head.
+for two head-to-heads, [Cline vs](/blog/cline-vs-the-swain-office/) and
+[Claude Squad vs The Swain Office](/blog/claude-squad-vs-the-swain-office/). Choosing between two terminal agents? [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/) compares them head to head.
 
 ## The bottom line
 

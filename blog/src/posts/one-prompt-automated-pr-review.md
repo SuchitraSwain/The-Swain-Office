@@ -6,7 +6,7 @@ category: story
 categoryLabel: Story
 type: Non-technical
 primaryKeyword: "automated pr review"
-secondaryKeywords: ["github pr automation", "scheduled agent missions", "munder difflin dogfood"]
+secondaryKeywords: ["github pr automation", "scheduled agent missions", "The Swain Office dogfood"]
 tags: ["Story", "Automation", "Orchestration", "Open Source"]
 author:
   name: Suchitra Swain

@@ -5,7 +5,7 @@ date: 2026-08-19
 category: story
 categoryLabel: Story
 type: Non-technical
-primaryKeyword: "munder difflin product hunt"
+primaryKeyword: "The Swain Office product hunt"
 secondaryKeywords: ["product hunt launch retrospective", "product of the day", "ai agent harness launch", "launching a dev tool on product hunt"]
 tags: ["Story", "Launch", "Product Hunt", "Open Source"]
 author:
@@ -65,7 +65,7 @@ who uses it at work, and someone asking whether a hive could build a company's t
 system end to end.
 
 Few people, serious questions. The exact opposite of [our Reddit
-launch](/blog/what-reddit-told-us-about-munder-difflin/), which was a stadium.
+launch](/blog/what-reddit-told-us-about-the-swain-office/), which was a stadium.
 
 ## The two pieces of feedback that mattered
 
@@ -101,4 +101,4 @@ evaluators asked — about trust, about unattended runs, about
 and getting them this early is a gift.
 
 Would we launch there again? Yes — but as one channel in a week, not the week itself. The stadium
-was elsewhere, and that's [the next post](/blog/what-reddit-told-us-about-munder-difflin/).
+was elsewhere, and that's [the next post](/blog/what-reddit-told-us-about-the-swain-office/).

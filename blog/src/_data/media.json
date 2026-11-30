@@ -625,24 +625,24 @@
     },
     "youtube": []
   },
-  "claude-squad-vs-munder-difflin": {
+  "claude-squad-vs-the-swain-office": {
     "title": "Claude Squad vs The Swain Office: Which Should You Use?",
     "category": "comparisons",
     "hero": {
-      "file": "assets/media/claude-squad-vs-munder-difflin/hero.png",
+      "file": "assets/media/claude-squad-vs-the-swain-office/hero.png",
       "alt": "Illustration: Claude Squad vs The Swain Office: Which Should You Use?",
       "prompt": "Hero image for a blog post titled \"Claude Squad vs The Swain Office: Which Should You Use?\". The post is about: Claude Squad vs The Swain Office: a lean terminal session manager against a memory-backed, orchestrated, visual hive. Feature table and an honest verdict.",
       "status": "ready"
     },
     "inline": {
       "note-1": {
-        "file": "assets/media/claude-squad-vs-munder-difflin/note-1.png",
+        "file": "assets/media/claude-squad-vs-the-swain-office/note-1.png",
         "alt": "Hand-drawn sketch from “Claude Squad vs The Swain Office: Which Should You Use?”",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
-        "file": "assets/media/claude-squad-vs-munder-difflin/note-2.png",
+        "file": "assets/media/claude-squad-vs-the-swain-office/note-2.png",
         "alt": "Hand-drawn sketch from “Claude Squad vs The Swain Office: Which Should You Use?”",
         "prompt": "",
         "status": "ready"
@@ -650,24 +650,24 @@
     },
     "youtube": []
   },
-  "cline-vs-munder-difflin": {
+  "cline-vs-the-swain-office": {
     "title": "Cline vs The Swain Office: In-Editor Agent or Local Hive?",
     "category": "comparisons",
     "hero": {
-      "file": "assets/media/cline-vs-munder-difflin/hero.png",
+      "file": "assets/media/cline-vs-the-swain-office/hero.png",
       "alt": "Illustration: Cline vs The Swain Office: In-Editor Agent or Local Hive?",
       "prompt": "Hero image for a blog post titled \"Cline vs The Swain Office: In-Editor Agent or Local Hive?\". The post is about: A fair comparison of Cline and The Swain Office — an in-editor BYOK coding agent vs a local multi-agent orchestration hive — and when to pick which.",
       "status": "ready"
     },
     "inline": {
       "note-1": {
-        "file": "assets/media/cline-vs-munder-difflin/note-1.png",
+        "file": "assets/media/cline-vs-the-swain-office/note-1.png",
         "alt": "Hand-drawn sketch from “Cline vs The Swain Office: In-Editor Agent or Local Hive?”",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
-        "file": "assets/media/cline-vs-munder-difflin/note-2.png",
+        "file": "assets/media/cline-vs-the-swain-office/note-2.png",
         "alt": "Hand-drawn sketch from “Cline vs The Swain Office: In-Editor Agent or Local Hive?”",
         "prompt": "",
         "status": "ready"
@@ -1000,24 +1000,24 @@
     },
     "youtube": []
   },
-  "does-the-june-2026-agent-sdk-change-affect-munder-difflin": {
+  "does-the-june-2026-agent-sdk-change-affect-the-swain-office": {
     "title": "Does the June 2026 Agent SDK Change Affect The Swain Office?",
     "category": "guides",
     "hero": {
-      "file": "assets/media/does-the-june-2026-agent-sdk-change-affect-munder-difflin/hero.png",
+      "file": "assets/media/does-the-june-2026-agent-sdk-change-affect-the-swain-office/hero.png",
       "alt": "Illustration: Does the June 2026 Agent SDK Change Affect The Swain Office?",
       "prompt": "Hero image for a blog post titled \"Does the June 2026 Agent SDK Change Affect The Swain Office?\". The post is about: From June 15, 2026 the Claude Agent SDK gets a separate credit. The Swain Office drives the native Claude Code CLI, so your hive runs on your plan as before.",
       "status": "ready"
     },
     "inline": {
       "note-1": {
-        "file": "assets/media/does-the-june-2026-agent-sdk-change-affect-munder-difflin/note-1.png",
+        "file": "assets/media/does-the-june-2026-agent-sdk-change-affect-the-swain-office/note-1.png",
         "alt": "Hand-drawn sketch from “Does the June 2026 Agent SDK Change Affect The Swain Office?”",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
-        "file": "assets/media/does-the-june-2026-agent-sdk-change-affect-munder-difflin/note-2.png",
+        "file": "assets/media/does-the-june-2026-agent-sdk-change-affect-the-swain-office/note-2.png",
         "alt": "Hand-drawn sketch from “Does the June 2026 Agent SDK Change Affect The Swain Office?”",
         "prompt": "",
         "status": "ready"
@@ -1500,108 +1500,108 @@
     },
     "youtube": []
   },
-  "how-to-install-and-use-munder-difflin": {
+  "how-to-install-and-use-the-swain-office": {
     "title": "How to Install and Use The Swain Office: A Beginner's Guide",
     "category": "guides",
     "hero": {
-      "file": "assets/media/how-to-install-and-use-munder-difflin/hero.png",
+      "file": "assets/media/how-to-install-and-use-the-swain-office/hero.png",
       "alt": "The first The Swain Office onboarding screen, asking whether you are technical or non-technical",
       "prompt": "",
       "status": "ready"
     },
     "inline": {
       "note-1": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/note-1.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/note-1.png",
         "alt": "Hand-drawn sketch from “How to Install and Use The Swain Office”",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/note-2.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/note-2.png",
         "alt": "Hand-drawn sketch from “How to Install and Use The Swain Office”",
         "prompt": "",
         "status": "ready"
       },
       "shot-terminal": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-terminal.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-terminal.png",
         "alt": "A macOS Terminal window showing claude --version and codex --version both returning version numbers",
         "prompt": "",
         "status": "ready"
       },
       "shot-download": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-download.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-download.png",
         "alt": "The Swain Office download page showing builds for macOS, Windows and Linux",
         "prompt": "",
         "status": "ready"
       },
       "shot-persona": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-persona.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-persona.png",
         "alt": "The first onboarding screen asking whether you are technical or non-technical",
         "prompt": "",
         "status": "ready"
       },
       "shot-welcome": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-welcome.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-welcome.png",
         "alt": "The onboarding screen introducing the office floor and its parts",
         "prompt": "",
         "status": "ready"
       },
       "shot-home": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-home.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-home.png",
         "alt": "The onboarding step for choosing an empty home folder for the app",
         "prompt": "",
         "status": "ready"
       },
       "shot-engine": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-engine.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-engine.png",
         "alt": "The onboarding step for naming your clone and picking its AI engine",
         "prompt": "",
         "status": "ready"
       },
       "shot-repos": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-repos.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-repos.png",
         "alt": "The onboarding step for adding a project folder",
         "prompt": "",
         "status": "ready"
       },
       "shot-permissions": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-permissions.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-permissions.png",
         "alt": "The onboarding step choosing how much agents can do on their own",
         "prompt": "",
         "status": "ready"
       },
       "shot-floor": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-floor.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-floor.png",
         "alt": "The Swain Office office floor on a fresh setup, with Michael the orchestrator at his desk and the Command Center panel on the right",
         "prompt": "",
         "status": "ready"
       },
       "shot-addagent": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-addagent.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-addagent.png",
         "alt": "The Add Agent panel showing the identity step, a name field, and a grid of selectable Office characters",
         "prompt": "",
         "status": "ready"
       },
       "shot-triggers": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-triggers.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-triggers.png",
         "alt": "The triggers tab showing schedules, context, webhooks and organisation",
         "prompt": "",
         "status": "ready"
       },
       "shot-schedule": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-schedule.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-schedule.png",
         "alt": "The new schedule form with label, recipient and prompt fields",
         "prompt": "",
         "status": "ready"
       },
       "shot-settings": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-settings.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-settings.png",
         "alt": "The Swain Office settings panel with the Prerequisites section open, listing uv, git and Node.js as ready",
         "prompt": "",
         "status": "ready"
       },
       "shot-focus": {
-        "file": "assets/media/how-to-install-and-use-munder-difflin/shot-focus.png",
+        "file": "assets/media/how-to-install-and-use-the-swain-office/shot-focus.png",
         "alt": "The Swain Office in focus mode, showing a single agent's terminal at full width with the agent list on the left",
         "prompt": "",
         "status": "ready"
@@ -2540,24 +2540,24 @@
     },
     "youtube": []
   },
-  "orca-vs-munder-difflin": {
+  "orca-vs-the-swain-office": {
     "title": "Orca vs The Swain Office: Agent IDE or Agent Office?",
     "category": "comparisons",
     "hero": {
-      "file": "assets/media/orca-vs-munder-difflin/hero.png",
+      "file": "assets/media/orca-vs-the-swain-office/hero.png",
       "alt": "Illustration: Orca vs The Swain Office: Agent IDE or Agent Office?",
       "prompt": "Hero image for a blog post titled \"Orca vs The Swain Office: Agent IDE or Agent Office?\". The post is about: Orca is a YC-backed Agent IDE for driving coding agents side by side in isolated worktrees. The Swain Office is an agent office that runs itself. An honest comparison of the two — and when each one is the right pick.",
       "status": "ready"
     },
     "inline": {
       "note-1": {
-        "file": "assets/media/orca-vs-munder-difflin/note-1.png",
+        "file": "assets/media/orca-vs-the-swain-office/note-1.png",
         "alt": "Hand-drawn sketch from “Orca vs The Swain Office: Agent IDE or Agent Office?”",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
-        "file": "assets/media/orca-vs-munder-difflin/note-2.png",
+        "file": "assets/media/orca-vs-the-swain-office/note-2.png",
         "alt": "Hand-drawn sketch from “Orca vs The Swain Office: Agent IDE or Agent Office?”",
         "prompt": "",
         "status": "ready"
@@ -2615,24 +2615,24 @@
     },
     "youtube": []
   },
-  "qm-vs-munder-difflin": {
+  "qm-vs-the-swain-office": {
     "title": "qm vs The Swain Office: YC's Multiplayer Harness or a Local-First Agent Office?",
     "category": "comparisons",
     "hero": {
-      "file": "assets/media/qm-vs-munder-difflin/hero.png",
+      "file": "assets/media/qm-vs-the-swain-office/hero.png",
       "alt": "Illustration: qm vs The Swain Office: YC's Multiplayer Harness or a Local-First Agent Office?",
       "prompt": "Hero image for a blog post titled \"qm vs The Swain Office: YC's Multiplayer Harness or a Local-First Agent Office?\". The post is about: An honest comparison of YC's qm and The Swain Office: both orchestrate fleets of CLI coding agents with security postures, scheduled background work, and Slack — one as a headless multiplayer harness for teams, one as a local-first desktop office with real terminals, voice, and a built-in IDE.",
       "status": "ready"
     },
     "inline": {
       "note-1": {
-        "file": "assets/media/qm-vs-munder-difflin/note-1.png",
+        "file": "assets/media/qm-vs-the-swain-office/note-1.png",
         "alt": "Hand-drawn sketch from “qm vs The Swain Office: YC's Multiplayer Harness or a Local-First Agent Office?”",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
-        "file": "assets/media/qm-vs-munder-difflin/note-2.png",
+        "file": "assets/media/qm-vs-the-swain-office/note-2.png",
         "alt": "Hand-drawn sketch from “qm vs The Swain Office: YC's Multiplayer Harness or a Local-First Agent Office?”",
         "prompt": "",
         "status": "ready"
@@ -3171,24 +3171,24 @@
     },
     "youtube": []
   },
-  "the-office-parody-behind-munder-difflin": {
+  "why-the-swain-office-name": {
     "title": "The Office Parody Behind The Swain Office (and Why It Helps)",
     "category": "story",
     "hero": {
-      "file": "assets/media/the-office-parody-behind-munder-difflin/hero.png",
+      "file": "assets/media/why-the-swain-office-name/hero.png",
       "alt": "Illustration: The Office Parody Behind The Swain Office (and Why It Helps)",
       "prompt": "Hero image for a blog post titled \"The Office Parody Behind The Swain Office (and Why It Helps)\". The post is about: Why The Swain Office is a loving parody of The Office — and how the office metaphor makes a hive of AI agents genuinely easier to understand and trust.",
       "status": "ready"
     },
     "inline": {
       "note-1": {
-        "file": "assets/media/the-office-parody-behind-munder-difflin/note-1.png",
+        "file": "assets/media/why-the-swain-office-name/note-1.png",
         "alt": "Hand-drawn sketch from “The Office Parody Behind The Swain Office (and Why It Helps)”",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
-        "file": "assets/media/the-office-parody-behind-munder-difflin/note-2.png",
+        "file": "assets/media/why-the-swain-office-name/note-2.png",
         "alt": "Hand-drawn sketch from “The Office Parody Behind The Swain Office (and Why It Helps)”",
         "prompt": "",
         "status": "ready"
@@ -3596,24 +3596,24 @@
     },
     "youtube": []
   },
-  "what-reddit-told-us-about-munder-difflin": {
+  "what-reddit-told-us-about-the-swain-office": {
     "title": "What Reddit Told Us About The Swain Office",
     "category": "story",
     "hero": {
-      "file": "assets/media/what-reddit-told-us-about-munder-difflin/hero.png",
+      "file": "assets/media/what-reddit-told-us-about-the-swain-office/hero.png",
       "alt": "Illustration: What Reddit Told Us About The Swain Office",
       "prompt": "Hero image for a blog post titled \"What 516 Reddit Comments Told Us About The Swain Office\". The post is about: We launched across ten subreddits, collected 2,233 combined upvotes and 516 comments, and then read every single one. What landed, what got roasted, and what we shipped because of it.",
       "status": "ready"
     },
     "inline": {
       "note-1": {
-        "file": "assets/media/what-reddit-told-us-about-munder-difflin/note-1.png",
+        "file": "assets/media/what-reddit-told-us-about-the-swain-office/note-1.png",
         "alt": "Hand-drawn sketch from “What Reddit Told Us About The Swain Office”",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
-        "file": "assets/media/what-reddit-told-us-about-munder-difflin/note-2.png",
+        "file": "assets/media/what-reddit-told-us-about-the-swain-office/note-2.png",
         "alt": "Hand-drawn sketch from “What Reddit Told Us About The Swain Office”",
         "prompt": "",
         "status": "ready"
@@ -3646,24 +3646,24 @@
     },
     "youtube": []
   },
-  "whats-up-with-munder-difflin": {
+  "whats-up-with-the-swain-office": {
     "title": "What's Up With The Swain Office: Six Weeks, Four Releases, and the Part of the Stack You Actually Own",
     "category": "story",
     "hero": {
-      "file": "assets/media/whats-up-with-munder-difflin/hero.png",
+      "file": "assets/media/whats-up-with-the-swain-office/hero.png",
       "alt": "Illustration: What's Up With The Swain Office: Six Weeks, Four Releases, and the Part of the Stack You Actually Own",
       "prompt": "Hero image for a blog post titled \"What's Up With The Swain Office: Six Weeks, Four Releases, and the Part of the Stack You Actually Own\". The post is about: Everything that shipped between v0.3.3 and v0.3.7 — a Michael who knows the floor and runs the app by voice, a git time-machine in the IDE, nine agent engines, a queue that respects your draft, Node that installs itself, and the auto-update bug that had been silently broken since the day we shipped it.",
       "status": "ready"
     },
     "inline": {
       "note-1": {
-        "file": "assets/media/whats-up-with-munder-difflin/note-1.png",
+        "file": "assets/media/whats-up-with-the-swain-office/note-1.png",
         "alt": "Hand-drawn sketch from “What's Up With The Swain Office: Six Weeks, Four Releases, and the Part of the Stack You Actually Own”",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
-        "file": "assets/media/whats-up-with-munder-difflin/note-2.png",
+        "file": "assets/media/whats-up-with-the-swain-office/note-2.png",
         "alt": "Hand-drawn sketch from “What's Up With The Swain Office: Six Weeks, Four Releases, and the Part of the Stack You Actually Own”",
         "prompt": "",
         "status": "ready"
@@ -3796,24 +3796,24 @@
     },
     "youtube": []
   },
-  "why-we-built-munder-difflin": {
+  "why-we-built-the-swain-office": {
     "title": "Why We Built The Swain Office",
     "category": "story",
     "hero": {
-      "file": "assets/media/why-we-built-munder-difflin/hero.png",
+      "file": "assets/media/why-we-built-the-swain-office/hero.png",
       "alt": "Illustration: Why We Built The Swain Office",
       "prompt": "Hero image for a blog post titled \"Why We Built The Swain Office\". The post is about: The origin story of The Swain Office — how the pain of juggling Claude Code terminals led to a coordinated, memory-backed hive of agents you can watch.",
       "status": "ready"
     },
     "inline": {
       "note-1": {
-        "file": "assets/media/why-we-built-munder-difflin/note-1.png",
+        "file": "assets/media/why-we-built-the-swain-office/note-1.png",
         "alt": "Hand-drawn sketch from “Why We Built The Swain Office”",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
-        "file": "assets/media/why-we-built-munder-difflin/note-2.png",
+        "file": "assets/media/why-we-built-the-swain-office/note-2.png",
         "alt": "Hand-drawn sketch from “Why We Built The Swain Office”",
         "prompt": "",
         "status": "ready"
@@ -3821,168 +3821,168 @@
     },
     "youtube": []
   },
-  "your-first-hour-with-munder-difflin": {
+  "your-first-hour-with-the-swain-office": {
     "title": "Your First Hour With The Swain Office: Onboarding to a Pro Office",
     "category": "guides",
     "hero": {
-      "file": "assets/media/your-first-hour-with-munder-difflin/hero.png",
+      "file": "assets/media/your-first-hour-with-the-swain-office/hero.png",
       "alt": "Michael, the orchestrator, in the Pro app after dispatching four tasks to his agents",
       "prompt": "",
       "status": "ready"
     },
     "inline": {
       "a1-landing": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/a1-landing.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/a1-landing.png",
         "alt": "The top of the-swain-office.vercel.app with the Download free button",
         "prompt": "",
         "status": "ready"
       },
       "a3-download": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/a3-download.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/a3-download.png",
         "alt": "The Swain Office 0.5.2 download card with macOS, Windows and Linux builds",
         "prompt": "",
         "status": "ready"
       },
       "b1-terminal": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/b1-terminal.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/b1-terminal.png",
         "alt": "A terminal installing Claude Code, Codex and OpenCode with npm, then printing each version",
         "prompt": "",
         "status": "ready"
       },
       "b2-prerequisites": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/b2-prerequisites.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/b2-prerequisites.png",
         "alt": "Settings, Prerequisites in The Swain Office listing agent engines, with Claude Code, Codex and OpenCode marked Found",
         "prompt": "",
         "status": "ready"
       },
       "c1-entry": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/c1-entry.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/c1-entry.png",
         "alt": "The first onboarding step, How are you using The Swain Office, with On my own selected",
         "prompt": "",
         "status": "ready"
       },
       "c2-signin": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/c2-signin.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/c2-signin.png",
         "alt": "The Sign in to continue step with a box to paste the code from the browser",
         "prompt": "",
         "status": "ready"
       },
       "c4-orchestrator": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/c4-orchestrator.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/c4-orchestrator.png",
         "alt": "The Meet your orchestrator step: Michael on Claude Code, marked Installed, with Opus 4.8 1M",
         "prompt": "",
         "status": "ready"
       },
       "c5-engines": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/c5-engines.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/c5-engines.png",
         "alt": "The orchestrator engine list open, from Claude Code and Codex down to OpenCode, Pi, Copilot and Cursor",
         "prompt": "",
         "status": "ready"
       },
       "c7-paywall": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/c7-paywall.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/c7-paywall.png",
         "alt": "The Go PRO on this machine screen listing what Pro adds, with Continue with the free version, I have a licence key and Get PRO",
         "prompt": "",
         "status": "ready"
       },
       "c8-license": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/c8-license.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/c8-license.png",
         "alt": "The Enter your license key screen with an empty key field and an Activate button",
         "prompt": "",
         "status": "ready"
       },
       "d2-agents": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/d2-agents.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/d2-agents.png",
         "alt": "The Pro Agents screen with Michael's budget and breaker cards above Jim, Dwight, Angela on Codex and Oscar on OpenCode",
         "prompt": "",
         "status": "ready"
       },
       "d3-add-agent": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/d3-add-agent.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/d3-add-agent.png",
         "alt": "Add an agent: the Provider list, Model set to Sonnet 5, the exact command, and Token cap chips with 800k chosen",
         "prompt": "",
         "status": "ready"
       },
       "d4-agent": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/d4-agent.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/d4-agent.png",
         "alt": "Jim's agent room: a live Claude Code terminal reviewing a change, with an 800k token cap in force on the right",
         "prompt": "",
         "status": "ready"
       },
       "e1-pr-sweep": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/e1-pr-sweep.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/e1-pr-sweep.png",
         "alt": "A scheduled automation named PR review sweep, every 30 minutes, sent to Jim",
         "prompt": "",
         "status": "ready"
       },
       "h3-slack": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/h3-slack.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/h3-slack.png",
         "alt": "The Slack card in Settings, Connections with the bot token field, required scopes and the three ways Slack reaches the office",
         "prompt": "",
         "status": "ready"
       },
       "e2-morning-brief": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/e2-morning-brief.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/e2-morning-brief.png",
         "alt": "A weekly automation named Morning brief, Monday to Friday at 08:30, asking a Claude Code agent to use the Gmail and Google Calendar connectors",
         "prompt": "",
         "status": "ready"
       },
       "e7-connectors": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/e7-connectors.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/e7-connectors.png",
         "alt": "The /mcp list in a Claude Code agent's terminal showing claude.ai Gmail and Google Calendar connected",
         "prompt": "",
         "status": "ready"
       },
       "e4-automations": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/e4-automations.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/e4-automations.png",
         "alt": "The Automations list with PR review sweep, Morning brief, Blog writer and the default automations",
         "prompt": "",
         "status": "ready"
       },
       "e5-webhook": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/e5-webhook.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/e5-webhook.png",
         "alt": "A webhook endpoint sheet: name, endpoint, secret, strict gate, standing prompt, security warning switch and payload schema",
         "prompt": "",
         "status": "ready"
       },
       "f1-tasks": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/f1-tasks.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/f1-tasks.png",
         "alt": "The Pro Tasks board with cards in To do, Doing, Blocked and Done",
         "prompt": "",
         "status": "ready"
       },
       "f2-inbox": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/f2-inbox.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/f2-inbox.png",
         "alt": "The Pro Inbox with For you, Your team, Everyone and Outside, showing Dwight's done message",
         "prompt": "",
         "status": "ready"
       },
       "f4-memory": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/f4-memory.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/f4-memory.png",
         "alt": "Memory search results for test, grouped as Tickets, Agents and Memories, across everyone's memory",
         "prompt": "",
         "status": "ready"
       },
       "f5-capabilities": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/f5-capabilities.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/f5-capabilities.png",
         "alt": "The Capabilities marketplace, a curated catalog with Skills, MCP, Engines and Plugins filters",
         "prompt": "",
         "status": "ready"
       },
       "f8-voice": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/f8-voice.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/f8-voice.png",
         "alt": "Settings, Voice: Free Flow dictation with a Groq API key field, and Realtime Michael with an OpenAI API key field",
         "prompt": "",
         "status": "ready"
       },
       "g1-stapler": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/g1-stapler.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/g1-stapler.png",
         "alt": "The Stapler screen with the stapler on screen and its face, shape, expression, size and colour settings",
         "prompt": "",
         "status": "ready"
       },
       "g3-ring": {
-        "file": "assets/media/your-first-hour-with-munder-difflin/g3-ring.png",
+        "file": "assets/media/your-first-hour-with-the-swain-office/g3-ring.png",
         "alt": "The floating Stapler with its action ring open",
         "prompt": "",
         "status": "ready"
@@ -3996,36 +3996,36 @@
       }
     ]
   },
-  "connect-slack-to-munder-difflin": {
+  "connect-slack-to-the-swain-office": {
     "title": "How to Connect Slack to The Swain Office 0.5.2",
     "category": "guides",
     "hero": {
-      "file": "assets/media/connect-slack-to-munder-difflin/hero.png",
+      "file": "assets/media/connect-slack-to-the-swain-office/hero.png",
       "alt": "The Slack card in The Swain Office 0.5.2 settings, with the bot token field, required scopes and Test connection",
       "prompt": "",
       "status": "ready"
     },
     "inline": {
       "modes": {
-        "file": "assets/media/connect-slack-to-munder-difflin/modes.png",
+        "file": "assets/media/connect-slack-to-the-swain-office/modes.png",
         "alt": "How Slack reaches the office: Check for messages, Stay connected and Let Slack call the office, with Check every and Channel ID",
         "prompt": "",
         "status": "ready"
       },
       "steps": {
-        "file": "assets/media/connect-slack-to-munder-difflin/steps.png",
+        "file": "assets/media/connect-slack-to-the-swain-office/steps.png",
         "alt": "The in app connect steps for Check for messages",
         "prompt": "",
         "status": "ready"
       },
       "who": {
-        "file": "assets/media/connect-slack-to-munder-difflin/who.png",
+        "file": "assets/media/connect-slack-to-the-swain-office/who.png",
         "alt": "The Who answers inbound messages list with Michael recommended",
         "prompt": "",
         "status": "ready"
       },
       "stay": {
-        "file": "assets/media/connect-slack-to-munder-difflin/stay.png",
+        "file": "assets/media/connect-slack-to-the-swain-office/stay.png",
         "alt": "The Slack card set to Stay connected, with Bot token and App token fields and Catch up every",
         "prompt": "",
         "status": "ready"

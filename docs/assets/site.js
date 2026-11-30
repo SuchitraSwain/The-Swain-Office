@@ -29,20 +29,20 @@
 
   /* ---------- the cast ---------- */
   var CAST = {
-    pam: ['Pam', 'Product designer', 'Claude Code', '#F7E8F0'],
-    kelly: ['Kelly', 'Customer support', 'Codex', '#FDEAF4'],
-    dwight: ['Dwight', 'Sales development', 'Gemini CLI', '#F8F5E5'],
-    kevin: ['Kevin', 'QA and test engineer', 'Claude Code', '#E6EFF6'],
-    angela: ['Angela', 'Bookkeeper', 'Codex', '#EEECF5'],
-    oscar: ['Oscar', 'Research analyst', 'Grok', '#E7F0EB'],
-    andy: ['Andy', 'Growth marketer', 'Cursor', '#F4E9E0'],
-    jim: ['Jim', 'Account executive', 'Claude Code', '#E6EFF6'],
-    ryan: ['Ryan', 'Orchestrator', 'Claude Code', '#FFF3D2'],
-    stanley: ['Stanley', 'Operations', 'Qwen', '#F4E9E0'],
-    phyllis: ['Phyllis', 'Social media manager', 'Kimi Code', '#EEECF5'],
-    meredith: ['Meredith', 'Community manager', 'OpenCode', '#E7F0EB'],
-    toby: ['Toby', 'HR and recruiting', 'Copilot CLI', '#ECEAE3'],
-    creed: ['Creed', 'Security engineer', 'Codex', '#ECEAE3']
+    pam: ['Piper', 'Product designer', 'Claude Code', '#F7E8F0'],
+    kelly: ['Kira', 'Customer support', 'Codex', '#FDEAF4'],
+    dwight: ['Drake', 'Sales development', 'Gemini CLI', '#F8F5E5'],
+    kevin: ['Kai', 'QA and test engineer', 'Claude Code', '#E6EFF6'],
+    angela: ['Avery', 'Bookkeeper', 'Codex', '#EEECF5'],
+    oscar: ['Omar', 'Research analyst', 'Grok', '#E7F0EB'],
+    andy: ['Arlo', 'Growth marketer', 'Cursor', '#F4E9E0'],
+    jim: ['Jules', 'Account executive', 'Claude Code', '#E6EFF6'],
+    ryan: ['Remy', 'Orchestrator', 'Claude Code', '#FFF3D2'],
+    stanley: ['Sam', 'Operations', 'Qwen', '#F4E9E0'],
+    phyllis: ['Paige', 'Social media manager', 'Kimi Code', '#EEECF5'],
+    meredith: ['Mira', 'Community manager', 'OpenCode', '#E7F0EB'],
+    toby: ['Tess', 'HR and recruiting', 'Copilot CLI', '#ECEAE3'],
+    creed: ['Cole', 'Security engineer', 'Codex', '#ECEAE3']
   };
   var WIDE_TEAM = ['pam', 'kelly', 'dwight', 'kevin', 'angela', 'oscar', 'andy', 'jim', 'ryan', 'stanley', 'phyllis', 'meredith', 'toby'];
   var TALL_TEAM = ['pam', 'kelly', 'dwight', 'kevin', 'angela', 'oscar', 'andy', 'jim', 'ryan'];
@@ -348,7 +348,7 @@
     drawFaces(false); seg(roles, ROLES, 'role'); seg(engs, ENGS, 'eng'); preview(false);
 
     // the strip: a small office the hires walk into
-    var cv = $('#stripMap'), scene = new O.Scene(cv, { layout: 'strip', theme: 'office', agents: [{ id: 'ryan', name: 'Ryan', recipe: rec('ryan'), desk: 0 }, { id: 'pam', name: 'Pam', recipe: rec('pam'), desk: 1 }], time: 11, seed: 9 });
+    var cv = $('#stripMap'), scene = new O.Scene(cv, { layout: 'strip', theme: 'office', agents: [{ id: 'ryan', name: 'Remy', recipe: rec('ryan'), desk: 0 }, { id: 'pam', name: 'Piper', recipe: rec('pam'), desk: 1 }], time: 11, seed: 9 });
     var order = ['ryan', 'pam'], hires = 0, cap = $('#stripCap'), hiring = false;
     function capText() { cap.textContent = 'Your office · ' + order.length + (order.length === 1 ? ' agent' : ' agents'); }
     capText();
@@ -487,7 +487,7 @@
     });
     var K = function (k) { return '<span class="k">"' + k + '"</span>'; }, S = function (v, id) { return '<span class="s"' + (id ? ' id="' + id + '"' : '') + '>"' + v + '"</span>'; };
     var DOC = {
-      kmem: ['agents/kelly/memory.md', ['<span class="h"># Kelly, customer support</span>', '- Refunds go through Pam first.', '- Customers like short replies.']],
+      kmem: ['agents/kelly/memory.md', ['<span class="h"># Kira, customer support</span>', '- Refunds go through Piper first.', '- Customers like short replies.']],
       mail: ['agents/dwight/inbox/from-pam.json', ['{', '  ' + K('from') + ': ' + S('pam') + ',', '  ' + K('to') + ': ' + S('dwight') + ',', '  ' + K('work') + ': ' + S('invoice-bug') + ',', '  ' + K('body') + ': ' + S('Can you take the invoice bug today?'), '}']],
       tasks: ['tasks.json', ['[', '  { ' + K('id') + ': ' + S('invoice-bug') + ',', '    ' + K('owner') + ': ' + S('dwight') + ',', '    ' + K('status') + ': ' + S('todo', 'fwSt') + ' }', ']']]
     };
@@ -524,8 +524,8 @@
     }
     async function guard() { lock.classList.add('glow'); await hold(1800); lock.classList.remove('glow'); }
     var STEPS = [
-      ['Kelly learned something. It is saved in a file on your computer.', kelly],
-      ['Pam asked Dwight for help. The message is a file too.', mail],
+      ['Kira learned something. It is saved in a file on your computer.', kelly],
+      ['Piper asked Drake for help. The message is a file too.', mail],
       ['Tasks and the board are plain files as well.', tasks],
       ['Open any of it in any app you like. No lock in.', open],
       ['Copy the folder to back it up, or to move to a new computer.', copy],
@@ -590,7 +590,7 @@
     });
     function release() { if (!held) return; scene.drop(held.id); held = null; cv.classList.remove('held'); }
     cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
-    // once, when it first shows: someone tries to carry Andy out to your files
+    // once, when it first shows: someone tries to carry Arlo out to your files
     function demo() {
       if (RM || !auto) return; auto = false;
       var id = 'andy', a = scene.grab(id); if (!a) return;
@@ -608,7 +608,7 @@
   (function plug() {
     var C = [['slack', 'Slack'], ['gmail', 'Gmail'], ['gcal', 'Google Calendar'], ['gdrive', 'Google Drive'], ['github', 'GitHub'], ['notion', 'Notion'], ['linear', 'Linear'], ['atlassian', 'Atlassian'],
       ['hubspot', 'HubSpot'], ['stripe', 'Stripe'], ['sentry', 'Sentry'], ['figma', 'Figma'], ['supabase', 'Supabase'], ['brave', 'Brave Search'], ['canva', 'Canva'], ['airtable', 'Airtable']];
-    var SAY = { Slack: 'Kelly can answer in your Slack threads now.', Gmail: 'Kelly can read the support inbox and draft replies.', 'Google Calendar': 'Kelly can see when a customer call is booked.', 'Google Drive': 'Kelly can find the policy docs in your Drive.', GitHub: 'Kelly can link a ticket to the issue that fixes it.', Notion: 'Kelly can read the help pages in Notion.', Linear: 'Kelly can file a bug as a Linear issue.', Atlassian: 'Kelly can file the bug as a Jira ticket.', HubSpot: 'Kelly can see the account before replying.', Stripe: 'Kelly can look up a payment before replying.', Sentry: 'Kelly can match a ticket to the error behind it.', Figma: 'Kelly can check the latest design before answering.', Supabase: 'Kelly can look up the customer record.', 'Brave Search': 'Kelly can search the web for an answer.', Canva: 'Kelly can make a quick graphic for a reply.', Airtable: 'Kelly can update the tracker in Airtable.' };
+    var SAY = { Slack: 'Kira can answer in your Slack threads now.', Gmail: 'Kira can read the support inbox and draft replies.', 'Google Calendar': 'Kira can see when a customer call is booked.', 'Google Drive': 'Kira can find the policy docs in your Drive.', GitHub: 'Kira can link a ticket to the issue that fixes it.', Notion: 'Kira can read the help pages in Notion.', Linear: 'Kira can file a bug as a Linear issue.', Atlassian: 'Kira can file the bug as a Jira ticket.', HubSpot: 'Kira can see the account before replying.', Stripe: 'Kira can look up a payment before replying.', Sentry: 'Kira can match a ticket to the error behind it.', Figma: 'Kira can check the latest design before answering.', Supabase: 'Kira can look up the customer record.', 'Brave Search': 'Kira can search the web for an answer.', Canva: 'Kira can make a quick graphic for a reply.', Airtable: 'Kira can update the tracker in Airtable.' };
     var carts = $('#carts'), slots = $('#slots'), say = $('#consSay'), N = 8, filled = [];
     if (SMALL) C = C.slice(0, 12);
     var cons = agentCard('kelly', 'st-work'); $('#consAgent').appendChild(cons.root);
@@ -684,7 +684,7 @@
         show('<h6>' + S.glyph('screenshot', 14) + 'Screenshot to Ryan</h6><div class="shot"></div><div>Note: <b>The spacing on this card is off.</b></div><div style="margin-top:8px"><span class="st st-work"><i></i>Sent to your orchestrator</span></div>');
       } else if (a === 'meeting') {
         show('<h6>' + S.glyph('video', 14) + 'Recording meeting</h6>' + wave() + '<div id="tr" style="display:grid;gap:4px"></div>', 6200);
-        var lines = ['<b>Ryan:</b> Themes ship first.', '<b>Pam:</b> Gallery by Thursday.', '<b>Kelly:</b> I will tell the customers.'], tr = $('#tr');
+        var lines = ['<b>Remy:</b> Themes ship first.', '<b>Piper:</b> Gallery by Thursday.', '<b>Kira:</b> I will tell the customers.'], tr = $('#tr');
         for (var i = 0; i < lines.length && tr; i++) { await wait(900); tr.appendChild(el('div', '', lines[i])); }
       } else if (a === 'message') {
         show('<h6>' + S.glyph('mic', 14) + 'Record message</h6>' + wave() + '<div><b>"Draft the follow up for today\'s calls."</b></div><div style="margin-top:6px;color:var(--ink3)">Shown to you before it goes.</div>');
@@ -747,7 +747,7 @@
     var cv = $('#nightMap'), scene = new O.Scene(cv, { layout: layout, theme: 'office', agents: ag, time: 9, seed: 13 });
     var EV = [
       [9, 'You open your laptop', 'Agents pick up where they left off', 'ryan', 'sun'],
-      [12.5, 'Webhook: a new support email', 'Kelly drafts a reply for you to check', 'kelly', 'bolt'],
+      [12.5, 'Webhook: a new support email', 'Kira drafts a reply for you to check', 'kelly', 'bolt'],
       [18, 'Schedule: daily summary', 'Sent to you by email', 'ryan', 'clock'],
       [22, 'Laptop closed', 'Your Cloud Office keeps going', 'oscar', 'cloud'],
       [26, 'Schedule: nightly research digest', 'Waiting in your Inbox', 'oscar', 'clock'],
@@ -823,7 +823,7 @@
     // 1. Team Network: three people's offices, their agents passing work between them
     var N = [[22, 26], [78, 26], [50, 78]];
     wires(net, [[22, 26, 78, 26], [22, 26, 50, 78], [78, 26, 50, 78]]);
-    pill(net, 'pam', "Pam's office", '3 agents', N[0][0], N[0][1]); pill(net, 'jim', "Jim's office", '4 agents', N[1][0], N[1][1]); pill(net, 'ryan', 'Your office', '5 agents', N[2][0], N[2][1]);
+    pill(net, 'pam', "Piper's office", '3 agents', N[0][0], N[0][1]); pill(net, 'jim', "Jules's office", '4 agents', N[1][0], N[1][1]); pill(net, 'ryan', 'Your office', '5 agents', N[2][0], N[2][1]);
     var NET = [[0, 1, 'brief.md', '#FFC94F'], [1, 2, 'Take the pricing page?', '#4F9FD9'], [2, 0, 'Done: pricing page', '#3F8F5E'], [2, 1, 'customer-notes', '#E060A8'], [1, 0, 'Need the logo files', '#9482D3'], [0, 2, 'logos.zip', '#E0803A']];
     // 2. Team Cloud: one central agent in the cloud, everyone connected; each person also has their own Cloud Office
     cloud.insertAdjacentHTML('beforeend', '<svg class="cloudy-bg" viewBox="0 0 230 92" aria-hidden="true"><path d="M48 84h132a30 30 0 004-59.7A40 40 0 00108 14a34 34 0 00-62 16A27 27 0 0048 84z" fill="#E9EEF5" stroke="#C9D6E6" stroke-width="1.2"/></svg>');

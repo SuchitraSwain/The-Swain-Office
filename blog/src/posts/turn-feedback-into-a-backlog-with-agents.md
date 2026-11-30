@@ -6,7 +6,7 @@ category: use-cases
 categoryLabel: Use Cases
 type: Non-technical
 primaryKeyword: "ai agents process user feedback"
-secondaryKeywords: ["feedback triage automation", "turn comments into backlog", "user feedback analysis ai", "product feedback workflow", "munder difflin use case"]
+secondaryKeywords: ["feedback triage automation", "turn comments into backlog", "user feedback analysis ai", "product feedback workflow", "The Swain Office use case"]
 tags: ["Use Cases", "Feedback", "Workflow", "Product", "Multi-Agent"]
 author:
   name: Suchitra Swain
@@ -89,7 +89,7 @@ becomes a pipeline, and the backlog stays ranked by evidence instead of by whoev
 most recently.
 
 The uncomfortable, useful truth we took from ours:
-[the community's](/blog/what-reddit-told-us-about-munder-difflin/) most upvoted praise and its
+[the community's](/blog/what-reddit-told-us-about-the-swain-office/) most upvoted praise and its
 sharpest criticism pointed at the same place — people love *watching* agents work and want
 more *control* over what they see. A backlog built on receipts forces you to hear both halves.
 That tension is now the roadmap's spine, and we can cite our sources.

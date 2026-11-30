@@ -5,8 +5,8 @@ date: 2026-08-19
 category: story
 categoryLabel: Story
 type: Non-technical
-primaryKeyword: "munder difflin discord"
-secondaryKeywords: ["munder difflin community", "open source discord server", "contribute to munder difflin", "claude code community"]
+primaryKeyword: "The Swain Office discord"
+secondaryKeywords: ["The Swain Office community", "open source discord server", "contribute to The Swain Office", "claude code community"]
 tags: ["Story", "Community", "Discord", "Open Source"]
 author:
   name: Suchitra Swain
@@ -28,7 +28,7 @@ regret nothing about this feature and never will.</p></div>
 
 For a product that's an office homage, we were weirdly hard to hang out with. Feedback lived
 in GitHub issues, launch threads on
-[Reddit](/blog/what-reddit-told-us-about-munder-difflin/) and
+[Reddit](/blog/what-reddit-told-us-about-the-swain-office/) and
 [Product Hunt](/blog/number-five-on-product-hunt/), and an inbox we won't discuss. Launch week
 made the gap obvious: between "formal bug report" and "shouting into a Reddit thread" there
 was nowhere to just… ask a quick question. Or post a screenshot of nine agents pulling an

@@ -113,7 +113,7 @@ Here's the thesis. Once a role is a portable artifact, something compounding hap
 
 This is the same move package registries made for code. Before npm or PyPI, reusing a library meant copying files and re-reading install instructions; the registry turned "here's how you set it up" into "here's the artifact, take it." Shareable Hires does that for agent *roles*. "Hire Pam" becomes the easy on-ramp that "write a system prompt" never was — and the floor that the [GOD orchestrator](/blog/how-the-god-orchestrator-works/) coordinates can fill up with proven coworkers instead of guesses.
 
-It also fits the broader bet behind The Swain Office: **local-first, open-source, you own your floor.** The roles are MIT, the gallery has no login or trackers, the binary that runs an agent is always your own, and the human is always the one who hits spawn. Portability here doesn't mean handing control to a cloud — it means handing a *file* to a person, who stays in charge of what they do with it. (For why we [built it this way](/blog/why-we-built-munder-difflin/) in the first place, the origin story has the rest.)
+It also fits the broader bet behind The Swain Office: **local-first, open-source, you own your floor.** The roles are MIT, the gallery has no login or trackers, the binary that runs an agent is always your own, and the human is always the one who hits spawn. Portability here doesn't mean handing control to a cloud — it means handing a *file* to a person, who stays in charge of what they do with it. (For why we [built it this way](/blog/why-we-built-the-swain-office/) in the first place, the origin story has the rest.)
 
 ## Go browse The Hiring Fair
 
@@ -123,5 +123,5 @@ The fastest way to feel the idea is to use it. Open [The Hiring Fair](https://th
 - [The hire manifest as untrusted input](/blog/hire-manifest-untrusted-input/) — the security deep-dive on the trust model.
 - [Inside the GOD orchestrator](/blog/how-the-god-orchestrator-works/) — who coordinates the roles you hire.
 - [The clone army trap](/blog/the-clone-army-trap-mixed-swarm-vs-identical-agents/) — why a *mix* of well-chosen roles beats ten identical agents.
-- [Why we built The Swain Office](/blog/why-we-built-munder-difflin/) — the origin story.
+- [Why we built The Swain Office](/blog/why-we-built-the-swain-office/) — the origin story.
 - [CHANGELOG](https://github.com/SuchitraSwain/The-Swain-Office/blob/main/CHANGELOG.md) — everything that shipped.

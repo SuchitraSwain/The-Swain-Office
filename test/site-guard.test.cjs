@@ -56,7 +56,7 @@ describe('forbidden brand/pricing strings', () => {
   }
 });
 
-describe('landing content anchors (Munder section map)', () => {
+describe('landing content anchors (product section map)', () => {
   it('index.html exposes the product section anchors', () => {
     const html = read('index.html');
     for (const id of ['top', 'team', 'engines', 'themes', 'stapler', 'always', 'teams', 'film', 'faq']) {

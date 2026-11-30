@@ -22,8 +22,8 @@
   <g transform="translate(72, 96)">
     <rect x="0" y="0" width="430" height="220" fill="#6E1423"/>
     <rect x="0" y="0" width="430" height="220" fill="none" stroke="#4A0D17" stroke-width="7"/>
-    <text class="mark big" x="30" y="98"  textLength="330" lengthAdjust="spacingAndGlyphs">MUNDER</text>
-    <text class="mark big" x="30" y="184" textLength="345" lengthAdjust="spacingAndGlyphs">DIFFLIN,</text>
+    <text class="mark big" x="30" y="98"  textLength="330" lengthAdjust="spacingAndGlyphs">THE SWAIN</text>
+    <text class="mark big" x="30" y="184" textLength="345" lengthAdjust="spacingAndGlyphs">OFFICE,</text>
     <text class="mark inc" x="398" y="184" transform="rotate(-90 398 184)">INC.</text>
   </g>
   <text class="sub" x="74" y="345">MULTI-AGENT HARNESS</text>

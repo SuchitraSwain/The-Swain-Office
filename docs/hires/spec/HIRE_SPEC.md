@@ -85,6 +85,6 @@ text the agent will act on. That's exactly why import never skips the review ste
 
 ## Versioning
 
-Breaking changes bump the tag (`munder-difflin/hire@2`). Consumers must reject unknown
+Breaking changes bump the tag (`the-swain-office/hire@2`). Consumers must reject unknown
 spec tags. Adding new *optional* fields is allowed within v1; validators ignore unknown
 fields at their discretion (the reference validator drops them, the JSON schema is strict).

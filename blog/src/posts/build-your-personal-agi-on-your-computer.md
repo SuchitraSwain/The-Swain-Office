@@ -25,7 +25,7 @@ faq:
 
 To build a personal AGI on your computer today, give Claude Code what a chat window lacks: a standing team, memory that outlives a session, a clock, your accounts, a way to reach you and limits. The Swain Office 0.5.2 wires those together, and you set up four things: a morning brief, a pull request sweep, memory, and voice with Slack.
 
-You can assemble this by hand with Claude Code, cron, a notes folder and a Slack bot, or use [The Swain Office](https://the-swain-office.vercel.app/download), a free and open source desktop app that runs Claude Code agents as an office on your own machine. An orchestrator hands out the work, every agent keeps notes on disk, and automations wake them up on time. If you have not installed it yet, start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
+You can assemble this by hand with Claude Code, cron, a notes folder and a Slack bot, or use [The Swain Office](https://the-swain-office.vercel.app/download), a free and open source desktop app that runs Claude Code agents as an office on your own machine. An orchestrator hands out the work, every agent keeps notes on disk, and automations wake them up on time. If you have not installed it yet, start with the [install guide](/blog/how-to-install-and-use-the-swain-office/).
 
 ## What does a personal AGI need that Claude Code alone doesn't have?
 
@@ -46,7 +46,7 @@ The rest of this guide sets each piece up, using a demo office we built for thes
 
 It is one window with an orchestrator on top and your agents below. Ours has Michael, the orchestrator, on Claude Code with Opus 4.8 and a 1M context window. Under him are four agents: Dwight on Claude Code with Opus 4.8, Jim on Claude Code with Sonnet 5, Angela on Codex and Oscar on OpenCode. The top cards show today's spend, the circuit breaker, open tasks and the questions waiting on you.
 
-Each agent is hired with **Add an agent**: pick the provider and model, check the exact command it will run, and set a **Token cap**, the session budget before the breaker steps in. New Claude Code agents default to Fable 5, so pick the model per agent if you want to control cost. The full walkthrough from download to a working office is [your first hour with The Swain Office](/blog/your-first-hour-with-munder-difflin/); this guide is about what the office does once it exists.
+Each agent is hired with **Add an agent**: pick the provider and model, check the exact command it will run, and set a **Token cap**, the session budget before the breaker steps in. New Claude Code agents default to Fable 5, so pick the model per agent if you want to control cost. The full walkthrough from download to a working office is [your first hour with The Swain Office](/blog/your-first-hour-with-the-swain-office/); this guide is about what the office does once it exists.
 
 {% img "add-agent" %}
 
@@ -114,7 +114,7 @@ Slack gets you the office when you are away from the laptop. In **Settings, Conn
 
 {% img "slack-who" %}
 
-The three connection modes are **Check for messages**, **Stay connected** and **Let Slack call the office**. The first two need no public URL, which suits a laptop. With **Check for messages**, a thread stops being checked 24 hours after its last activity. The Slack app setup, scopes and common failures are in [how to connect Slack to The Swain Office 0.5.2](/blog/connect-slack-to-munder-difflin/).
+The three connection modes are **Check for messages**, **Stay connected** and **Let Slack call the office**. The first two need no public URL, which suits a laptop. With **Check for messages**, a thread stops being checked 24 hours after its last activity. The Slack app setup, scopes and common failures are in [how to connect Slack to The Swain Office 0.5.2](/blog/connect-slack-to-the-swain-office/).
 
 {% img "slack-modes" %}
 

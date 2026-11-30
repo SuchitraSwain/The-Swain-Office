@@ -6,7 +6,7 @@ category: use-cases
 categoryLabel: Use Cases
 type: Non-technical
 primaryKeyword: "ai agents launch analytics"
-secondaryKeywords: ["analyze reddit comments with ai", "multi-agent research workflow", "launch retrospective automation", "product hunt analysis ai", "munder difflin use case"]
+secondaryKeywords: ["analyze reddit comments with ai", "multi-agent research workflow", "launch retrospective automation", "product hunt analysis ai", "The Swain Office use case"]
 tags: ["Use Cases", "Research", "Launch", "Workflow", "Multi-Agent"]
 author:
   name: Suchitra Swain
@@ -86,7 +86,7 @@ Findings we would have missed by skimming, all of which changed real decisions:
   [0.4.4](/blog/launching-the-swain-office-v0-4-4/).
 
 The Reddit and Product Hunt halves of this analysis became
-[their](/blog/what-reddit-told-us-about-munder-difflin/)
+[their](/blog/what-reddit-told-us-about-the-swain-office/)
 [own](/blog/number-five-on-product-hunt/) posts — both written *from the agents' reports*, which
 is why they have real numbers in them instead of vibes.
 

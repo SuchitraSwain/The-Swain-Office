@@ -70,7 +70,7 @@ Developer tools sit at the perfect intersection for AEO:
 - **You're awareness-stage.** A new or open-source tool has no brand gravity yet. Getting named in an
   AI's answer *is* the introduction.
 
-That's why, for an open-source project like [The Swain Office](/blog/why-we-built-munder-difflin/), we
+That's why, for an open-source project like [The Swain Office](/blog/why-we-built-the-swain-office/), we
 treat "get cited by the answer engines" as a first-class distribution channel, not an afterthought.
 
 ## The AEO playbook (what we actually do)
@@ -172,8 +172,7 @@ status by:
 - **Comparison tables.** Engines love structured comparisons because they map directly onto "X vs Y"
   questions. An honest table beats three paragraphs of prose.
 - **Consistent entity naming.** Use the same product name, the same one-sentence description, and the
-  same `sameAs` links (your GitHub repo) everywhere. Consistency is how an engine resolves "Munder
-  Difflin" to one entity instead of fragments.
+  same `sameAs` links (your GitHub repo) everywhere. Consistency is how an engine resolves "The Swain Office" to one entity instead of fragments.
 
 ### 6. Treat your repo and freshness as ranking surfaces — honestly
 

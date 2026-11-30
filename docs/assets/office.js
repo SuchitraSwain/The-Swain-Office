@@ -107,7 +107,7 @@
   /* ---------- colours ---------- */
   var THEMES = {
     office: {
-      name: 'The Office', floor: 'carpet', wall: 'office', desk: 'wood',
+      name: 'Classic floor', floor: 'carpet', wall: 'office', desk: 'wood',
       P: { floor: '#D6CDB8', floor2: '#CDC3AC', speck: '#C0B59D', wall: '#F4EEE1', wall2: '#E8E0CC', base: '#8E7B62', trim: '#FAF6EC',
         top: '#CDA173', topHi: '#DDB98D', front: '#A37853', frontLo: '#83603F', chair: '#4B4F5E', chairHi: '#646979',
         screen: '#D9EEF8', code: ['#4F9FD9', '#E060A8', '#3F8F5E', '#E0803A'], glow: 'rgba(170,215,255,', lamp: 'rgba(255,214,140,',

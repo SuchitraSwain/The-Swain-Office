@@ -115,7 +115,7 @@ Inter is fallback only.
 | Body | sans | 14.5–15px | 400 | normal | `--ink-dim` |
 | Button | mono | 13–14px | 700 | normal | |
 | Terminal / code | mono | 13–14px | 400 | normal | on `--ink-band` |
-| Wordmark | mono | 13px | 700 | 0.02em | "MUNDER DIFFLIN" |
+| Wordmark | mono | 13px | 700 | 0.02em | "THE SWAIN OFFICE" |
 
 **Emphasis:** in the big "What" statement, key nouns use `--ink` (bold), `--sky` (hive mind,
 long-term memory) and `--maroon` (GOD orchestrator).

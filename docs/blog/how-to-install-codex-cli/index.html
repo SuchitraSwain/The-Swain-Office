@@ -70,7 +70,7 @@
   "author": { "@type": "Person", "name": "Suchitra Swain" },
   "publisher": {
     "@type": "Organization",
-    "name": "Munder Difflin",
+    "name": "The Swain Office",
     "logo": { "@type": "ImageObject", "url": "https://the-swain-office.vercel.app/logo.png" }
   },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://the-swain-office.vercel.app/blog/how-to-install-codex-cli/" },
@@ -145,8 +145,8 @@
 <body class="theme-press">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav id="nav">
-  <a class="brand" href="https://the-swain-office.vercel.app" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
+  <a class="brand" href="https://the-swain-office.vercel.app" aria-label="The Swain Office home">
+    <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="The Swain Office, Inc. — Multi-Agent Harness" />
   </a>
   <span class="spacer"></span>
   <div class="links">
@@ -189,7 +189,7 @@
     <div class="prose">
       <p>To install Codex CLI, run <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code> on macOS or Linux, or OpenAI’s PowerShell installer on Windows. npm (<code>npm install -g @openai/codex</code>) and Homebrew (<code>brew install --cask codex</code>) work too. Then run <code>codex</code> in a project folder, sign in with ChatGPT or an API key, and confirm it with <code>codex --version</code>.</p>
 <p>This is OpenAI’s Codex CLI, the coding agent that runs in your terminal. It is not the Codex IDE extension, not Codex cloud in the browser, and not the unscoped <code>codex</code> package on npm, which is an unrelated documentation generator. The current stable release is <a href="https://github.com/openai/codex/releases/tag/rust-v0.154.0">0.154.0, published on GitHub on 9 Sep 2026 (UTC)</a>.</p>
-<p>You can install and run Codex by hand, or use <a href="https://the-swain-office.vercel.app/download">The Swain Office</a>, a free and open source desktop app that runs Codex agents next to Claude Code and other CLIs on one screen. As of 0.5.2, its onboarding marks Codex as INSTALLED or INSTALLS ON FIRST RUN, and if <code>codex</code> is missing when you start a Codex agent, it runs <code>npm install -g @openai/codex</code> in that agent’s terminal (installing Node first if needed) and relaunches it. Each Codex agent gets its own <code>CODEX_HOME</code> that links in your <code>~/.codex/auth.json</code> when your login lives in that file, so the sign in from your terminal carries over and your own config stays untouched. The <a href="/blog/how-to-install-and-use-munder-difflin/">The Swain Office install guide</a> covers that setup.</p>
+<p>You can install and run Codex by hand, or use <a href="https://the-swain-office.vercel.app/download">The Swain Office</a>, a free and open source desktop app that runs Codex agents next to Claude Code and other CLIs on one screen. As of 0.5.2, its onboarding marks Codex as INSTALLED or INSTALLS ON FIRST RUN, and if <code>codex</code> is missing when you start a Codex agent, it runs <code>npm install -g @openai/codex</code> in that agent’s terminal (installing Node first if needed) and relaunches it. Each Codex agent gets its own <code>CODEX_HOME</code> that links in your <code>~/.codex/auth.json</code> when your login lives in that file, so the sign in from your terminal carries over and your own config stays untouched. The <a href="/blog/how-to-install-and-use-the-swain-office/">The Swain Office install guide</a> covers that setup.</p>
 <h2 id="how-do-i-install-codex-cli-on-mac-or-linux" tabindex="-1">How do I install Codex CLI on Mac or Linux? <a class="anchor" href="#how-do-i-install-codex-cli-on-mac-or-linux" aria-hidden="true">#</a></h2>
 <p>Run OpenAI’s standalone installer, which downloads a prebuilt binary, so no Node install is needed:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-fsSL</span> https://chatgpt.com/codex/install.sh <span class="token operator">|</span> <span class="token function">sh</span></code></pre>
@@ -342,8 +342,8 @@ $ readlink ~/.codex/packages/standalone/current
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
-      <a class="foot-brand brand" href="https://the-swain-office.vercel.app" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
+      <a class="foot-brand brand" href="https://the-swain-office.vercel.app" aria-label="The Swain Office home">
+        <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="The Swain Office, Inc. — Multi-Agent Harness" />
       </a>
       <div class="foot-links">
         <a href="/blog/">Latest</a>
@@ -355,7 +355,7 @@ $ readlink ~/.codex/packages/standalone/current
       </div>
     </div>
     <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
+      © 2026 The Swain Office · Local-first · MIT-licensed ·
       Built on <a href="https://the-swain-office.vercel.app">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
       Run an office of agents while you sleep.
     </div>

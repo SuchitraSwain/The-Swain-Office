@@ -133,8 +133,7 @@ behind human-in-the-loop approval or another reliable validation, as Meta recomm
 
 The Swain Office is built for the safe side of this rule: a [local-first hive](https://the-swain-office.vercel.app/#how)
 where your data stays on your machine and the irreversible waits for a human — so a single session is
-hard-pressed to hold all three legs at once. [Download Munder
-Difflin](https://the-swain-office.vercel.app/#install) to run agents that are powerful and scoped; it's free and
+hard-pressed to hold all three legs at once. [Download The Swain Office](https://the-swain-office.vercel.app/#install) to run agents that are powerful and scoped; it's free and
 open source.
 
 *Sources: [Meta AI — Agents Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/) (Oct 31,

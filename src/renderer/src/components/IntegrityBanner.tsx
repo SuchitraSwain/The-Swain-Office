@@ -40,8 +40,8 @@ export function IntegrityBanner() {
             <p style={{ margin: 0, fontSize: 12, lineHeight: '17px', color: 'var(--cth-ink-700)' }}>
               {issue.copy
                 ? <>{before}<code dir="ltr" style={{ fontFamily: 'var(--cth-font-mono)', fontSize: 11.5, overflowWrap: 'anywhere' }}>{issue.copy.split(/[\\/]/).pop()}</code>{after}</>
-                : null}
-              {base === 'config.json' ? `${issue.copy ? ' ' : ''}${t('integrity.defaults')}` : null}
+                : t('integrity.bodyNoCopy')}
+              {base === 'config.json' ? ` ${t('integrity.defaults')}` : null}
             </p>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 4 }}>
               <PixelButton variant="secondary" size="sm" onClick={() => void window.cth.revealDamagedFile(issue.file)}>{t('integrity.show')}</PixelButton>

@@ -1212,6 +1212,20 @@
     "tempFailed": "没能提交这个请求。",
     "tempNeedAgent": "先在楼层上选一个智能体。临时工人使用该智能体的文件夹和引擎。"
   },
+  "integrity": {
+    "paused": "已暂停",
+    "title": "无法读取{{file}}，对它的更改已暂停。",
+    "body": "应用没有覆盖它，并保留了一份副本：{{copy}}。修好文件或放回一份完好的副本后，更改会自动恢复。",
+    "bodyNoCopy": "应用没有覆盖它。修好文件或放回一份完好的副本后，更改会自动恢复。",
+    "defaults": "在此之前，应用使用默认设置运行。",
+    "show": "显示文件",
+    "file": {
+      "config": "你的设置文件（config.json）",
+      "tasks": "任务看板（tasks.json）",
+      "registry": "智能体列表（registry.json）"
+    },
+    "saveBlocked": "未保存：无法读取你的设置文件，所以更改已暂停。"
+  },
   "installCard": {
     "installingTitle": "正在安装 {{engine}}",
     "installingBody": "这个终端正在安装。如果它要求登录，就在这里完成。安装结束后智能体会自己启动。",

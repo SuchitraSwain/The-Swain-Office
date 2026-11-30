@@ -1224,6 +1224,7 @@
     "paused": "paused",
     "title": "{{file}} could not be read. Changes to it are paused.",
     "body": "The app has not written over it and keeps a copy as {{copy}}. Fix the file or put a good copy back; changes start again on their own.",
+    "bodyNoCopy": "The app has not written over it. Fix the file or put a good copy back; changes start again on their own.",
     "defaults": "Until then the app runs on default settings.",
     "show": "show the file",
     "file": {

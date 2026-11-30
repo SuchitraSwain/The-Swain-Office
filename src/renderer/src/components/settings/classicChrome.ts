@@ -56,7 +56,8 @@ export interface SettingsChrome {
  * to occupy, so the rows sit exactly where they always did.
  */
 const CLASSIC_HEAD: CSSProperties = {
-  fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px',
+  fontFamily: 'var(--cth-font-display)', fontSize: 11, lineHeight: '14px',
+  fontWeight: 600, letterSpacing: '0.06em',
   color: 'var(--cth-ink-500)', textTransform: 'uppercase', marginBottom: 10
 };
 
@@ -78,13 +79,15 @@ export const settingsKit: SettingsChrome = {
   },
   label: {
     fontFamily: 'var(--cth-font-display)',
-    fontSize: 8,
-    lineHeight: '12px',
+    fontSize: 11,
+    lineHeight: '14px',
+    fontWeight: 600,
+    letterSpacing: '0.06em',
     color: 'var(--cth-ink-700)',
     textTransform: 'uppercase'
   },
   navColumn: {
-    width: 160, flexShrink: 0,
+    width: 168, flexShrink: 0,
     display: 'flex', flexDirection: 'column',
     borderRight: '1px solid var(--cth-ink-300)',
     paddingTop: 8, paddingBottom: 8,
@@ -98,10 +101,11 @@ export const settingsKit: SettingsChrome = {
     background: active ? 'var(--cth-ink-900)' : 'transparent',
     color: active ? 'var(--cth-cream-50)' : 'var(--cth-ink-700)',
     fontFamily: 'var(--cth-font-display)',
-    fontSize: 8,
-    lineHeight: '12px',
+    fontSize: 12,
+    lineHeight: '16px',
+    fontWeight: active ? 600 : 500,
     cursor: 'pointer',
-    letterSpacing: 0
+    letterSpacing: '0.01em'
   }),
   pane: {
     flex: 1, minWidth: 0, overflowY: 'auto', overflowX: 'hidden',
@@ -167,7 +171,8 @@ export const settingsKit: SettingsChrome = {
     flexShrink: 0
   },
   dangerHead: {
-    fontFamily: 'var(--cth-font-display)', fontSize: 10, lineHeight: '14px',
+    fontFamily: 'var(--cth-font-display)', fontSize: 12, lineHeight: '16px',
+    fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase',
     color: 'var(--cth-status-blocked)'
   },
   errorText: { fontSize: 12, lineHeight: '18px', color: 'var(--cth-status-blocked)' }

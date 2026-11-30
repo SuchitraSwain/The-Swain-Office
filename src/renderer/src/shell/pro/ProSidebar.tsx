@@ -98,7 +98,13 @@ export function ProSidebar({ onAddAgent }: { onAddAgent: () => void }) {
       }}
     >
       <div style={{ padding: '16px 16px 10px' }}>
-        <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 15, color: 'var(--cth-ink-900)' }}>
+        <div style={{
+          fontFamily: 'var(--cth-font-display)',
+          fontSize: 15,
+          fontWeight: 650,
+          letterSpacing: '-0.01em',
+          color: 'var(--cth-ink-900)'
+        }}>
           The Swain Office
         </div>
         <div style={{ fontSize: 11, color: 'var(--cth-ink-500)', marginTop: 3 }}>Local workspace</div>

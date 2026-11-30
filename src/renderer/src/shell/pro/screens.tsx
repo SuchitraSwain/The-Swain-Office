@@ -20,6 +20,8 @@ function ScreenFrame({ title, children }: { title: string; children: React.React
         borderBottom: '1px solid var(--cth-ink-200)',
         fontFamily: 'var(--cth-font-display)',
         fontSize: 18,
+        fontWeight: 650,
+        letterSpacing: '-0.02em',
         color: 'var(--cth-ink-900)'
       }}>
         {title}

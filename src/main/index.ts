@@ -470,13 +470,19 @@ const preservedWorktrees = new Map<string, PreservedWorktree>();
  * step is wrapped so a teardown error can never crash the caller (an IPC
  * handler or node-pty's onExit).
  */
-function teardownPty(id: string): void {
+function teardownPty(id: string, opts?: { keepCliMissing?: boolean }): void {
   // Ephemeral-worker flag, read BEFORE the cleanup below deletes the entry. All
   // worker deaths (done-release, idle/token reap, manual stop, crash) funnel
   // through here, so this is the one place their floor card gets archived
   // (workers card via the hive:agentSpawned broadcast in processSpawnRequest).
   // pty id == worker id == agent id for workers.
   const wasWorker = liveWorkers.has(id);
+  // Drop a paused missing-CLI spawn so kill/reap cannot leave a stale
+  // pendingCliMissing entry for a reused pty id — unless the install-failure
+  // path asked to keep it so Retry can re-arm the same card.
+  if (!opts?.keepCliMissing) pendingCliMissing.delete(id);
+  pendingInstallRelaunch.delete(id);
+  installNotices.delete(id);
   // 0) Revoke this id's broker capability (if any). Idempotent + harmless for a
   //    non-worker PTY; ensures a dead worker's token can never reach an integration.
   try { integrationBroker.revoke(id); } catch { /* best-effort */ }
@@ -658,6 +664,14 @@ ptyManager.setExitHandler((id, exitCode, info) => {
     // Non-zero exit = install failed; leave its honest manual-fix message on screen.
     analytics.track('agent_install_finished', { provider, rung: pending.rung, outcome: 'install_failed' });
     const failedWc = (pending.owner && !pending.owner.isDestroyed()) ? pending.owner : liveWebContents();
+    const paused = pendingCliMissing.get(id);
+    if (paused) {
+      // Prefer the missing-CLI card over the legacy failed install strip.
+      paused.state = { ...paused.state, failed: { exitCode: exitCode || 1, tail: installerTail(info?.tail) } };
+      sendCliMissing(id, pending.owner, paused.state);
+      teardownPty(id, { keepCliMissing: true });
+      return;
+    }
     const prior = installNotices.get(id);
     publishInstallNotice(id, {
       bin: prior?.bin ?? pending.bin,
@@ -665,11 +679,6 @@ ptyManager.setExitHandler((id, exitCode, info) => {
       manual: true,
       failed: true
     }, failedWc);
-    const paused = pendingCliMissing.get(id);
-    if (paused) {
-      paused.state = { ...paused.state, failed: { exitCode: exitCode || 1, tail: installerTail(info?.tail) } };
-      sendCliMissing(id, pending.owner, paused.state);
-    }
   }
   teardownPty(id);
 });
@@ -2739,10 +2748,16 @@ async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebConten
       );
       if (res.ok && rung.command) {
         pendingInstallRelaunch.set(opts.id, { opts, owner, bin, rung: rung.kind });
-        publishInstallNotice(opts.id, { bin, provider, manual: false }, owner);
+        // Card flow already explained the install; skip the legacy banner so the
+        // person sees the scrolling installer PTY without a second install strip.
+        if (!pendingCliMissing.has(opts.id)) {
+          publishInstallNotice(opts.id, { bin, provider, manual: false }, owner);
+        }
         analytics.track('agent_install_started', { provider, rung: rung.kind });
       } else if (res.ok) {
-        publishInstallNotice(opts.id, { bin, provider, manual: true }, owner);
+        if (!pendingCliMissing.has(opts.id)) {
+          publishInstallNotice(opts.id, { bin, provider, manual: true }, owner);
+        }
         analytics.track('agent_spawn_failed', { provider, reason: 'cli_missing' });
       } else {
         analytics.track('agent_spawn_failed', { provider, reason: spawnFailReason(res.error) });

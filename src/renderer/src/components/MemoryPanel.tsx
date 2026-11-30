@@ -29,10 +29,11 @@ const MODELS: { id: ModelId; titleKey: string; detailKey: string }[] = [
  * it on/off, and pick how it searches. Agents read/write it directly; this is
  * the human-facing window into the same memory.
  */
-export function MemoryPanel() {
+export function MemoryPanel({ embedded = false }: { embedded?: boolean } = {}) {
+  // `embedded` opens the panel for the Pro Memory screen (not a floor corner pill).
   const { t } = useTranslation();
   const rtl = useRtl();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(embedded);
   const [status, setStatus] = useState<MemoryStatus | null>(null);
   const [query, setQuery] = useState('');
   const [result, setResult] = useState<string>('');
@@ -79,8 +80,11 @@ export function MemoryPanel() {
   const canSearch = !!status?.available && !!status?.enabled;
 
   return (
-    <div style={{ position: 'absolute', bottom: 12, left: 12, width: open ? 380 : 'auto', zIndex: 40 }}>
-      {!open ? (
+    <div style={embedded
+      ? { width: '100%', maxWidth: 480 }
+      : { position: 'absolute', bottom: 12, left: 12, width: open ? 380 : 'auto', zIndex: 40 }
+    }>
+      {!open && !embedded ? (
         <button
           onClick={() => { setOpen(true); refreshStatus(); }}
           title={t('memoryPanel.openTitle')}

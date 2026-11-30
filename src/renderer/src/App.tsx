@@ -47,6 +47,9 @@ import { AppOverlaySlot } from '@/components/AppSlots';
 import brandLogo from '@brand/logo.png?url';
 import { OWN_FRAME, windowBarRef } from '@/design/windowChrome';
 import { WindowMenuButton } from '@/components/WindowMenuButton';
+import { useShellMode } from '@/shell/shellMode';
+import { ProShell } from '@/shell/pro/ProShell';
+import { ClassicShellToggle } from '@/shell/pro/ProTitleBar';
 
 /* The office floor is the ONLY owner of the app's Pixi/WebGL context. Loaded
    lazily so `scene/office` and pixi stay out of the first paint: the hive
@@ -172,6 +175,7 @@ export function App() {
   const sidebarWidth = useStore(s => s.sidebarWidth);
   const setSidebarWidth = useStore(s => s.setSidebarWidth);
   const ideOpen = useStore(s => s.ideOpen);
+  const shellMode = useShellMode();
 
   const [config, setConfig] = useState<HarnessConfig | null>(null);
   // Whether the user has passed the launch-time hive picker this session. Starts
@@ -410,6 +414,60 @@ export function App() {
     return <HivePicker config={config} onOpenCurrent={() => setHiveOpened(true)} />;
   }
 
+  const sharedModals = (
+    <>
+      {addAgentOpen && (
+        <AddAgentModal
+          onClose={closeAddAgentReview}
+          config={config}
+          onConfigChange={setConfig}
+        />
+      )}
+      {settingsOpen && (
+        <SettingsModal
+          config={config}
+          initialSection={settingsSection}
+          onClose={() => { setSettingsOpen(false); setSettingsSection(undefined); }}
+        />
+      )}
+      {quitWarn && (
+        <QuitWarningModal
+          ptyCount={quitWarn.ptyCount}
+          onCancel={() => {
+            window.cth.cancelClose();
+            setQuitWarn(null);
+          }}
+          onConfirm={async () => { await window.cth.confirmClose(); }}
+        />
+      )}
+      {fullscreenAgentId && <FullscreenTerminal config={config} />}
+      <IdeShortcut />
+      {ideOpen && <IdePanel />}
+      <TaskDetailOverlay />
+      <AppOverlaySlot
+        transients={[
+          <ToastHost key="toasts" />,
+          <CompletionToast key="completion" />,
+          <DegradedToast key="degraded" />,
+          <UpdateToast key="update" />
+        ]}
+      />
+      {newFloorOpen && <NewFloorPicker config={config} onClose={() => setNewFloorOpen(false)} />}
+    </>
+  );
+
+  if (shellMode === 'pro') {
+    return (
+      <div style={{ width: '100vw', height: '100vh', overflow: 'hidden' }}>
+        <BootClock />
+        <BootSplashGate />
+        <BootOverlay onboardingComplete={config.onboardingComplete === true} />
+        <ProShell config={config} onAddAgent={() => setAddAgentOpen(true)} />
+        {sharedModals}
+      </div>
+    );
+  }
+
   return (
     <div style={{
       display: 'flex', flexDirection: 'column',
@@ -460,6 +518,7 @@ export function App() {
         {/* Usage limits: 28 px to match the buttons beside it. It takes the
             right hand push. */}
         <LimitsChip />
+        <ClassicShellToggle />
         {/* v0.3.4: theme + fullscreen live HERE (top right), not buried in the
             terminal header — and the theme darkens the whole app, terminals
             included (design/theme.ts + tokens.css dark block). */}
@@ -592,59 +651,7 @@ export function App() {
       </div>
 
       <AgentStrip config={config} />
-
-      {addAgentOpen && (
-        <AddAgentModal
-          onClose={closeAddAgentReview}
-          config={config}
-          onConfigChange={setConfig}
-        />
-      )}
-
-      {settingsOpen && (
-        <SettingsModal
-          config={config}
-          initialSection={settingsSection}
-          onClose={() => { setSettingsOpen(false); setSettingsSection(undefined); }}
-        />
-      )}
-
-      {/* The quit dialog: keep them running, or kill all and quit. */}
-      {quitWarn && (
-        <QuitWarningModal
-          ptyCount={quitWarn.ptyCount}
-          onCancel={() => {
-            window.cth.cancelClose();
-            setQuitWarn(null);
-          }}
-          onConfirm={async () => { await window.cth.confirmClose(); }}
-        />
-      )}
-
-      {fullscreenAgentId && <FullscreenTerminal config={config} />}
-      <IdeShortcut />
-      {ideOpen && <IdePanel />}
-      <TaskDetailOverlay />
-
-      {/* THE OVERLAY SLOT. At the app root and outside the floor region on
-          purpose: a finished run is a fact about this machine, not about
-          whichever pane happens to be open.
-
-          Every app-level transient goes through here rather than placing itself,
-          so they stack and cannot cover each other. Order is closest-to-corner
-          first, by urgency: the completion notice self-dismisses, the update
-          offer waits. */}
-      <AppOverlaySlot
-        transients={[
-          <ToastHost key="toasts" />,
-          <CompletionToast key="completion" />,
-          <DegradedToast key="degraded" />,
-          <UpdateToast key="update" />
-        ]}
-      />
-
-      {/* 0.5.3, B21: the New Floor picker; the ask comes from the app menu. */}
-      {newFloorOpen && <NewFloorPicker config={config} onClose={() => setNewFloorOpen(false)} />}
+      {sharedModals}
     </div>
   );
 }

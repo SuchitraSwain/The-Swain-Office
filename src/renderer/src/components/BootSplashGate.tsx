@@ -7,7 +7,12 @@ export function BootSplashGate() {
   const godStatus = useStore((s) => s.godStatus);
   const agentCount = useStore((s) => s.agents.length);
   useEffect(() => {
-    if (godStatus !== 'booting') noteSplashFact('orchestrator');
+    if (godStatus !== 'booting') {
+      noteSplashFact('orchestrator');
+      // Empty office is a valid roster answer — do not wait for agents.length > 0
+      // or the splash hangs until the 10s ceiling.
+      noteSplashFact('roster');
+    }
   }, [godStatus]);
   useEffect(() => {
     if (agentCount > 0) noteSplashFact('roster');

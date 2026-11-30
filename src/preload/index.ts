@@ -915,6 +915,16 @@ const api = {
     ipcRenderer.on('hive:message', listener);
     return () => ipcRenderer.removeListener('hive:message', listener);
   },
+  /** Needs-a-fix notices no floor has shown yet; taking them clears them. */
+  hiveTakeDegraded: (): Promise<Array<{ agentId: string; name: string; reason: string; message: string }>> =>
+    ipcRenderer.invoke('hive:takeDegraded').then((v) => (Array.isArray(v) ? v : []), () => []),
+  /** An agent started without something it needs — hooks or proxy bridge. Shown in-app;
+   *  the native toast stays gated on notifications. */
+  onHiveDegraded: (cb: (e: { agentId: string; name: string; reason: string; message: string }) => void): (() => void) => {
+    const listener = (_e: IpcRendererEvent, payload: { agentId: string; name: string; reason: string; message: string }) => cb(payload);
+    ipcRenderer.on('hive:degraded', listener);
+    return () => ipcRenderer.removeListener('hive:degraded', listener);
+  },
   /** Register a listener for hive tasks routed to non-Claude agents (e.g.
    *  Codex). Main emits this instead of bouncing; the renderer enqueues the
    *  raw text so the drain effect types it into the agent's REPL when idle. */

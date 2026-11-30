@@ -26,6 +26,7 @@ import {
 } from './git';
 import { linkWorktreeDeps, unlinkWorktreeDeps } from './worktreeDeps';
 import { HiveManager, type AgentMeta, type HiveMessage, type HiveTask } from './hive';
+import { PendingNotices, type DegradedNotice } from './degradedPending';
 import { HookServer } from './hooks';
 import { CircuitBreaker, type BreakerInput } from './breaker';
 import { CumulativeSampleGate, type UsageProvider } from './usage';
@@ -249,9 +250,17 @@ function publishInstallNotice(id: string, notice: InstallNotice | null, owner: E
   const wc = owner && !owner.isDestroyed() ? owner : liveWebContents();
   try { wc?.send(`pty:install:${id}`, notice); } catch { /* window gone */ }
 }
+/** Needs-a-fix notices no floor has shown yet (degradedPending.ts). */
+const degradedPending = new PendingNotices();
 const hive = new HiveManager(
   () => readConfig().harnessHome,
   (channel, payload) => {
+    if (channel === 'hive:degraded' && payload && typeof payload === 'object') {
+      const n = payload as DegradedNotice;
+      if (typeof n.agentId === 'string' && typeof n.name === 'string' && typeof n.reason === 'string' && typeof n.message === 'string') {
+        degradedPending.add(n);
+      }
+    }
     const wc = liveWebContents();
     if (!wc) return false;
     try { wc.send(channel, payload); return true; } catch { return false; }
@@ -3496,6 +3505,8 @@ ipcMain.handle('roster:read', () => roster.read());
 ipcMain.handle('roster:write', (_evt, snap: unknown) => roster.write(snap));
 
 // ─── IPC: hive (multi-agent coordination) ───────────────────────────────────
+// Needs-a-fix notices waiting for DegradedToast (sign-in door, onboarding). Taking clears them.
+ipcMain.handle('hive:takeDegraded', () => degradedPending.take());
 ipcMain.handle('hive:registry', () => hive.registry());
 ipcMain.handle('hive:renameAgent', (_evt, id: unknown, name: unknown) => {
   if (typeof id !== 'string' || typeof name !== 'string') {

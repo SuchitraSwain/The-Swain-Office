@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { holdBootSplash } from './components/bootSplash';
 import brandLogo from '@brand/logo.png?url';
 import './design/global.css';
 import './i18n';
@@ -31,6 +32,7 @@ if (typeof window.cth?.hiveRegistry !== 'function') {
   const hint = document.querySelector('#cth-splash .hint');
   if (hint) hint.textContent = 'This tab is only the Vite server. Use the Swain Office desktop window.';
 } else {
+  holdBootSplash(document);
   createRoot(root).render(
     <StrictMode>
       <App />

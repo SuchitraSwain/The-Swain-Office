@@ -101,3 +101,17 @@ footer {
 }
 .pro-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
 .pro-card p { margin: 0; color: var(--muted); }
+[hidden] { display: none !important; }
+.dlsplit { position: relative; display: inline-flex; align-items: stretch; }
+.dlsplit .dl-more { border-left: 1px solid rgba(224, 192, 106, 0.25); padding-inline: 12px; }
+.dl-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 220px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 20;
+}
+.dl-menu[hidden] { display: none; }
+.dl-menu a { padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+.dl-menu a:hover { background: var(--paper-2); }
+@media (max-width: 720px) {
+  .nav-links .txt { display: none; }
+}

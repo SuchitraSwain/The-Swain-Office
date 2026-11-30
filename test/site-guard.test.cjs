@@ -26,6 +26,14 @@ describe('site chrome', () => {
   });
 });
 
+describe('required marketing pages', () => {
+  for (const p of ['pricing.html', 'contact.html', 'pro/index.html']) {
+    it(`requires ${p}`, () => {
+      assert.equal(fs.existsSync(path.join(docs, p)), true);
+    });
+  }
+});
+
 describe('forbidden brand/pricing strings', () => {
   const pages = [
     'index.html',

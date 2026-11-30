@@ -215,11 +215,25 @@
     "eraseEverything": "erase everything & restart",
     "nav": {
       "general": "General",
+      "theme": "Theme",
       "prerequisites": "Prerequisites",
       "agentsModels": "Agents & Models",
       "autonomyBudgets": "Autonomy & Budgets",
       "voice": "Orchestrator's voice",
-      "memoryKnowledge": "Memory & Knowledge"
+      "memoryKnowledge": "Memory & Knowledge",
+      "mcpServers": "MCP Servers"
+    },
+    "theme": {
+      "heading": "Office looks",
+      "lede": "Switch the floor between Classic, Desk and Halloween After Hours. Names, memory and work stay the same — only the room changes.",
+      "classic": "Classic",
+      "classicDesc": "The default floor. Agents at their desks.",
+      "desk": "Desk",
+      "deskDesc": "A quieter desk layout for focused work.",
+      "halloween": "Halloween After Hours",
+      "halloweenDesc": "Dusk, lanterns and bats on the desks.",
+      "active": "Active",
+      "fine": "More simulation looks may ship later. Everything here runs locally — no cloud theme store."
     },
     "changeHome": {
       "newHome": "New home folder",

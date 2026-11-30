@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { useStore, selectedAgent } from '@/store/store';
 import { MessageQueueComposer } from '@/components/MessageQueueComposer';
 import { MichaelBooting } from '@/components/MichaelBooting';
+import { useOfficeLook } from '@/design/officeLook';
 
 const OfficeFloor = lazy(async () => ({
   default: (await import('@/scene/office/OfficeFloor')).OfficeFloor
@@ -11,12 +12,13 @@ export function ProHome({ onAddAgent }: { onAddAgent: () => void }) {
   const agent = useStore(selectedAgent);
   const agentCount = useStore((s) => s.agents.length);
   const godStatus = useStore((s) => s.godStatus);
+  const officeLook = useOfficeLook();
 
   return (
     <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: 'var(--cth-cream-100)' }}>
       <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
         <Suspense fallback={<div style={{ width: '100%', height: '100%', background: 'var(--cth-cream-50)' }} />}>
-          <OfficeFloor />
+          <OfficeFloor key={officeLook} />
         </Suspense>
         {agentCount === 0 && godStatus === 'booting' && <MichaelBooting />}
         {agentCount === 0 && godStatus !== 'booting' && (

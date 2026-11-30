@@ -1,13 +1,15 @@
 // The office floor's layout contract: the constants the scene reads (errand
 // spots, coffee economy tiles, prop anchors, seat names, tileset URLs, palette,
 // monitor gids), kept as data beside the map so OfficeFloor.tsx stays generic.
-// There is one office: the default one.
+// One map; Classic / Desk / Halloween After Hours are look variants
+// (palette + season). The engine stays generic.
 //
 // The engine (TiledMapRenderer / BFS pathfinding / Camera / sprite animation)
 // is fully generic and needs no change.
 
 import type { Texture } from 'pixi.js';
 import { colors } from '@/design/tokens';
+import type { OfficeLook } from '@shared/officeLook';
 import {
   CAST_BY_NAME,
   getCastFrames,
@@ -124,7 +126,7 @@ export interface ThemeConfig {
   art: Readonly<{ x: number; y: number; w: number; h: number }>;
 }
 
-/** The office. */
+/** The office (Classic / Halloween share this base; Desk overrides palette). */
 export const OFFICE_THEME: ThemeConfig = {
   mapRaw: officeMapRaw,
   art: OFFICE_FLOOR,
@@ -199,3 +201,18 @@ export const OFFICE_THEME: ThemeConfig = {
     defaultCharacter: DEFAULT_CHARACTER,
   },
 };
+
+/** Desk look: same map, dusk clear color and quieter sticky notes. */
+const DESK_THEME: ThemeConfig = {
+  ...OFFICE_THEME,
+  palette: {
+    background: 0x1e2430,
+    noteColors: { todo: 0xe8d9a0, doing: 0x8eb8d0, blocked: 0xd49090, done: 0x90c8a0 },
+  },
+};
+
+/** Theme data for the active office look. Halloween uses the Classic base;
+ *  season decorations are applied separately via design/season.ts. */
+export function themeForLook(look: OfficeLook): ThemeConfig {
+  return look === 'desk' ? DESK_THEME : OFFICE_THEME;
+}

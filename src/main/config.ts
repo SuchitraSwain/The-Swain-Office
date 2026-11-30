@@ -371,8 +371,12 @@ export interface HarnessConfig {
   /** The season the office is dressed for (0.5.5, founder 28 Sep 2026). Free,
    *  and OFF by default from 0.5.8: unset means 'none', the general look,
    *  shown as "General" in Settings, General. The stored strings match
-   *  renderer design/season.ts, which the renderer mirrors this into. */
+   *  renderer design/season.ts, which the renderer mirrors this into.
+   *  Kept in sync when Settings → Theme writes officeLook. */
   seasonalTheme?: 'halloween' | 'none';
+  /** Floor look: Classic, Desk (dusk palette), or Halloween After Hours.
+   *  Settings → Theme; unset falls back via shared/officeLook resolveOfficeLook. */
+  officeLook?: 'classic' | 'desk' | 'halloween';
   /** Anonymous product analytics (PostHog) — the exact events/properties are
    *  documented in TELEMETRY.md. Default ON (opt-out, like autoUpdate); builds
    *  without an injected key and environments with DO_NOT_TRACK set never send
@@ -585,6 +589,7 @@ const DEFAULTS: HarnessConfig = {
   responder: undefined,
   webhookResponder: undefined,
   seasonalTheme: undefined,
+  officeLook: undefined,
   realtimeVoiceEnabled: false,
   realtimeIdleDisconnectMs: 180_000,
   webhookEnabled: false,

@@ -61,16 +61,16 @@ drives the CLI logins/subscriptions the user already has.
 - Homepage + FAQ: https://the-swain-office.vercel.app/
 - Blog index (118 articles): https://the-swain-office.vercel.app/blog/
 - v0.3.7 auto-update write-up: https://the-swain-office.vercel.app/blog/why-our-auto-update-never-ran/
-- v0.3.5 launch post: https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-3-5/
+- v0.3.5 launch post: https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-3-5/
 - Changelog: https://github.com/SuchitraSwain/The-Swain-Office/blob/main/CHANGELOG.md
 - Message-queue delivery contract: https://github.com/SuchitraSwain/The-Swain-Office/blob/main/docs/message-queue.md
 
 ## Guides by topic
 
 Getting started:
-- https://the-swain-office.vercel.app/blog/how-to-install-and-use-munder-difflin/
-- https://the-swain-office.vercel.app/blog/your-first-hour-with-munder-difflin/
-- https://the-swain-office.vercel.app/blog/munder-difflin-faq/
+- https://the-swain-office.vercel.app/blog/how-to-install-and-use-the-swain-office/
+- https://the-swain-office.vercel.app/blog/your-first-hour-with-the-swain-office/
+- https://the-swain-office.vercel.app/blog/the-swain-office-faq/
 - https://the-swain-office.vercel.app/blog/how-to-hire-from-the-agent-gallery/
 
 Orchestration:
@@ -88,10 +88,10 @@ Features:
 - https://the-swain-office.vercel.app/blog/trigger-ai-agents-from-slack/ (Slack)
 
 Comparisons:
-- https://the-swain-office.vercel.app/blog/qm-vs-munder-difflin/
-- https://the-swain-office.vercel.app/blog/claude-squad-vs-munder-difflin/
-- https://the-swain-office.vercel.app/blog/orca-vs-munder-difflin/
-- https://the-swain-office.vercel.app/blog/cline-vs-munder-difflin/
+- https://the-swain-office.vercel.app/blog/qm-vs-the-swain-office/
+- https://the-swain-office.vercel.app/blog/claude-squad-vs-the-swain-office/
+- https://the-swain-office.vercel.app/blog/orca-vs-the-swain-office/
+- https://the-swain-office.vercel.app/blog/cline-vs-the-swain-office/
 - https://the-swain-office.vercel.app/blog/best-claude-code-multi-agent-tools/
 - https://the-swain-office.vercel.app/blog/claude-code-git-worktrees-vs-hive/
 

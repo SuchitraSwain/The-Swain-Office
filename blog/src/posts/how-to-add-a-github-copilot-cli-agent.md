@@ -6,7 +6,7 @@ category: guides
 categoryLabel: Guides
 type: Technical
 primaryKeyword: "github copilot cli agent"
-secondaryKeywords: ["add github copilot cli agent", "copilot cli multi-agent", "copilot -p print mode", "github copilot cli munder difflin", "copilot cli model picker"]
+secondaryKeywords: ["add github copilot cli agent", "copilot cli multi-agent", "copilot -p print mode", "github copilot cli The Swain Office", "copilot cli model picker"]
 tags: ["Guides", "GitHub Copilot", "CLI Agents", "Multi-Agent", "Engines"]
 author:
   name: Suchitra Swain
@@ -34,7 +34,7 @@ This guide walks the whole path: install, hire, model choice, what auto-mode cha
 
 ## Step 0: have the floor running
 
-You need The Swain Office itself first — if you don't, [the install guide](/blog/how-to-install-and-use-munder-difflin/) covers it in a few minutes. Everything below assumes you're looking at the office floor with Michael seated in his office.
+You need The Swain Office itself first — if you don't, [the install guide](/blog/how-to-install-and-use-the-swain-office/) covers it in a few minutes. Everything below assumes you're looking at the office floor with Michael seated in his office.
 
 ## Step 1: install Copilot CLI (or don't — the harness will offer)
 

@@ -11,9 +11,9 @@
 ## Global Constraints
 
 - Dark After Hours tokens only (`--paper` `#2A2723`, `--accent` `#E0C06A`); no cream/light Munder theme.
-- Brand strings: The Swain Office / SuchitraSwain only — never `Munder Difflin`, `munderdiffl.in`, `harnessmd.com`, or their Ads IDs.
+- Brand strings: The Swain Office / SuchitraSwain only — never `The Swain Office`, `the-swain-office.vercel.app`, `github.com/SuchitraSwain/The-Swain-Office`, or their Ads IDs.
 - Pricing: free-first tiers only (Free / The Desk / Voice at `$0`); no `$39` / `$138` / Teams seat Stripe copy.
-- Download fallback: `https://github.com/SuchitraSwain/The-Swain-Office/releases` (never harnessmd download).
+- Download fallback: `https://github.com/SuchitraSwain/The-Swain-Office/releases` (never the-swain-office download).
 - Contact primary: GitHub Issues `https://github.com/SuchitraSwain/The-Swain-Office/issues` (no invented email).
 - Skip `refund.html` (no paid checkout).
 - Do not rewrite the chapter-story structure of `docs/index.html` into Munder’s cream landing.
@@ -307,9 +307,9 @@ const path = require('node:path');
 
 const docs = path.join(__dirname, '../docs');
 const FORBIDDEN = [
-  'munderdiffl.in',
-  'harnessmd.com',
-  'Munder Difflin',
+  'the-swain-office.vercel.app',
+  'github.com/SuchitraSwain/The-Swain-Office',
+  'The Swain Office',
   'AW-18388216863',
   '$39',
   '$138'
@@ -828,7 +828,7 @@ Run:
 
 ```bash
 node --test test/site-download.test.cjs test/site-guard.test.cjs
-rg -n "harnessmd\.com|munderdiffl\.in|\\\$39|\\\$150" docs/index.html docs/pricing.html docs/contact.html docs/pro/index.html || true
+rg -n "the-swain-office\.com|munderdiffl\.in|\\\$39|\\\$150" docs/index.html docs/pricing.html docs/contact.html docs/pro/index.html || true
 ```
 
 Expected: tests PASS; rg finds no forbidden commercial strings (`$150` gone from schema).
@@ -881,7 +881,7 @@ Do **not** paste Munder’s quote wall.
 ```bash
 node --test test/site-download.test.cjs test/site-guard.test.cjs
 rg -n "pricing\.html|contact\.html|/pro/" docs/sitemap.xml blog/src/sitemap.njk
-rg -n "harnessmd\.com|munderdiffl\.in|Munder Difflin|\\\$39|\\\$138" docs/index.html docs/pricing.html docs/contact.html docs/pro docs/assets || true
+rg -n "the-swain-office\.com|munderdiffl\.in|The Swain Office|\\\$39|\\\$138" docs/index.html docs/pricing.html docs/contact.html docs/pro docs/assets || true
 ```
 
 Expected: tests PASS; sitemap lists new pages; no forbidden strings.

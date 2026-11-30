@@ -23,7 +23,7 @@ Pick Google Antigravity if you want a free plan that includes its desktop agent 
 
 The Antigravity here is Google's agent platform, not the 360 degree drone that shares its name and has yet to fix a flaky test. It launched as an IDE on 18 Nov 2025. Google I/O on 19 May 2026 added the Antigravity 2.0 desktop app, a terminal CLI called `agy` and an SDK beside that IDE, and extensions for other IDEs followed on 20 Aug 2026.
 
-You can pick one and stop there. Or run both side by side in [The Swain Office](https://the-swain-office.vercel.app/download), a free and open source desktop app where every agent picks its own engine: a Claude Code agent at one desk, an Antigravity agent at the next, each a real CLI in its own terminal, signed in with accounts you already have. Our [install guide](/blog/how-to-install-and-use-munder-difflin/) walks through the free Antigravity route.
+You can pick one and stop there. Or run both side by side in [The Swain Office](https://the-swain-office.vercel.app/download), a free and open source desktop app where every agent picks its own engine: a Claude Code agent at one desk, an Antigravity agent at the next, each a real CLI in its own terminal, signed in with accounts you already have. Our [install guide](/blog/how-to-install-and-use-the-swain-office/) walks through the free Antigravity route.
 
 ## What is the difference between Claude Code and Antigravity?
 
@@ -59,7 +59,7 @@ As two plain CLIs wired differently, per the 0.5.2 source (`src/shared/agentProv
 
 A Claude Code agent launches `claude`. Auto mode, when switched on, adds `--permission-mode bypassPermissions`. Only Claude Code takes the office's identity through `--append-system-prompt` and hooks through `--settings`, and if `claude` is missing the app installs it with npm or Anthropic's native installer.
 
-An Antigravity agent launches `agy`, and auto mode adds `--dangerously-skip-permissions`, which `agy --help` describes as "Auto-approve all tool permission requests without prompting". Its brief arrives as the first turn through `agy -i`, and a restart resumes with `--conversation`. For live status and message delivery the app writes a `munder-hive` hook group to both `~/.gemini/config/hooks.json` and `~/.gemini/antigravity-cli/hooks.json`, because `agy` loads hooks from one file and fires them from the other. The hook script does nothing without an agent ID, so your own `agy` sessions are left alone. Two limits: 0.5.2 has no bundled installer for `agy`, so a missing CLI gets a manual install message, and the app drives the CLI, not the Antigravity 2.0 app or the IDE.
+An Antigravity agent launches `agy`, and auto mode adds `--dangerously-skip-permissions`, which `agy --help` describes as "Auto-approve all tool permission requests without prompting". Its brief arrives as the first turn through `agy -i`, and a restart resumes with `--conversation`. For live status and message delivery the app writes a `swain-hive` hook group to both `~/.gemini/config/hooks.json` and `~/.gemini/antigravity-cli/hooks.json`, because `agy` loads hooks from one file and fires them from the other. The hook script does nothing without an agent ID, so your own `agy` sessions are left alone. Two limits: 0.5.2 has no bundled installer for `agy`, so a missing CLI gets a manual install message, and the app drives the CLI, not the Antigravity 2.0 app or the IDE.
 
 ## Which should you pick, Claude Code or Antigravity?
 

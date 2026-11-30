@@ -256,7 +256,7 @@ const stampI = (x, y, s = 1) => `<path d="M${x - 20 * s} ${y} h${40 * s} v${8 * 
 // Bespoke rich hero scenes for flagship guides — keyed by slug, they override
 // the archetype. Denser: more props, more story, a few more (short) labels.
 const RICH = {
-  "your-first-hour-with-munder-difflin"(r, A) {
+  "your-first-hour-with-the-swain-office"(r, A) {
     let s = `<path d="M120 700 L1480 700"/>`;
     // stage 1: the download box
     s += box(150, 590, 120, 100) + `<path d="M210 610 v40 m-14 -14 l14 14 l14 -14"/>`;
@@ -281,7 +281,7 @@ const RICH = {
     s += `<path d="M1040 580 C 1090 570, 1120 555, 1165 540" marker-end="url(#ah)"/>`;
     return s + txt(150, 240, "one hour, four moves", BLUE, 34);
   },
-  "how-to-install-and-use-munder-difflin"(r, A) {
+  "how-to-install-and-use-the-swain-office"(r, A) {
     let s = `<path d="M140 700 L1460 700"/>`;
     // big terminal running the install
     s += terminal(430, 250, 480, 300);
@@ -371,26 +371,26 @@ const RICH = {
 
 // Bespoke rich note vignettes, keyed "slug#n" — override NOTES for these posts.
 const RICHNOTE = {
-  "your-first-hour-with-munder-difflin#1"(r) {
+  "your-first-hour-with-the-swain-office#1"(r) {
     let s = checklist(360, 130, 300, [true, true, true, true]);
     s += txt(370, 105, "git ✓  node ✓  uv ✓  engines ✓", AMBER, 26);
     s += hei(850, 330, 0.8, { legs: "stand", armL: "out", armR: "down" }) + wrench(950, 240, 0.9);
     return s;
   },
-  "your-first-hour-with-munder-difflin#2"(r) {
+  "your-first-hour-with-the-swain-office#2"(r) {
     let s = desk(320, 420, 560) + terminal(380, 250, 240, 150);
     s += gauge(760, 330, 54) + txt(700, 410, "context left", BLUE, 25);
     s += hei(280, 350, 0.66, { legs: "none", armR: "out", armL: "none" }) + mug(680, 418, 0.9);
     return s;
   },
-  "how-to-install-and-use-munder-difflin#1"(r) {
+  "how-to-install-and-use-the-swain-office#1"(r) {
     let s = checklist(380, 110, 320, [true, true, false, true]);
     s += txt(390, 88, "prerequisites", AMBER, 26);
     s += hei(880, 320, 0.8, { legs: "stand", armR: "out", armL: "down" });
     s += bubble(940, 130, 200, 78, -1) + txt(975, 178, "I'll install it", BLUE, 24);
     return s;
   },
-  "how-to-install-and-use-munder-difflin#2"(r) {
+  "how-to-install-and-use-the-swain-office#2"(r) {
     let s = `<rect x="380" y="110" width="330" height="330" rx="8"/>`;
     s += `<path d="M410 170 h180 M410 225 h240 M410 280 h150 M410 335 h210"/>`;
     s += hei(560, 395, 0.42, { legs: "none", armL: "none", armR: "none" });

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://munderdifflin-hires.dev/spec/hire.schema.json",
+  "$id": "https://the-swain-office-hires.dev/spec/hire.schema.json",
   "title": "The Swain Office hire manifest (v1)",
   "description": "A portable, shareable agent role template for The Swain Office multi-agent harness. A manifest never auto-spawns an agent: importing it only pre-fills the Add-Agent modal for human review.",
   "type": "object",

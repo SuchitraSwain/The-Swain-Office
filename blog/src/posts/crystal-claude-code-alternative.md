@@ -82,7 +82,7 @@ on macOS, Windows, and Linux.
 - **Move to a hive** if you want shared memory, inter-agent messaging, and an orchestrator — agents
   that act as one team instead of parallel strangers.
 
-See also: a head-to-head [Claude Squad vs The Swain Office](/blog/claude-squad-vs-munder-difflin/) and
+See also: a head-to-head [Claude Squad vs The Swain Office](/blog/claude-squad-vs-the-swain-office/) and
 the full [roundup of multi-agent Claude Code tools](/blog/best-claude-code-multi-agent-tools/).
 
 ---

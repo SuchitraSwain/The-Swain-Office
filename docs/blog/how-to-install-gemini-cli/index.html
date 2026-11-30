@@ -71,7 +71,7 @@
   "author": { "@type": "Person", "name": "Suchitra Swain" },
   "publisher": {
     "@type": "Organization",
-    "name": "Munder Difflin",
+    "name": "The Swain Office",
     "logo": { "@type": "ImageObject", "url": "https://the-swain-office.vercel.app/logo.png" }
   },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://the-swain-office.vercel.app/blog/how-to-install-gemini-cli/" },
@@ -146,8 +146,8 @@
 <body class="theme-press">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav id="nav">
-  <a class="brand" href="https://the-swain-office.vercel.app" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
+  <a class="brand" href="https://the-swain-office.vercel.app" aria-label="The Swain Office home">
+    <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="The Swain Office, Inc. — Multi-Agent Harness" />
   </a>
   <span class="spacer"></span>
   <div class="links">
@@ -190,7 +190,7 @@
     <div class="prose">
       <p>To install Gemini CLI, get Node 20 or newer, run <code>npm install -g @google/gemini-cli</code>, then type <code>gemini</code> in a project folder and sign in. MacPorts and <code>npx</code> work too. One catch: since 18 Jun 2026, Google no longer serves free, AI Pro or Ultra accounts in Gemini CLI, so you need a paid API key, Vertex AI or a work licence.</p>
 <p>This is Google’s open source terminal agent, published on npm as <code>@google/gemini-cli</code> under Apache 2.0. It is not Antigravity CLI (<code>agy</code>), the tool Google moved individual users to, and it is not the Gemini app. The npm registry listed 0.59.0 as the latest stable release on 14 Sep 2026.</p>
-<p>You can install it and keep it current by hand, or use <a href="https://the-swain-office.vercel.app/download">The Swain Office</a>, a free and open source desktop app that runs Gemini CLI agents next to Claude Code, Codex and other CLIs in one office. As of 0.5.2, Gemini CLI is a built-in engine. Start a Gemini agent on a machine without <code>gemini</code> and the app runs <code>npm install -g @google/gemini-cli</code> in that agent’s terminal, tries to install Node first if npm is missing or its Node is older than 20, then relaunches the agent. The app’s hook bridge goes into a per agent settings file, so your own <code>~/.gemini/settings.json</code> is left alone. It can’t restore access Google has stopped serving, though. The <a href="/blog/how-to-install-and-use-munder-difflin/">The Swain Office install guide</a> walks through setup.</p>
+<p>You can install it and keep it current by hand, or use <a href="https://the-swain-office.vercel.app/download">The Swain Office</a>, a free and open source desktop app that runs Gemini CLI agents next to Claude Code, Codex and other CLIs in one office. As of 0.5.2, Gemini CLI is a built-in engine. Start a Gemini agent on a machine without <code>gemini</code> and the app runs <code>npm install -g @google/gemini-cli</code> in that agent’s terminal, tries to install Node first if npm is missing or its Node is older than 20, then relaunches the agent. The app’s hook bridge goes into a per agent settings file, so your own <code>~/.gemini/settings.json</code> is left alone. It can’t restore access Google has stopped serving, though. The <a href="/blog/how-to-install-and-use-the-swain-office/">The Swain Office install guide</a> walks through setup.</p>
 <h2 id="who-can-still-use-gemini-cli-after-june-2026" tabindex="-1">Who can still use Gemini CLI after June 2026? <a class="anchor" href="#who-can-still-use-gemini-cli-after-june-2026" aria-hidden="true">#</a></h2>
 <p>Organisations on a Gemini Code Assist Standard or Enterprise licence can, and so can anyone paying for API access. Paid Vertex AI still works too, since Google now calls it <a href="https://cloud.google.com/products/gemini-enterprise-agent-platform">Gemini Enterprise Agent Platform</a>. <a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/">Google’s announcement of 19 May 2026</a> said that on 18 Jun 2026 Gemini CLI would “stop serving requests for Google AI Pro and Ultra, as well as those using it free of charge” (Code Assist for individuals), and that it “will remain accessible via paid Gemini and Gemini Enterprise Agent Platform API keys”. Every page of the Gemini CLI docs now carries a banner saying that for unpaid tier and Google One users, Gemini CLI “was replaced by Antigravity CLI” on that date.</p>
 <p>The <a href="https://geminicli.com/docs/resources/quota-and-pricing/">quota page</a>, last updated 18 Jun 2026, still shows 1,000 free requests a day for a personal Google sign in, which is history now. It also lists an unpaid API key tier of 250 requests a day on Flash, but the announcement only names paid keys, so don’t build a workflow on the free one. If you are an individual on AI Pro or Ultra, Google’s route is Antigravity, and <a href="/blog/claude-code-vs-antigravity/">Claude Code vs Antigravity</a> covers what that tool does.</p>
@@ -354,8 +354,8 @@ gemini</code></pre>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
-      <a class="foot-brand brand" href="https://the-swain-office.vercel.app" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
+      <a class="foot-brand brand" href="https://the-swain-office.vercel.app" aria-label="The Swain Office home">
+        <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="The Swain Office, Inc. — Multi-Agent Harness" />
       </a>
       <div class="foot-links">
         <a href="/blog/">Latest</a>
@@ -367,7 +367,7 @@ gemini</code></pre>
       </div>
     </div>
     <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
+      © 2026 The Swain Office · Local-first · MIT-licensed ·
       Built on <a href="https://the-swain-office.vercel.app">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
       Run an office of agents while you sleep.
     </div>

@@ -90,7 +90,7 @@ including Claude Code, Codex, Gemini and Aider, each in its own workspace. It ne
   messaging each other, so deciding who does what stays with you.
 
 Best for: terminal people running a handful of independent tasks. More in
-[Claude Squad vs The Swain Office](/blog/claude-squad-vs-munder-difflin/).
+[Claude Squad vs The Swain Office](/blog/claude-squad-vs-the-swain-office/).
 
 ## Conductor: the polished Mac app, now with a cloud
 

@@ -6,19 +6,19 @@ Source of truth for Pass 1 (marketing site). Pass 2 (app engine) is scoped but n
 
 ## Goal
 
-Keep The Swain Office’s dark After Hours identity, and bring over the marketing-site capabilities that Munder Difflin added after Swain forked, without becoming a cream/light clone of munderdiffl.in.
+Keep The Swain Office’s dark After Hours identity, and bring over the marketing-site capabilities that The Swain Office added after Swain forked, without becoming a cream/light clone of the-swain-office.vercel.app.
 
 ## Non-goals (Pass 1)
 
 - Do not replace the chapter-story landing with Munder’s cream landing.
-- Do not copy Munder’s Stripe / harnessmd prices ($39 Pro, $138 Max, Teams seats).
+- Do not copy Munder’s Stripe / the-swain-office prices ($39 Pro, $138 Max, Teams seats).
 - Do not copy Munder’s social-proof wall numbers, Google Ads, Razorpay review pages as their product.
 - Do not port the Electron `src/core` / 0.6.0 app refactor in Pass 1.
 - Do not drop Swain-only product surface (Conference Room, Stage, freeflow, OfficeThemePicker).
 
 ## Context
 
-| Item | Munder Difflin | The Swain Office |
+| Item | The Swain Office | The Swain Office |
 |---|---|---|
 | App version (package) | 0.6.0 | 0.5.2 |
 | Landing | Cream redesign + `docs/assets/` kit | Dark After Hours chapter story |
@@ -79,7 +79,7 @@ Dedicated dark pricing page.
 Dark contact page for The Swain Office / Suchitra Swain.
 
 - Support email or GitHub issues as primary channels (use real Swain contacts already in the repo if present; otherwise GitHub Issues + README contact).
-- No harnessmd / Razorpay / founder-India copy from Munder.
+- No the-swain-office / Razorpay / founder-India copy from Munder.
 
 ### 4. `docs/pro/index.html`
 
@@ -123,7 +123,7 @@ No new build step. Pages are static HTML/CSS/JS like today.
 
 - Release assets: GitHub Releases API or a small static map in page JS pointing at known asset name patterns for the latest tag.
 - If API fetch fails (CORS/rate), degrade to `https://github.com/SuchitraSwain/The-Swain-Office/releases`.
-- Do not deep-link harnessmd.com download.
+- Do not deep-link github.com/SuchitraSwain/The-Swain-Office download.
 
 ## Error handling
 
@@ -134,7 +134,7 @@ No new build step. Pages are static HTML/CSS/JS like today.
 
 - Open `docs/index.html`, `pricing.html`, `contact.html`, `pro/index.html` locally and on Vercel preview.
 - Check desktop + mobile nav, download menu on mac/win/linux UA (or forced OS in JS).
-- Confirm no cream backgrounds, no Munder brand strings, no harnessmd CTAs.
+- Confirm no cream backgrounds, no Munder brand strings, no the-swain-office CTAs.
 - Confirm sitemap lists new pages.
 - Spot-check FAQ vs pricing tier consistency.
 

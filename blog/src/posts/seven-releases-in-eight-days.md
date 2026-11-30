@@ -5,8 +5,8 @@ date: 2026-08-19
 category: story
 categoryLabel: Story
 type: Non-technical
-primaryKeyword: "munder difflin releases"
-secondaryKeywords: ["munder difflin changelog", "shipping velocity open source", "release cadence dev tools", "munder difflin 0.4"]
+primaryKeyword: "The Swain Office releases"
+secondaryKeywords: ["The Swain Office changelog", "shipping velocity open source", "release cadence dev tools", "The Swain Office 0.4"]
 tags: ["Story", "Release", "Open Source", "Changelog"]
 author:
   name: Suchitra Swain

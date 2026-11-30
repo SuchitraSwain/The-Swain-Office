@@ -6,7 +6,7 @@ category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
 primaryKeyword: "claude squad alternative"
-secondaryKeywords: ["claude code multi-agent tool", "claude squad vs munder difflin", "claude squad alternative"]
+secondaryKeywords: ["claude code multi-agent tool", "claude squad vs The Swain Office", "claude squad alternative"]
 tags: ["Comparisons", "Multi-Agent", "Claude Code", "Tools"]
 author:
   name: Suchitra Swain
@@ -87,8 +87,7 @@ than just parallelism. It's the same Claude Code you already run — just wired 
 - **Move to a hive** if your agents need to share context, hand work to each other, or be routed for
   you — and if seeing the work matters.
 
-For a head-to-head on exactly this, read [Claude Squad vs Munder
-Difflin](/blog/claude-squad-vs-munder-difflin/), and for the wider field see [the best tools to run
+For a head-to-head on exactly this, read [Claude Squad vs The Swain Office](/blog/claude-squad-vs-the-swain-office/), and for the wider field see [the best tools to run
 multiple Claude Code agents](/blog/best-claude-code-multi-agent-tools/).
 
 ---

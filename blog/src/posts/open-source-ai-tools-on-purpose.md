@@ -82,7 +82,7 @@ your data and confirm what the tool is doing with it.
 ## Built in public — including this post
 
 Building in the open also means the work itself is visible: the commits, the architecture decisions, the
-[reasons behind them](/blog/why-we-built-munder-difflin/). There's a fitting proof of it in your hands
+[reasons behind them](/blog/why-we-built-the-swain-office/). There's a fitting proof of it in your hands
 right now — this blog is written and maintained by the hive of agents the tool runs, working in their
 own branches and committing source for review. The system documenting itself in public is about as
 on-the-nose a demonstration of "built in the open" as you'll find.

@@ -73,8 +73,8 @@
   </entry>
   <entry>
     <title>How to Connect Slack to The Swain Office 0.5.2</title>
-    <link href="https://the-swain-office.vercel.app/blog/connect-slack-to-munder-difflin/" />
-    <id>https://the-swain-office.vercel.app/blog/connect-slack-to-munder-difflin/</id>
+    <link href="https://the-swain-office.vercel.app/blog/connect-slack-to-the-swain-office/" />
+    <id>https://the-swain-office.vercel.app/blog/connect-slack-to-the-swain-office/</id>
     <published>2026-09-14T00:00:00.000Z</published>
     <updated>2026-09-14T00:00:00.000Z</updated><category term="Guides" />
     <summary>Connect Slack to The Swain Office 0.5.2: create the Slack app, add the bot scopes, pick one of three connection modes, and get answers in the thread.</summary>
@@ -193,16 +193,16 @@
   </entry>
   <entry>
     <title>The Swain Office 0.5.2: Pro, the Stapler and Everything Since 0.4.6</title>
-    <link href="https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-5-2/" />
-    <id>https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-5-2/</id>
+    <link href="https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-5-2/" />
+    <id>https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-5-2/</id>
     <published>2026-09-10T00:00:00.000Z</published>
     <updated>2026-09-10T00:00:00.000Z</updated><category term="Story" />
     <summary>The Swain Office 0.5.2 is out: how to install it, how to start Pro, what Pro adds, what changed since 0.4.6, and the end of signed Community builds.</summary>
   </entry>
   <entry>
     <title>Launching The Swain Office v0.4.6: It Speaks Chinese and Arabic Now</title>
-    <link href="https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-4-6/" />
-    <id>https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-4-6/</id>
+    <link href="https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-4-6/" />
+    <id>https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-4-6/</id>
     <published>2026-08-27T00:00:00.000Z</published>
     <updated>2026-08-27T00:00:00.000Z</updated><category term="Story" />
     <summary>v0.4.6 adds Chinese and Arabic interfaces with right-to-left support, ships its fonts inside the app so nothing is fetched from Google, and makes the updater actually update itself instead of pointing at a download page.</summary>
@@ -233,8 +233,8 @@
   </entry>
   <entry>
     <title>Launching The Swain Office v0.4.4: Windows Agents Can Finally Talk</title>
-    <link href="https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-4-4/" />
-    <id>https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-4-4/</id>
+    <link href="https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-4-4/" />
+    <id>https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-4-4/</id>
     <published>2026-08-19T00:00:00.000Z</published>
     <updated>2026-08-19T00:00:00.000Z</updated><category term="Story" />
     <summary>v0.4.4 fixes the bug that silently broke agent-to-agent messaging on Windows, starts hive services on the very first run, rebuilds dark mode so you can read it, and adds a 227-skill catalog, a Prerequisites page, and designed release notes.</summary>
@@ -289,16 +289,16 @@
   </entry>
   <entry>
     <title>What Reddit Told Us About The Swain Office</title>
-    <link href="https://the-swain-office.vercel.app/blog/what-reddit-told-us-about-munder-difflin/" />
-    <id>https://the-swain-office.vercel.app/blog/what-reddit-told-us-about-munder-difflin/</id>
+    <link href="https://the-swain-office.vercel.app/blog/what-reddit-told-us-about-the-swain-office/" />
+    <id>https://the-swain-office.vercel.app/blog/what-reddit-told-us-about-the-swain-office/</id>
     <published>2026-08-19T00:00:00.000Z</published>
     <updated>2026-08-19T00:00:00.000Z</updated><category term="Story" />
     <summary>We launched across ten subreddits and then read every single comment. What landed, what got roasted, and what we shipped because of it.</summary>
   </entry>
   <entry>
     <title>What&#39;s Up With The Swain Office: Six Weeks, Four Releases, and the Part of the Stack You Actually Own</title>
-    <link href="https://the-swain-office.vercel.app/blog/whats-up-with-munder-difflin/" />
-    <id>https://the-swain-office.vercel.app/blog/whats-up-with-munder-difflin/</id>
+    <link href="https://the-swain-office.vercel.app/blog/whats-up-with-the-swain-office/" />
+    <id>https://the-swain-office.vercel.app/blog/whats-up-with-the-swain-office/</id>
     <published>2026-08-08T00:00:00.000Z</published>
     <updated>2026-08-08T00:00:00.000Z</updated><category term="Story" />
     <summary>Everything that shipped between v0.3.3 and v0.3.7 — a Michael who knows the floor and runs the app by voice, a git time-machine in the IDE, nine agent engines, a queue that respects your draft, Node that installs itself, and the auto-update bug that had been silently broken since the day we shipped it.</summary>
@@ -313,16 +313,16 @@
   </entry>
   <entry>
     <title>Launching The Swain Office v0.3.5: A Michael Who Knows the Floor, a Git Time-Machine, and an App That Updates Itself</title>
-    <link href="https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-3-5/" />
-    <id>https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-3-5/</id>
+    <link href="https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-3-5/" />
+    <id>https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-3-5/</id>
     <published>2026-08-06T00:00:00.000Z</published>
     <updated>2026-08-06T00:00:00.000Z</updated><category term="Story" />
     <summary>The v0.3.4 + v0.3.5 wave: voice orchestration with live floor context and full app control, markdown previews everywhere, commit history and branch compare in the built-in IDE, a six-tab Settings redesign, xAI Grok and Kimi Code engines, auto-update, and a queue that always has an escape hatch.</summary>
   </entry>
   <entry>
     <title>qm vs The Swain Office: YC&#39;s Multiplayer Harness or an Office of Your Clones?</title>
-    <link href="https://the-swain-office.vercel.app/blog/qm-vs-munder-difflin/" />
-    <id>https://the-swain-office.vercel.app/blog/qm-vs-munder-difflin/</id>
+    <link href="https://the-swain-office.vercel.app/blog/qm-vs-the-swain-office/" />
+    <id>https://the-swain-office.vercel.app/blog/qm-vs-the-swain-office/</id>
     <published>2026-08-06T00:00:00.000Z</published>
     <updated>2026-09-10T00:00:00.000Z</updated><category term="Comparisons" />
     <summary>An honest September 2026 comparison of YC&#39;s qm and The Swain Office. qm is a multiplayer agent harness a company deploys for Slack and the web. The Swain Office runs an office of your clones on your own machine, with Teams to connect them.</summary>
@@ -385,8 +385,8 @@
   </entry>
   <entry>
     <title>Launching The Swain Office v0.3.3: A Built-in Monaco IDE and GitHub Copilot CLI Support</title>
-    <link href="https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-3-3/" />
-    <id>https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-3-3/</id>
+    <link href="https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-3-3/" />
+    <id>https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-3-3/</id>
     <published>2026-07-03T00:00:00.000Z</published>
     <updated>2026-07-03T00:00:00.000Z</updated><category term="Story" />
     <summary>The Swain Office v0.3.3 adds a full Monaco IDE — file tree, editor tabs, save, and side-by-side git diffs of your agents&#39; changes — plus GitHub Copilot CLI as a first-class agent engine, our first community-contributed provider.</summary>
@@ -401,8 +401,8 @@
   </entry>
   <entry>
     <title>Orca vs The Swain Office: Agent IDE or Agent Office?</title>
-    <link href="https://the-swain-office.vercel.app/blog/orca-vs-munder-difflin/" />
-    <id>https://the-swain-office.vercel.app/blog/orca-vs-munder-difflin/</id>
+    <link href="https://the-swain-office.vercel.app/blog/orca-vs-the-swain-office/" />
+    <id>https://the-swain-office.vercel.app/blog/orca-vs-the-swain-office/</id>
     <published>2026-07-03T00:00:00.000Z</published>
     <updated>2026-07-03T00:00:00.000Z</updated><category term="Comparisons" />
     <summary>Orca is a YC-backed Agent IDE for driving coding agents side by side in isolated worktrees. The Swain Office is an agent office that runs itself. An honest comparison of the two — and when each one is the right pick.</summary>
@@ -457,32 +457,32 @@
   </entry>
   <entry>
     <title>Your First Hour With The Swain Office: Onboarding to a Pro Office</title>
-    <link href="https://the-swain-office.vercel.app/blog/your-first-hour-with-munder-difflin/" />
-    <id>https://the-swain-office.vercel.app/blog/your-first-hour-with-munder-difflin/</id>
+    <link href="https://the-swain-office.vercel.app/blog/your-first-hour-with-the-swain-office/" />
+    <id>https://the-swain-office.vercel.app/blog/your-first-hour-with-the-swain-office/</id>
     <published>2026-07-03T00:00:00.000Z</published>
     <updated>2026-09-14T00:00:00.000Z</updated><category term="Guides" />
     <summary>The Swain Office 0.5.2 from download to a working Pro office: install Claude Code, Codex or OpenCode, sign in, go Pro, then automate reviews, Slack and email.</summary>
   </entry>
   <entry>
     <title>Launching The Swain Office v0.3.2: Talk to Michael, a Realtime Voice Orchestrator</title>
-    <link href="https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-3-2/" />
-    <id>https://the-swain-office.vercel.app/blog/launching-munder-difflin-v0-3-2/</id>
+    <link href="https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-3-2/" />
+    <id>https://the-swain-office.vercel.app/blog/launching-the-swain-office-v0-3-2/</id>
     <published>2026-06-27T00:00:00.000Z</published>
     <updated>2026-06-27T00:00:00.000Z</updated><category term="Story" />
     <summary>The Swain Office v0.3.2 adds Realtime Michael — a low-latency voice channel to the GOD orchestrator. Talk to Michael and he listens, answers, and acts: reading the hive and, behind spoken echo-back confirmation, dispatching, spawning, and steering the floor in real time.</summary>
   </entry>
   <entry>
     <title>Run The Swain Office Locally on a Mac Mini</title>
-    <link href="https://the-swain-office.vercel.app/blog/run-munder-difflin-on-a-mac-mini/" />
-    <id>https://the-swain-office.vercel.app/blog/run-munder-difflin-on-a-mac-mini/</id>
+    <link href="https://the-swain-office.vercel.app/blog/run-the-swain-office-on-a-mac-mini/" />
+    <id>https://the-swain-office.vercel.app/blog/run-the-swain-office-on-a-mac-mini/</id>
     <published>2026-06-22T00:00:00.000Z</published>
     <updated>2026-09-10T00:00:00.000Z</updated><category term="Guides" />
     <summary>Run a whole The Swain Office office offline on an Apple silicon Mac mini: size the model to your unified memory, install Ollama or LM Studio, and wire OpenCode, Crush, Qwen and Pi to it. Current as of The Swain Office 0.5.2 and the M6 and M5 Pro Mac mini.</summary>
   </entry>
   <entry>
     <title>Run The Swain Office on Open Source Models: Fully Local or Through a Provider</title>
-    <link href="https://the-swain-office.vercel.app/blog/run-munder-difflin-on-open-models/" />
-    <id>https://the-swain-office.vercel.app/blog/run-munder-difflin-on-open-models/</id>
+    <link href="https://the-swain-office.vercel.app/blog/run-the-swain-office-on-open-models/" />
+    <id>https://the-swain-office.vercel.app/blog/run-the-swain-office-on-open-models/</id>
     <published>2026-06-22T00:00:00.000Z</published>
     <updated>2026-09-10T00:00:00.000Z</updated><category term="Guides" />
     <summary>The Swain Office can run your whole agent floor on open weight models like gpt-oss, Qwen3, DeepSeek, Llama, GLM and Kimi: fully local with Ollama, LM Studio or vLLM, or through a provider with your own key. The wiring for each engine, current as of 0.5.2.</summary>

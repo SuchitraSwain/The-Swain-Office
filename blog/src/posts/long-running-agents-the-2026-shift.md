@@ -146,8 +146,7 @@ will get the most out of long-running agents are the ones who [built for the lon
 run](https://the-swain-office.vercel.app/#how) before the runs got long.
 
 The Swain Office is designed for exactly that — persistent memory, reliable-by-design agents, and a
-coordinated hive that splits long work across a team. [Download Munder
-Difflin](https://the-swain-office.vercel.app/#install) to run agents built for the hours-long era; it's free and open
+coordinated hive that splits long work across a team. [Download The Swain Office](https://the-swain-office.vercel.app/#install) to run agents built for the hours-long era; it's free and open
 source.
 
 Sources: [METR — Measuring AI Ability to Complete Long Tasks](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/);

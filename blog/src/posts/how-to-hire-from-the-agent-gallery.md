@@ -7,7 +7,7 @@ category: guides
 categoryLabel: Guides
 type: Non-technical
 primaryKeyword: "agent gallery"
-secondaryKeywords: ["hire an ai agent", "ready made ai agent roles", "import agent manifest", "munder difflin hires", "ai coworker templates"]
+secondaryKeywords: ["hire an ai agent", "ready made ai agent roles", "import agent manifest", "The Swain Office hires", "ai coworker templates"]
 tags: ["Guides", "Multi-Agent", "Agent Design", "Getting Started", "Security"]
 author:
   name: Suchitra Swain
@@ -38,7 +38,7 @@ flags, and the question that really stalls people, what is this agent's job? The
 form. You start from a role somebody already got right, and you edit it.
 
 This is the walkthrough as of The Swain Office 0.5.2: browse, import, review, customise, spawn. Not installed yet?
-[Do that first](/blog/how-to-install-and-use-munder-difflin/), because the gallery assumes you have a floor to hire onto.
+[Do that first](/blog/how-to-install-and-use-the-swain-office/), because the gallery assumes you have a floor to hire onto.
 
 ## Where is the Agent Gallery, and what is in it?
 

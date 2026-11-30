@@ -72,7 +72,7 @@
   "author": { "@type": "Person", "name": "Suchitra Swain" },
   "publisher": {
     "@type": "Organization",
-    "name": "Munder Difflin",
+    "name": "The Swain Office",
     "logo": { "@type": "ImageObject", "url": "https://the-swain-office.vercel.app/logo.png" }
   },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://the-swain-office.vercel.app/blog/claude-code-vs-antigravity/" },
@@ -146,8 +146,8 @@
 <body class="theme-press">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav id="nav">
-  <a class="brand" href="https://the-swain-office.vercel.app" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
+  <a class="brand" href="https://the-swain-office.vercel.app" aria-label="The Swain Office home">
+    <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="The Swain Office, Inc. — Multi-Agent Harness" />
   </a>
   <span class="spacer"></span>
   <div class="links">
@@ -190,7 +190,7 @@
     <div class="prose">
       <p>Pick Google Antigravity if you want a free plan that includes its desktop agent app, plus Gemini models with Claude 4.6 on the side. Pick Claude Code if you work in a terminal, already pay for Claude, and want Anthropic’s newest models such as Opus 5. Everything below was checked on 14 Sep 2026.</p>
 <p>The Antigravity here is Google’s agent platform, not the 360 degree drone that shares its name and has yet to fix a flaky test. It launched as an IDE on 18 Nov 2025. Google I/O on 19 May 2026 added the Antigravity 2.0 desktop app, a terminal CLI called <code>agy</code> and an SDK beside that IDE, and extensions for other IDEs followed on 20 Aug 2026.</p>
-<p>You can pick one and stop there. Or run both side by side in <a href="https://the-swain-office.vercel.app/download">The Swain Office</a>, a free and open source desktop app where every agent picks its own engine: a Claude Code agent at one desk, an Antigravity agent at the next, each a real CLI in its own terminal, signed in with accounts you already have. Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> walks through the free Antigravity route.</p>
+<p>You can pick one and stop there. Or run both side by side in <a href="https://the-swain-office.vercel.app/download">The Swain Office</a>, a free and open source desktop app where every agent picks its own engine: a Claude Code agent at one desk, an Antigravity agent at the next, each a real CLI in its own terminal, signed in with accounts you already have. Our <a href="/blog/how-to-install-and-use-the-swain-office/">install guide</a> walks through the free Antigravity route.</p>
 <h2 id="what-is-the-difference-between-claude-code-and-antigravity" tabindex="-1">What is the difference between Claude Code and Antigravity? <a class="anchor" href="#what-is-the-difference-between-claude-code-and-antigravity" aria-hidden="true">#</a></h2>
 <p>Antigravity grew out of a graphical IDE, and Claude Code grew out of the terminal. <a href="https://antigravity.google/blog/introducing-google-antigravity-2">Google’s 2.0 announcement</a> calls the new app “a new, standalone desktop application” and says “there is no IDE”: you make a Project, add folders, start agents in Local Mode or in their own git worktree, then review their plans, artifacts and changes. The Antigravity IDE stays for hands on editing with Tab completion, and the <code>agy</code> CLI shares the desktop app’s agent harness and settings.</p>
 <p>Claude Code starts from a prompt in your shell. <a href="https://code.claude.com/docs/en/overview">Anthropic’s overview</a> adds a VS Code extension, a JetBrains plugin that needs the CLI, the web, and a desktop app that runs sessions side by side and requires a paid plan, all on one engine, so <code>CLAUDE.md</code>, settings and MCP servers carry across. Both let you watch parallel agents from one screen. The real difference is the starting point: a window in Antigravity, a shell prompt in Claude Code.</p>
@@ -208,7 +208,7 @@
 <h2 id="how-does-the-swain-office-run-claude-code-and-antigravity" tabindex="-1">How does The Swain Office run Claude Code and Antigravity? <a class="anchor" href="#how-does-the-swain-office-run-claude-code-and-antigravity" aria-hidden="true">#</a></h2>
 <p>As two plain CLIs wired differently, per the 0.5.2 source (<code>src/shared/agentProvider.ts</code>, <code>src/main/hive.ts</code>) we read on 14 Sep 2026.</p>
 <p>A Claude Code agent launches <code>claude</code>. Auto mode, when switched on, adds <code>--permission-mode bypassPermissions</code>. Only Claude Code takes the office’s identity through <code>--append-system-prompt</code> and hooks through <code>--settings</code>, and if <code>claude</code> is missing the app installs it with npm or Anthropic’s native installer.</p>
-<p>An Antigravity agent launches <code>agy</code>, and auto mode adds <code>--dangerously-skip-permissions</code>, which <code>agy --help</code> describes as “Auto-approve all tool permission requests without prompting”. Its brief arrives as the first turn through <code>agy -i</code>, and a restart resumes with <code>--conversation</code>. For live status and message delivery the app writes a <code>munder-hive</code> hook group to both <code>~/.gemini/config/hooks.json</code> and <code>~/.gemini/antigravity-cli/hooks.json</code>, because <code>agy</code> loads hooks from one file and fires them from the other. The hook script does nothing without an agent ID, so your own <code>agy</code> sessions are left alone. Two limits: 0.5.2 has no bundled installer for <code>agy</code>, so a missing CLI gets a manual install message, and the app drives the CLI, not the Antigravity 2.0 app or the IDE.</p>
+<p>An Antigravity agent launches <code>agy</code>, and auto mode adds <code>--dangerously-skip-permissions</code>, which <code>agy --help</code> describes as “Auto-approve all tool permission requests without prompting”. Its brief arrives as the first turn through <code>agy -i</code>, and a restart resumes with <code>--conversation</code>. For live status and message delivery the app writes a <code>swain-hive</code> hook group to both <code>~/.gemini/config/hooks.json</code> and <code>~/.gemini/antigravity-cli/hooks.json</code>, because <code>agy</code> loads hooks from one file and fires them from the other. The hook script does nothing without an agent ID, so your own <code>agy</code> sessions are left alone. Two limits: 0.5.2 has no bundled installer for <code>agy</code>, so a missing CLI gets a manual install message, and the app drives the CLI, not the Antigravity 2.0 app or the IDE.</p>
 <h2 id="which-should-you-pick-claude-code-or-antigravity" tabindex="-1">Which should you pick, Claude Code or Antigravity? <a class="anchor" href="#which-should-you-pick-claude-code-or-antigravity" aria-hidden="true">#</a></h2>
 <p>Pick Antigravity for a free start and visual, browser heavy work; pick Claude Code for terminal and CI work on the newest Claude models.</p>
 <ul>
@@ -333,8 +333,8 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
-      <a class="foot-brand brand" href="https://the-swain-office.vercel.app" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
+      <a class="foot-brand brand" href="https://the-swain-office.vercel.app" aria-label="The Swain Office home">
+        <img class="brand-logo" src="https://the-swain-office.vercel.app/logo.png" width="1318" height="840" alt="The Swain Office, Inc. — Multi-Agent Harness" />
       </a>
       <div class="foot-links">
         <a href="/blog/">Latest</a>
@@ -346,7 +346,7 @@
       </div>
     </div>
     <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
+      © 2026 The Swain Office · Local-first · MIT-licensed ·
       Built on <a href="https://the-swain-office.vercel.app">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
       Run an office of agents while you sleep.
     </div>

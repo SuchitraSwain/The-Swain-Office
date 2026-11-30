@@ -79,6 +79,13 @@
           }
         }
       });
+      // Lone Download links (nav / footer) outside a split control.
+      root.querySelectorAll('a[data-dl]').forEach(function (a) {
+        if (a.closest && a.closest('[data-dl-split]')) return;
+        a.setAttribute('href', href);
+        var lab = a.querySelector('[data-dl-label]');
+        if (lab) lab.textContent = label;
+      });
     }
 
     apply(FALLBACK_RELEASES, LABELS[os] || LABELS.mac);

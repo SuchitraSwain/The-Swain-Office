@@ -926,6 +926,15 @@ const api = {
     ipcRenderer.on('hive:message', listener);
     return () => ipcRenderer.removeListener('hive:message', listener);
   },
+  /** Settings, agent list or board files that exist but do not read. Each is
+   *  kept as it is, `copy` names the copy saved beside it, and writes to it are
+   *  paused until it reads again. Empty when all is well. */
+  integrityIssues: (): Promise<Array<{ file: string; copy: string | null; error: string }>> =>
+    ipcRenderer.invoke('integrity:issues'),
+  /** The banner's "show the file": select a listed damaged file (by its `file`
+   *  name from integrityIssues) in the file manager. Any other name: not-listed. */
+  revealDamagedFile: (file: string): Promise<{ ok: boolean; error?: string }> =>
+    ipcRenderer.invoke('integrity:reveal', file),
   /** Needs-a-fix notices no floor has shown yet; taking them clears them. */
   hiveTakeDegraded: (): Promise<Array<{ agentId: string; name: string; reason: string; message: string }>> =>
     ipcRenderer.invoke('hive:takeDegraded').then((v) => (Array.isArray(v) ? v : []), () => []),

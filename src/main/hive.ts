@@ -43,6 +43,7 @@ import { preferredAgentRole } from '../shared/agentRole';
 import { mergeTaskLedger } from '../shared/taskLedger';
 import { expandTilde } from './fs';
 import { resolveGodName } from '../shared/godIdentity';
+import { DamagedFiles, type DamagedFile } from './damagedFile';
 
 /** The subset of HarnessConfig the hive consumes for the default-MCP merge.
  *  Kept as a local shape so hive.ts never imports the foundation-owned config
@@ -366,6 +367,30 @@ export class HiveManager {
     private getHome: () => string | null,
     private emit?: (channel: string, payload: unknown) => boolean | void
   ) {}
+
+  /** This run's last good registry, for a read that fails just now. */
+  private lastGoodRegistry: { path: string; value: Registry } | null = null;
+  /** This run's last good tasks.json, for a read that fails just now. */
+  private lastGoodTasks: { path: string; value: unknown } | null = null;
+
+  /** registry.json or tasks.json that exists but does not read: kept as it is,
+   *  a copy beside it, our writes to it paused until it reads again. */
+  private readonly damage = new DamagedFiles((_p, issue) => {
+    this.appendLog({ kind: 'hive-file-damaged', file: issue.file, copy: issue.copy, error: issue.error });
+  });
+
+  /** The damaged hive files, for the window's banner. Reads them again first. */
+  integrityIssues(): DamagedFile[] {
+    this.registry();
+    this.tasks();
+    return this.damage.list();
+  }
+
+  /** The path of a damaged hive file listed now, by its name; null otherwise. */
+  damagedPath(name: string): string | null {
+    this.integrityIssues();
+    return this.damage.pathOf(name);
+  }
 
   private routerTimer: NodeJS.Timeout | null = null;
 
@@ -1816,7 +1841,11 @@ export class HiveManager {
   registry(): Registry {
     const root = this.root();
     if (!root) return { godId: null, agents: {} };
-    return this.readJson<Registry>(join(root, 'registry.json'), { godId: null, agents: {} });
+    const p = join(root, 'registry.json');
+    const r = this.lastGoodRegistry?.path === p ? this.damage.read(p, 'registry') : this.damage.readPatiently(p, 'registry');
+    if (r.ok) { this.lastGoodRegistry = { path: p, value: structuredClone(r.value as Registry) }; return r.value as Registry; }
+    if (r.why === 'unreadable' && this.lastGoodRegistry?.path === p) return structuredClone(this.lastGoodRegistry.value);
+    return { godId: null, agents: {} };
   }
   board(): string {
     const root = this.root();
@@ -1824,7 +1853,12 @@ export class HiveManager {
   }
   tasks(): unknown {
     const root = this.root();
-    return root ? this.readJson(join(root, 'tasks.json'), { tasks: [] }) : { tasks: [] };
+    if (!root) return { tasks: [] };
+    const p = join(root, 'tasks.json');
+    const r = this.lastGoodTasks?.path === p ? this.damage.read(p, 'tasks') : this.damage.readPatiently(p, 'tasks');
+    if (r.ok) { this.lastGoodTasks = { path: p, value: structuredClone(r.value) }; return r.value; }
+    if (r.why === 'unreadable' && this.lastGoodTasks?.path === p) return structuredClone(this.lastGoodTasks.value);
+    return { tasks: [] };
   }
 
   /** Persist the task ledger to hive/tasks.json and commit it. Mirrors the
@@ -1845,7 +1879,7 @@ export class HiveManager {
     if (!root) return;
     this.ensureHive();
     const path = join(root, 'tasks.json');
-    const current = this.readJson<{ tasks?: unknown }>(path, { tasks: [] });
+    const current = this.readLedgerForWrite(path) as { tasks?: unknown };
     const merged = mergeTaskLedger(current?.tasks, tasks);
     this.writeJson(path, { tasks: merged });
     this.appendLog({ kind: 'tasks', count: merged.length });
@@ -2699,17 +2733,50 @@ export class HiveManager {
     try { appendFileSync(join(root, 'cost-ledger.jsonl'), JSON.stringify(row) + '\n', 'utf8'); } catch { /* noop */ }
   }
 
+  /** The ledger as a writer must see it. Refuse when tasks.json exists but will not parse. */
+  private readLedgerForWrite(path: string): unknown {
+    const r = this.damage.read(path, 'tasks');
+    if (r.ok) return r.value;
+    if (r.why === 'missing') return { tasks: [] };
+    const issue = this.damage.list().find((i) => i.file === basename(path));
+    if (r.why === 'unreadable') {
+      this.appendLog({ kind: 'tasks-write-refused', reason: 'read error', error: issue?.error ?? 'unreadable', copy: null });
+      throw new Error(`hive: tasks.json could not be read just now (${issue?.error ?? 'read error'}); nothing was written. Try again in a moment`);
+    }
+    this.appendLog({ kind: 'tasks-write-refused', reason: 'unreadable ledger', error: issue?.error ?? 'damaged', copy: issue?.copy ?? null });
+    throw new Error(`hive: tasks.json is unreadable (torn write or corruption); refusing to overwrite it.${issue?.copy ? ` A copy was saved as ${issue.copy}.` : ''} Fix it by hand or restore it from the hive git history, then retry`);
+  }
+
   // — json + atomic io —
   private readJson<T>(p: string, fallback: T): T {
     try { return JSON.parse(readFileSync(p, 'utf8')) as T; } catch { return fallback; }
   }
   private writeJson(p: string, data: unknown): void {
-    writeFileSync(p, JSON.stringify(data, null, 2), 'utf8');
+    this.atomicWriteJson(p, data);
+  }
+  /** The shape `p` must keep when it is the agent list or the board, else null. */
+  private authorityShape(p: string): 'registry' | 'tasks' | null {
+    const root = this.root();
+    if (!root) return null;
+    if (p === join(root, 'registry.json')) return 'registry';
+    if (p === join(root, 'tasks.json')) return 'tasks';
+    return null;
   }
   private atomicWriteJson(p: string, data: unknown): void {
+    const shape = this.authorityShape(p);
+    if (shape && this.damage.damaged(p, shape)) {
+      console.error(`[hive] ${basename(p)} is damaged: this write was not made`);
+      return;
+    }
     const tmp = `${p}.tmp-${shortRand()}`;
-    writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf8');
-    renameSync(tmp, p);
+    try {
+      writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf8');
+      renameSync(tmp, p);
+      if (shape) this.damage.wrote(p);
+    } catch (e) {
+      try { rmSync(tmp, { force: true }); } catch { /* the temp file is disposable */ }
+      throw e;
+    }
   }
 
   // — git (single committer, retry + stale-lock recovery) —

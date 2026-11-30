@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { holdBootSplash } from './components/bootSplash';
+import { IntegrityBanner } from './components/IntegrityBanner';
 import brandLogo from '@brand/logo.png?url';
 import './design/global.css';
 import './i18n';
@@ -38,4 +39,8 @@ if (typeof window.cth?.hiveRegistry !== 'function') {
       <App />
     </StrictMode>
   );
+  const noticeRoot = document.createElement('div');
+  noticeRoot.id = 'cth-recovery';
+  document.body.appendChild(noticeRoot);
+  createRoot(noticeRoot).render(<IntegrityBanner />);
 }

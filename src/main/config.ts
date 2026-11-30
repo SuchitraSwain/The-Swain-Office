@@ -1,5 +1,6 @@
 import { app } from 'electron';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { DamagedFiles, type DamagedFile } from './damagedFile';
 import { dirname, join } from 'node:path';
 import { homedir } from 'node:os';
 import {
@@ -494,6 +495,25 @@ function configPath(): string {
   return join(app.getPath('userData'), 'config.json');
 }
 
+/** This run's last good config, for a read that fails just now. */
+let lastGoodConfig: { path: string; cfg: HarnessConfig } | null = null;
+
+/** A config.json that exists but does not read: kept as it is, a copy beside
+ *  it, saves paused until it reads again (damagedFile.ts). */
+const configDamage = new DamagedFiles();
+
+/** The damaged config file, if any, for the window's banner. */
+export function configIntegrityIssues(): DamagedFile[] {
+  readConfig();
+  return configDamage.list();
+}
+
+/** The path of a damaged settings file listed now, by its name; null otherwise. */
+export function configDamagedPath(name: string): string | null {
+  readConfig();
+  return configDamage.pathOf(name);
+}
+
 /**
  * Deep-fill the trigger sub-objects, and hand back copies of them.
  *
@@ -588,20 +608,28 @@ function migrateTriggersV1(cfg: HarnessConfig): HarnessConfig {
   }
 }
 
-export function readConfig(): HarnessConfig {
+function readWhole(): HarnessConfig {
   const p = configPath();
   // No file yet = a first run with nothing to migrate; the defaults ARE the
   // post-migration shape. Deliberately does not persist — a bare read must not
   // conjure a config.json before onboarding has written one.
-  if (!existsSync(p)) return withTriggerDefaults({ ...DEFAULTS });
+  if (!existsSync(p)) { configDamage.read(p, 'object'); return withTriggerDefaults({ ...DEFAULTS }); }
+  const read = lastGoodConfig?.path === p ? configDamage.read(p, 'object') : configDamage.readPatiently(p, 'object');
+  if (!read.ok) {
+    if (read.why === 'unreadable' && lastGoodConfig?.path === p) return structuredClone(lastGoodConfig.cfg);
+    return withTriggerDefaults({ ...DEFAULTS });
+  }
   try {
-    const raw = readFileSync(p, 'utf8');
-    const parsed = JSON.parse(raw);
-    return normalizeStoredHomes(migrateTriggersV1(withTriggerDefaults({ ...DEFAULTS, ...parsed })));
+    const parsed = read.value as Partial<HarnessConfig>;
+    const cfg = normalizeStoredHomes(migrateTriggersV1(withTriggerDefaults({ ...DEFAULTS, ...parsed })));
+    lastGoodConfig = { path: p, cfg: structuredClone(cfg) };
+    return cfg;
   } catch {
     return withTriggerDefaults({ ...DEFAULTS });
   }
 }
+
+export function readConfig(): HarnessConfig { return readWhole(); }
 
 /** (#140, the upgrade path) A config.json persisted BEFORE `writeConfig`
  *  learned to expand `~` still holds literal `~/…` strings in `harnessHome` /
@@ -639,10 +667,22 @@ export function onConfigWritten(listener: ConfigWriteListener): () => void {
   return () => { configWriteListeners.delete(listener); };
 }
 
-function persistConfig(next: HarnessConfig): HarnessConfig {
+function persistConfig(next: HarnessConfig, opts: { overDamaged?: boolean } = {}): HarnessConfig {
   const p = configPath();
+  if (!opts.overDamaged && configDamage.damaged(p, 'object')) {
+    console.error('[config] config.json is damaged: this save was not written. Repair the file or reset the settings.');
+    return next;
+  }
   mkdirSync(dirname(p), { recursive: true });
-  writeFileSync(p, JSON.stringify(next, null, 2), 'utf8');
+  const tmp = `${p}.tmp-${Math.random().toString(36).slice(2, 10)}`;
+  try {
+    writeFileSync(tmp, JSON.stringify(next, null, 2), 'utf8');
+    renameSync(tmp, p);
+    configDamage.wrote(p);
+  } catch (e) {
+    try { rmSync(tmp, { force: true }); } catch { /* the temp file is disposable */ }
+    throw e;
+  }
   // Saving one setting stores only that setting, so fill the rest back in first:
   // subscribers must see the same complete config a read gives them, never a
   // half-filled one. Skip the migration — it saves in its own right, and has
@@ -722,7 +762,7 @@ export function setAgentTokenCap(agentId: unknown, tokenCap: unknown): HarnessCo
  *  onboarding again. Used by the "reset & start over" flow. */
 export function resetConfig(): HarnessConfig {
   // Saved like any other change, so a reset announces itself too.
-  persistConfig({ ...DEFAULTS });
+  persistConfig({ ...DEFAULTS }, { overDamaged: true });
   // Drop the migration latch too: the file on disk is back to `triggersMigratedV1:
   // false`, and a latch left set would keep the flag from ever being written again
   // in this process. The migration itself is a no-op on defaults either way.

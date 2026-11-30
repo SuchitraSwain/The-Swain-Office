@@ -14,7 +14,7 @@ import { resolveCommand as resolveCliCommand, isSafeCommandName } from './shellE
 import { initAutoUpdater, abortPendingRestart } from './updater';
 import { RealtimeFloorWatcher } from './realtimeFloorWatcher';
 import {
-  readConfig, writeConfig, setAgentTokenCap, resetConfig, onConfigWritten, ensureHarnessHome, ensureClaudePermissionsAccepted,
+  readConfig, writeConfig, setAgentTokenCap, resetConfig, onConfigWritten, ensureHarnessHome, ensureClaudePermissionsAccepted, configIntegrityIssues, configDamagedPath,
   modelForRole, OPS_STANDUP_MISSION, HEARTBEAT_MISSION, COMPACT_MAINTENANCE_MISSION, type HarnessConfig, type ScheduledMission
 } from './config';
 import { listDir, readFileText, readFileBinary, writeFileText, statAbs, expandTilde } from './fs';
@@ -3264,6 +3264,18 @@ ipcMain.handle('integrations:test', async (_evt, payload: unknown) => {
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : String(e) };
   }
+});
+
+// The settings file, agent list or board that exists but does not read: each is
+// kept as it is with a copy beside it, and writes to it pause (damagedFile.ts).
+// The window polls this for its banner.
+ipcMain.handle('integrity:issues', () => [...configIntegrityIssues(), ...hive.integrityIssues()]);
+ipcMain.handle('integrity:reveal', (_evt, name: unknown) => {
+  if (typeof name !== 'string' || !name || basename(name) !== name) return { ok: false, error: 'not-listed' };
+  const p = configDamagedPath(name) ?? hive.damagedPath(name);
+  if (!p) return { ok: false, error: 'not-listed' };
+  shell.showItemInFolder(p);
+  return { ok: true };
 });
 
 // ─── IPC: config ────────────────────────────────────────────────────────────

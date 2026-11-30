@@ -628,7 +628,7 @@ html:not(.js-hw) .hw-h1 .w>span{transform:none}
 </style>
 <style id="hw-halloween">
 /* ==========================================================================
-   Halloween dress for the munderdiffl.in story page (Pam, 1 Oct 2026).
+   Halloween dress for the story landing page (Pam, 1 Oct 2026).
    One layer over the live page: tokens, the costumed cast, the dusk that
    falls as the workday scrolls by, and the motion. html.hw-full turns on the
    extra trim of version C. Motion is transform and opacity on HTML boxes;
@@ -1478,13 +1478,12 @@ function O({l:t,c:e,h:s}){let n=s*Math.PI/180,r=e*Math.cos(n),o=e*Math.sin(n),c=
   for (var s = 0; s < slots.length; s++) { var im = slots[s].querySelector('img'); if (im) settle(slots[s], im); }
 
   /* ---- downloads: every Download button now links straight to
-     harnessmd.com/download, which reads the version and the file sizes off disk.
-     munderdiffl.in/download.html was a second, hand maintained copy of the same
-     page and was retired on 17 Sep 2026; it is a redirect now. This page still
-     carries no direct OS file links. ---- */
+     the main download page, which reads the version and the file sizes off disk.
+     A retired duplicate download page was merged on 17 Sep 2026; it is a redirect now.
+     This page still carries no direct OS file links. ---- */
 
   /* ---- No Google Ads conversion fires on this page. It is reported on
-     harnessmd.com/download, at the click on an actual installer, which is the
+     the main download page, at the click on an actual installer, which is the
      only place that sees the thing we want to count. Firing it here as well, on
      the way out, would report the same conversion action twice for one visit and
      would credit anyone who left for the download page and never downloaded. ---- */
@@ -1728,7 +1727,7 @@ function O({l:t,c:e,h:s}){let n=s*Math.PI/180,r=e*Math.cos(n),o=e*Math.sin(n),c=
   })();
 </script>
 <script>
-/* Halloween layer for the munderdiffl.in story page (Pam, 1 Oct 2026). Plain script, no library.
+/* Halloween layer for the story landing page (Pam, 1 Oct 2026). Plain script, no library.
    The page reads whole without it; this only adds light and motion. html.hw-full = version C. */
 (function () {
   var root = document.documentElement;

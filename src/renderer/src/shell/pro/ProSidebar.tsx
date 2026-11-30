@@ -87,24 +87,24 @@ export function ProSidebar({ onAddAgent }: { onAddAgent: () => void }) {
   return (
     <aside
       style={{
-        width: 260,
+        width: 248,
         flexShrink: 0,
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        background: 'var(--cth-cream-50)',
-        borderRight: '1px solid var(--cth-ink-300)',
+        background: 'var(--cth-paper-100)',
+        borderRight: '1px solid var(--cth-ink-200)',
         minHeight: 0
       }}
     >
-      <div style={{ padding: '14px 14px 8px' }}>
-        <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 16, color: 'var(--cth-ink-900)' }}>
+      <div style={{ padding: '16px 16px 10px' }}>
+        <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 15, color: 'var(--cth-ink-900)' }}>
           The Swain Office
         </div>
-        <div style={{ fontSize: 11, color: 'var(--cth-ink-500)', marginTop: 2 }}>Local · free-first</div>
+        <div style={{ fontSize: 11, color: 'var(--cth-ink-500)', marginTop: 3 }}>Local workspace</div>
       </div>
 
-      <nav style={{ padding: '4px 0 8px', borderBottom: '1px solid var(--cth-ink-200)' }}>
+      <nav style={{ padding: '4px 0 10px', borderBottom: '1px solid var(--cth-ink-200)' }}>
         {NAV.map((item) => {
           const on = nav === item.id;
           return (
@@ -114,9 +114,10 @@ export function ProSidebar({ onAddAgent }: { onAddAgent: () => void }) {
               onClick={() => setProNav(item.id)}
               style={{
                 ...rowBase,
+                padding: '9px 14px',
                 fontWeight: on ? 600 : 400,
-                background: on ? 'var(--cth-cream-200)' : 'transparent',
-                boxShadow: on ? 'inset 2px 0 0 var(--cth-ink-900)' : undefined
+                background: on ? 'var(--cth-lemon-light, #f3e4bc)' : 'transparent',
+                boxShadow: on ? 'inset 3px 0 0 var(--cth-lemon)' : undefined
               }}
             >
               {item.label}
@@ -179,6 +180,15 @@ export function ProSidebar({ onAddAgent }: { onAddAgent: () => void }) {
       </div>
 
       <div style={{ borderTop: '1px solid var(--cth-ink-200)', padding: '8px 0' }}>
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent('cth:open-settings', {
+            detail: { section: 'Theme' }
+          }))}
+          style={rowBase}
+        >
+          Theme
+        </button>
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent('cth:open-settings'))}

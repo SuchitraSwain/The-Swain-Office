@@ -29,6 +29,8 @@ import { ToastHost } from '@/components/ToastHost';
 import { UpdateBadge } from '@/components/UpdateBadge';
 import { useAppTheme, toggleAppTheme } from '@/design/theme';
 import { normalizeSeason, setSeason } from '@/design/season';
+import { setOfficeLook, useOfficeLook } from '@/design/officeLook';
+import { resolveOfficeLook } from '@shared/officeLook';
 import { GlyphSprite } from '@/components/RoleGlyph';
 import { LimitsChip } from '@/components/limits/LimitsChip';
 import { SettingsModal, type Section as SettingsSection } from '@/components/SettingsModal';
@@ -176,6 +178,7 @@ export function App() {
   const setSidebarWidth = useStore(s => s.setSidebarWidth);
   const ideOpen = useStore(s => s.ideOpen);
   const shellMode = useShellMode();
+  const officeLook = useOfficeLook();
 
   const [config, setConfig] = useState<HarnessConfig | null>(null);
   // Whether the user has passed the launch-time hive picker this session. Starts
@@ -266,13 +269,15 @@ export function App() {
     useStore.getState().setAvatars(c.avatars ?? []);
   }), []);
 
-  // The season (0.5.5): the config is the truth and design/season.ts keeps a
-  // boot cache of it. Applied mid session: saving Theme in Settings dresses or
-  // undresses the office at once.
+  // Office look + season (0.5.5 / Theme gallery): config is the truth;
+  // design/officeLook + design/season keep boot caches. Saving Theme in
+  // Settings remounts the floor (look key) and dresses/undresses Halloween.
   useEffect(() => {
     if (!config) return;
-    setSeason(normalizeSeason(config.seasonalTheme));
-  }, [config?.seasonalTheme]);
+    const look = resolveOfficeLook(config);
+    setOfficeLook(look);
+    setSeason(look === 'halloween' ? 'halloween' : normalizeSeason(config.seasonalTheme));
+  }, [config?.officeLook, config?.seasonalTheme]);
 
   // Quit warning subscription
   useEffect(() => window.cth.onCloseRequested((info) => setQuitWarn(info)), []);
@@ -570,7 +575,7 @@ export function App() {
       }}>
         <div style={{ flex: 1, minHeight: 0, minWidth: 0, position: 'relative' }}>
           <Suspense fallback={<div style={{ width: '100%', height: '100%', background: 'var(--cth-cream-50)' }} />}>
-            <OfficeFloor />
+            <OfficeFloor key={officeLook} />
           </Suspense>
           <MemoryPanel />
           {agentCount === 0 && godStatus === 'booting' && <MichaelBooting />}

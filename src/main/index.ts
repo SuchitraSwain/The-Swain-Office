@@ -5341,6 +5341,11 @@ function updateLocalConfig(patch: Partial<HarnessConfig>): HarnessConfig {
   if ('seasonalTheme' in patch) {
     patch.seasonalTheme = patch.seasonalTheme === 'halloween' || patch.seasonalTheme === 'none' ? patch.seasonalTheme : undefined;
   }
+  // Office looks (Classic / Desk / Halloween) — shared/officeLook.ts.
+  if ('officeLook' in patch) {
+    const v = patch.officeLook;
+    patch.officeLook = v === 'classic' || v === 'desk' || v === 'halloween' ? v : undefined;
+  }
   const next = writeConfig(patch);
   // Live opt-in/out from Settings → Privacy (TELEMETRY.md).
   if (typeof patch?.telemetryEnabled === 'boolean') analytics.setEnabled(patch.telemetryEnabled);

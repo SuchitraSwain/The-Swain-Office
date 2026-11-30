@@ -389,6 +389,8 @@ export interface HarnessConfig {
   terminalTheme?: 'light' | 'dark';
   /** The season the office is dressed for (0.5.5); unset means 'halloween'. */
   seasonalTheme?: 'halloween' | 'none';
+  /** Floor look: classic | desk | halloween (Settings → Theme). */
+  officeLook?: 'classic' | 'desk' | 'halloween';
   /** Settings, Graphics: 'auto' (absent), 'gpu' or 'cpu'; applies on the next start. */
   graphicsMode?: GraphicsMode;
   /** The project `.codex` folders a person allowed for hive Codex agents. */

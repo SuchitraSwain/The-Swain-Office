@@ -27,11 +27,23 @@ function ShellToggle({ mode }: { mode: ShellMode }) {
         display: 'inline-flex',
         height: 28,
         boxShadow: 'inset 0 0 0 1px var(--cth-ink-300)',
-        background: 'var(--cth-paper-50)'
+        background: 'var(--cth-paper-100)'
       }}
     >
       {(['classic', 'pro'] as const).map((key) => {
         const on = mode === key;
+        const isPro = key === 'pro';
+        // Video/screenshot reference: Classic dark when on; PRO lemon when on.
+        const background = !on
+          ? 'transparent'
+          : isPro
+            ? 'var(--cth-lemon)'
+            : 'var(--cth-ink-900)';
+        const color = !on
+          ? 'var(--cth-ink-600)'
+          : isPro
+            ? 'var(--cth-ink-900)'
+            : 'var(--cth-cream-50)';
         return (
           <button
             key={key}
@@ -44,13 +56,14 @@ function ShellToggle({ mode }: { mode: ShellMode }) {
               padding: '0 10px',
               fontFamily: 'var(--cth-font-ui)',
               fontSize: 11,
+              fontWeight: on ? 700 : 500,
               letterSpacing: '0.04em',
               textTransform: 'uppercase',
-              background: on ? 'var(--cth-ink-900)' : 'transparent',
-              color: on ? 'var(--cth-cream-50)' : 'var(--cth-ink-600)'
+              background,
+              color
             }}
           >
-            {key === 'pro' ? 'Pro' : 'Classic'}
+            {isPro ? 'PRO' : 'Classic'}
           </button>
         );
       })}

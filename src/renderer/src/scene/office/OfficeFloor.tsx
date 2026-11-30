@@ -19,12 +19,13 @@ import { colors } from '@/design/tokens';
 import { FloorEdge } from './FloorEdge';
 import { fitRect, OFFICE_FLOOR } from './framing';
 import { resolveThemeMap, themeTilesetUrls } from './themeLoader';
-import { OFFICE_THEME } from './themeRegistry';
+import { themeForLook } from './themeRegistry';
 import {
   installContextLossRecovery, planInitFailure, DEFAULT_MAX_INIT_RETRIES
 } from './glRecovery';
 import type { Tile, Facing, ErrandKind, ErrandSpot } from './themeRegistry';
 import { currentSeason, subscribeSeason } from '@/design/season';
+import { currentOfficeLook } from '@/design/officeLook';
 import { planHalloween } from './seasonPlan';
 import { SeasonDecor } from './SeasonDecor';
 import { floorActionWord } from '@shared/floorActionWord';
@@ -32,7 +33,7 @@ import type { TFunction } from 'i18next';
 import { floorPaused, applyFloorPause, drawOnceWhilePaused, drawSettledWhilePaused, FLOOR_MAX_FPS } from './floorPause';
 
 // The map, tileset atlases, desk-claim order, errand spots, coffee-economy
-// tiles, prop anchors, monitor gids and palette all come from OFFICE_THEME
+// tiles, prop anchors, monitor gids and palette all come from themeForLook()
 // (see themeRegistry.ts / themeLoader.ts).
 
 /** A cafeteria break in progress for one agent — set by the coffee-break
@@ -299,7 +300,7 @@ export function OfficeFloor() {
     const MAX_ENVELOPES = 16;
 
     const init = async () => {
-      const theme = OFFICE_THEME;
+      const theme = themeForLook(currentOfficeLook());
       await app.init({
         background: theme.palette.background,
         antialias: false,

@@ -10,6 +10,14 @@ test('installerTail strips ANSI and keeps last lines', () => {
   assert.equal(installerTail(raw, 2), 'ok\nbye');
 });
 
+test('describeMissingCli matches ladder command for npm', () => {
+  const { describeMissingCli } = loadTs('src/main/cliInstall.ts');
+  const s = describeMissingCli('claude', 'claude', true);
+  assert.equal(s.rung, 'npm');
+  assert.ok(s.command?.includes('npm'));
+  assert.equal(s.label, 'Claude Code');
+});
+
 test('cliMissingAction: manual → check; failed → retry; else install', () => {
   const { cliMissingAction } = loadTs('src/shared/cliMissing.ts');
   const base = {

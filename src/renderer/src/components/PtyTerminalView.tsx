@@ -3,7 +3,8 @@ import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import '@xterm/xterm/css/xterm.css';
 import { Icon } from './Icon';
-import { acquireTerminal, attachTerminal, detachTerminal, reflowTerminal } from './terminalPool';
+import { acquireTerminal, attachTerminal, detachTerminal, reflowTerminal, useCliMissing } from './terminalPool';
+import { CliMissingCard } from './CliMissingCard';
 import {
   DEFAULT_TERMINAL_FONT_SIZE,
   MAX_TERMINAL_FONT_SIZE,
@@ -122,6 +123,7 @@ export interface PtyTerminalViewProps {
 
 export function PtyTerminalView({ ptyId, onStreamData, onUserPrompt, onToggleFullscreen, fullscreen, embedded }: PtyTerminalViewProps) {
   const { t } = useTranslation();
+  const cliMissing = useCliMissing(ptyId);
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [installNotice, setInstallNotice] = useState<Awaited<ReturnType<typeof window.cth.ptyInstallState>>>(null);
   const onStreamDataRef = useRef(onStreamData);
@@ -419,7 +421,7 @@ export function PtyTerminalView({ ptyId, onStreamData, onUserPrompt, onToggleFul
           )}
         </div>
       </div>
-      {installNotice && (
+      {installNotice && !cliMissing && (
         <div role="status" style={{
           margin: embedded ? '0 8px 6px' : '0 0 6px',
           padding: '8px 10px',
@@ -446,10 +448,13 @@ export function PtyTerminalView({ ptyId, onStreamData, onUserPrompt, onToggleFul
           </div>
         </div>
       )}
-      <div ref={hostRef} onDragOver={onDragOver} onDrop={onDrop} style={{
-        flex: 1, minHeight: 0,
-        padding: embedded ? '0 8px 8px' : 0
-      }} />
+      <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column' }}>
+        <div ref={hostRef} onDragOver={onDragOver} onDrop={onDrop} style={{
+          flex: 1, minHeight: 0,
+          padding: embedded ? '0 8px 8px' : 0
+        }} />
+        {cliMissing && <CliMissingCard ptyId={ptyId} state={cliMissing} />}
+      </div>
     </div>
   );
 }

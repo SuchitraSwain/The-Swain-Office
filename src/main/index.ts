@@ -81,7 +81,8 @@ import {
   withClaudeSessionIdentity,
   type AgentProvider
 } from '../shared/agentProvider';
-import { buildMissingCliScript, chooseInstallRung } from './cliInstall';
+import { buildMissingCliScript, chooseInstallRung, describeMissingCli } from './cliInstall';
+import { installerTail, type CliMissingState } from '../shared/cliMissing';
 import { detectNodeVersion, nodeIsUsable, resolveNodeInstaller } from './nodeInstall';
 import { toolCatalog, type ToolStatus } from '../shared/toolCatalog';
 import { listLocalSkills, loadCatalog, installSkill, uninstallSkill, type LocalSkill } from './skills';
@@ -235,6 +236,12 @@ const ptyToAgent = new Map<string, string>();
  *  install disabled) so the freshly-installed CLI launches in the SAME pty/window —
  *  no user click. Cleared the moment it's consumed, so it can never loop installs. */
 const pendingInstallRelaunch = new Map<string, { opts: AgentSpawnOptions; owner: Electron.WebContents | null; bin: string; rung: string }>();
+/** Spawn paused at the missing-CLI card until the person presses Install. */
+const pendingCliMissing = new Map<string, { opts: AgentSpawnOptions; owner: Electron.WebContents | null; state: CliMissingState }>();
+function sendCliMissing(id: string, owner: Electron.WebContents | null, state: CliMissingState): void {
+  const wc = (owner && !owner.isDestroyed()) ? owner : liveWebContents();
+  try { wc?.send(`pty:cli-missing:${id}`, state); } catch { /* window gone */ }
+}
 /** What the terminal card should say while a first-run CLI install is on screen. */
 interface InstallNotice {
   bin: string;
@@ -638,6 +645,7 @@ ptyManager.setExitHandler((id, exitCode, info) => {
     const provider = pending.opts.provider ?? inferAgentProvider(pending.opts.command, undefined);
     if (exitCode === 0) {
       analytics.track('agent_install_finished', { provider, rung: pending.rung, outcome: 'agent_launched' });
+      pendingCliMissing.delete(id);
       // Re-arm the renderer's pooled terminal (clear the "process exited" line +
       // re-enable input) so the freshly-spawned CLI paints onto a clean, typeable
       // grid, then re-run the normal spawn — which now finds the installed binary.
@@ -657,6 +665,11 @@ ptyManager.setExitHandler((id, exitCode, info) => {
       manual: true,
       failed: true
     }, failedWc);
+    const paused = pendingCliMissing.get(id);
+    if (paused) {
+      paused.state = { ...paused.state, failed: { exitCode: exitCode || 1, tail: installerTail(info?.tail) } };
+      sendCliMissing(id, pending.owner, paused.state);
+    }
   }
   teardownPty(id);
 });
@@ -2621,7 +2634,7 @@ function findCodexHomeForSession(sessionId: string, siblingsRoot: string): strin
 
 /** Spawn options shared by the `pty:spawn` IPC handler and the god-triggered
  *  ephemeral-worker watcher. */
-type AgentSpawnOptions = SpawnOptions & { hive?: AgentMeta; isolate?: boolean; resume?: boolean; requireResume?: boolean; resumeSessionId?: string; provider?: AgentProvider; noAutoInstall?: boolean };
+type AgentSpawnOptions = SpawnOptions & { hive?: AgentMeta; isolate?: boolean; resume?: boolean; requireResume?: boolean; resumeSessionId?: string; provider?: AgentProvider; noAutoInstall?: boolean; installNow?: boolean };
 
 /** Map a `ptyManager.spawn` failure string to the closed `agent_spawn_failed.reason`
  *  enum (analytics.ts). The two known strings come from PtyManager.spawn; anything
@@ -2649,7 +2662,7 @@ ipcMain.handle('pty:spawn', async (evt, opts: AgentSpawnOptions) => {
  *  it can ALSO be invoked by the god-triggered ephemeral-worker watcher (which has
  *  no renderer `evt`). `owner` is the window that should receive this PTY's output
  *  (null → the primary window). Behavior-identical to the prior inline handler. */
-async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebContents | null): Promise<{ ok: boolean; error?: string; cwd?: string; worktreePath?: string; resumeNotFound?: boolean; resumed?: boolean; seedPrompt?: string }> {
+async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebContents | null): Promise<{ ok: boolean; error?: string; cwd?: string; worktreePath?: string; resumeNotFound?: boolean; resumed?: boolean; seedPrompt?: string; cliMissing?: CliMissingState }> {
   // ── cwd INGESTION — expand `~` exactly once, here ───────────────────────────
   // This is the single door every agent spawn comes through (`pty:spawn` IPC and
   // the god-triggered ephemeral-worker watcher), so it is where a user-typed
@@ -2690,6 +2703,7 @@ async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebConten
   // isn't archived and no worktree is torn down) before the relaunch takes over.
   {
     const bin = opts.command.trim().split(/\s+/)[0] || opts.command;
+    if (!bin || opts.noAutoInstall || ptyManager.isCommandAvailable(bin)) pendingCliMissing.delete(opts.id);
     if (bin && !opts.noAutoInstall && !ptyManager.isCommandAvailable(bin)) {
       // The installer commands are `npm install -g …`. Probe for npm the same way
       // we probe for the engine CLI, so a no-Node machine gets the node-free rung
@@ -2705,6 +2719,13 @@ async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebConten
       // simply drops the ladder to the native/manual rung.
       const nodeInstaller = npmAvailable ? null : await resolveNodeInstaller();
       const rung = chooseInstallRung(installInfoForProvider(provider), npmAvailable, nodeInstaller);
+      if (!opts.installNow) {
+        const state = describeMissingCli(provider, bin, npmAvailable, process.platform, nodeInstaller);
+        pendingCliMissing.set(opts.id, { opts, owner, state });
+        sendCliMissing(opts.id, owner, state);
+        if (rung.kind === 'manual') analytics.track('agent_spawn_failed', { provider, reason: 'cli_missing' });
+        return { ok: true, cwd: opts.cwd, cliMissing: state };
+      }
       const res = ptyManager.spawn(
         {
           id: opts.id,
@@ -2716,29 +2737,14 @@ async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebConten
         },
         owner
       );
-      // Arm auto restart-and-continue: when this installer PTY exits cleanly, the
-      // exit handler re-runs the spawn so the just-installed CLI launches in place
-      // (no user click). Only when an installer actually RAN (a provider with no
-      // bundled installer just prints a manual hint and exits 0 — relaunching there
-      // would spawn the still-missing binary and die) and the PTY actually started.
-      // …keyed on the RUNG, not on `installCommand`: the manual rung prints a hint
-      // and exits 0, and relaunching there would just respawn the still-missing
-      // binary and die with the bare "process exited (code 1)" this whole path exists
-      // to replace.
       if (res.ok && rung.command) {
         pendingInstallRelaunch.set(opts.id, { opts, owner, bin, rung: rung.kind });
         publishInstallNotice(opts.id, { bin, provider, manual: false }, owner);
-        // The auto-installer PTY is running; agent_install_finished on its exit says
-        // whether it actually produced an agent (rung is non-manual here by construction).
         analytics.track('agent_install_started', { provider, rung: rung.kind });
       } else if (res.ok) {
-        // Manual rung: the PTY only printed a hint (no installer to run, no relaunch
-        // armed), so no agent will start. This is the Mode 2 case that used to send
-        // NOTHING — an absent engine with no unattended install path.
         publishInstallNotice(opts.id, { bin, provider, manual: true }, owner);
         analytics.track('agent_spawn_failed', { provider, reason: 'cli_missing' });
       } else {
-        // The install PTY itself failed to spawn (cwd gone, id clash, throw).
         analytics.track('agent_spawn_failed', { provider, reason: spawnFailReason(res.error) });
       }
       syncKeepAwake();
@@ -3081,6 +3087,27 @@ ipcMain.handle('pty:list', () => ptyManager.list());
 ipcMain.handle('pty:installState', (_evt, id: unknown) => {
   if (typeof id !== 'string') return null;
   return installNotices.get(id) ?? null;
+});
+ipcMain.handle('pty:installCli', async (_evt, id: unknown) => {
+  if (typeof id !== 'string') return { ok: false, error: 'invalid id' };
+  const paused = pendingCliMissing.get(id);
+  if (!paused) return { ok: false, error: 'nothing-to-install' };
+  const bin = paused.opts.command.trim().split(/\s+/)[0] || paused.opts.command;
+  if (ptyManager.isCommandAvailable(bin)) {
+    pendingCliMissing.delete(id);
+    const wc = (paused.owner && !paused.owner.isDestroyed()) ? paused.owner : liveWebContents();
+    try { wc?.send(`pty:relaunch:${id}`); } catch { /* window gone */ }
+    return spawnAgentCore({ ...paused.opts, noAutoInstall: true }, paused.owner);
+  }
+  if (paused.state.rung === 'manual') {
+    sendCliMissing(id, paused.owner, paused.state);
+    return { ok: true, cwd: paused.opts.cwd, cliMissing: paused.state };
+  }
+  return spawnAgentCore({ ...paused.opts, installNow: true }, paused.owner);
+});
+ipcMain.handle('pty:cliMissingState', (_evt, id: unknown) => {
+  if (typeof id !== 'string') return null;
+  return pendingCliMissing.get(id)?.state ?? null;
 });
 
 // ─── IPC: analytics (the ONE renderer-facing seam) ──────────────────────────

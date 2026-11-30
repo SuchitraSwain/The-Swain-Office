@@ -14,7 +14,7 @@ import { resolveCommand as resolveCliCommand, isSafeCommandName } from './shellE
 import { initAutoUpdater, abortPendingRestart } from './updater';
 import { RealtimeFloorWatcher } from './realtimeFloorWatcher';
 import {
-  readConfig, writeConfig, setAgentTokenCap, resetConfig, onConfigWritten, ensureHarnessHome, ensureClaudePermissionsAccepted,
+  readConfig, writeConfig, setAgentTokenCap, resetConfig, onConfigWritten, ensureHarnessHome, ensureClaudePermissionsAccepted, configIntegrityIssues, configDamagedPath,
   modelForRole, OPS_STANDUP_MISSION, HEARTBEAT_MISSION, COMPACT_MAINTENANCE_MISSION, type HarnessConfig, type ScheduledMission
 } from './config';
 import { listDir, readFileText, readFileBinary, writeFileText, statAbs, expandTilde } from './fs';
@@ -26,6 +26,7 @@ import {
 } from './git';
 import { linkWorktreeDeps, unlinkWorktreeDeps } from './worktreeDeps';
 import { HiveManager, type AgentMeta, type HiveMessage, type HiveTask } from './hive';
+import { PendingNotices, type DegradedNotice } from './degradedPending';
 import { HookServer } from './hooks';
 import { CircuitBreaker, type BreakerInput } from './breaker';
 import { CumulativeSampleGate, type UsageProvider } from './usage';
@@ -80,7 +81,8 @@ import {
   withClaudeSessionIdentity,
   type AgentProvider
 } from '../shared/agentProvider';
-import { buildMissingCliScript, chooseInstallRung } from './cliInstall';
+import { buildMissingCliScript, chooseInstallRung, describeMissingCli } from './cliInstall';
+import { installerTail, type CliMissingState } from '../shared/cliMissing';
 import { detectNodeVersion, nodeIsUsable, resolveNodeInstaller } from './nodeInstall';
 import { toolCatalog, type ToolStatus } from '../shared/toolCatalog';
 import { listLocalSkills, loadCatalog, installSkill, uninstallSkill, type LocalSkill } from './skills';
@@ -234,6 +236,12 @@ const ptyToAgent = new Map<string, string>();
  *  install disabled) so the freshly-installed CLI launches in the SAME pty/window —
  *  no user click. Cleared the moment it's consumed, so it can never loop installs. */
 const pendingInstallRelaunch = new Map<string, { opts: AgentSpawnOptions; owner: Electron.WebContents | null; bin: string; rung: string }>();
+/** Spawn paused at the missing-CLI card until the person presses Install. */
+const pendingCliMissing = new Map<string, { opts: AgentSpawnOptions; owner: Electron.WebContents | null; state: CliMissingState }>();
+function sendCliMissing(id: string, owner: Electron.WebContents | null, state: CliMissingState): void {
+  const wc = (owner && !owner.isDestroyed()) ? owner : liveWebContents();
+  try { wc?.send(`pty:cli-missing:${id}`, state); } catch { /* window gone */ }
+}
 /** What the terminal card should say while a first-run CLI install is on screen. */
 interface InstallNotice {
   bin: string;
@@ -249,9 +257,17 @@ function publishInstallNotice(id: string, notice: InstallNotice | null, owner: E
   const wc = owner && !owner.isDestroyed() ? owner : liveWebContents();
   try { wc?.send(`pty:install:${id}`, notice); } catch { /* window gone */ }
 }
+/** Needs-a-fix notices no floor has shown yet (degradedPending.ts). */
+const degradedPending = new PendingNotices();
 const hive = new HiveManager(
   () => readConfig().harnessHome,
   (channel, payload) => {
+    if (channel === 'hive:degraded' && payload && typeof payload === 'object') {
+      const n = payload as DegradedNotice;
+      if (typeof n.agentId === 'string' && typeof n.name === 'string' && typeof n.reason === 'string' && typeof n.message === 'string') {
+        degradedPending.add(n);
+      }
+    }
     const wc = liveWebContents();
     if (!wc) return false;
     try { wc.send(channel, payload); return true; } catch { return false; }
@@ -454,13 +470,19 @@ const preservedWorktrees = new Map<string, PreservedWorktree>();
  * step is wrapped so a teardown error can never crash the caller (an IPC
  * handler or node-pty's onExit).
  */
-function teardownPty(id: string): void {
+function teardownPty(id: string, opts?: { keepCliMissing?: boolean }): void {
   // Ephemeral-worker flag, read BEFORE the cleanup below deletes the entry. All
   // worker deaths (done-release, idle/token reap, manual stop, crash) funnel
   // through here, so this is the one place their floor card gets archived
   // (workers card via the hive:agentSpawned broadcast in processSpawnRequest).
   // pty id == worker id == agent id for workers.
   const wasWorker = liveWorkers.has(id);
+  // Drop a paused missing-CLI spawn so kill/reap cannot leave a stale
+  // pendingCliMissing entry for a reused pty id — unless the install-failure
+  // path asked to keep it so Retry can re-arm the same card.
+  if (!opts?.keepCliMissing) pendingCliMissing.delete(id);
+  pendingInstallRelaunch.delete(id);
+  installNotices.delete(id);
   // 0) Revoke this id's broker capability (if any). Idempotent + harmless for a
   //    non-worker PTY; ensures a dead worker's token can never reach an integration.
   try { integrationBroker.revoke(id); } catch { /* best-effort */ }
@@ -629,6 +651,7 @@ ptyManager.setExitHandler((id, exitCode, info) => {
     const provider = pending.opts.provider ?? inferAgentProvider(pending.opts.command, undefined);
     if (exitCode === 0) {
       analytics.track('agent_install_finished', { provider, rung: pending.rung, outcome: 'agent_launched' });
+      pendingCliMissing.delete(id);
       // Re-arm the renderer's pooled terminal (clear the "process exited" line +
       // re-enable input) so the freshly-spawned CLI paints onto a clean, typeable
       // grid, then re-run the normal spawn — which now finds the installed binary.
@@ -641,6 +664,14 @@ ptyManager.setExitHandler((id, exitCode, info) => {
     // Non-zero exit = install failed; leave its honest manual-fix message on screen.
     analytics.track('agent_install_finished', { provider, rung: pending.rung, outcome: 'install_failed' });
     const failedWc = (pending.owner && !pending.owner.isDestroyed()) ? pending.owner : liveWebContents();
+    const paused = pendingCliMissing.get(id);
+    if (paused) {
+      // Prefer the missing-CLI card over the legacy failed install strip.
+      paused.state = { ...paused.state, failed: { exitCode: exitCode || 1, tail: installerTail(info?.tail) } };
+      sendCliMissing(id, pending.owner, paused.state);
+      teardownPty(id, { keepCliMissing: true });
+      return;
+    }
     const prior = installNotices.get(id);
     publishInstallNotice(id, {
       bin: prior?.bin ?? pending.bin,
@@ -2612,7 +2643,7 @@ function findCodexHomeForSession(sessionId: string, siblingsRoot: string): strin
 
 /** Spawn options shared by the `pty:spawn` IPC handler and the god-triggered
  *  ephemeral-worker watcher. */
-type AgentSpawnOptions = SpawnOptions & { hive?: AgentMeta; isolate?: boolean; resume?: boolean; requireResume?: boolean; resumeSessionId?: string; provider?: AgentProvider; noAutoInstall?: boolean };
+type AgentSpawnOptions = SpawnOptions & { hive?: AgentMeta; isolate?: boolean; resume?: boolean; requireResume?: boolean; resumeSessionId?: string; provider?: AgentProvider; noAutoInstall?: boolean; installNow?: boolean };
 
 /** Map a `ptyManager.spawn` failure string to the closed `agent_spawn_failed.reason`
  *  enum (analytics.ts). The two known strings come from PtyManager.spawn; anything
@@ -2640,7 +2671,7 @@ ipcMain.handle('pty:spawn', async (evt, opts: AgentSpawnOptions) => {
  *  it can ALSO be invoked by the god-triggered ephemeral-worker watcher (which has
  *  no renderer `evt`). `owner` is the window that should receive this PTY's output
  *  (null → the primary window). Behavior-identical to the prior inline handler. */
-async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebContents | null): Promise<{ ok: boolean; error?: string; cwd?: string; worktreePath?: string; resumeNotFound?: boolean; resumed?: boolean; seedPrompt?: string }> {
+async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebContents | null): Promise<{ ok: boolean; error?: string; cwd?: string; worktreePath?: string; resumeNotFound?: boolean; resumed?: boolean; seedPrompt?: string; cliMissing?: CliMissingState }> {
   // ── cwd INGESTION — expand `~` exactly once, here ───────────────────────────
   // This is the single door every agent spawn comes through (`pty:spawn` IPC and
   // the god-triggered ephemeral-worker watcher), so it is where a user-typed
@@ -2681,6 +2712,7 @@ async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebConten
   // isn't archived and no worktree is torn down) before the relaunch takes over.
   {
     const bin = opts.command.trim().split(/\s+/)[0] || opts.command;
+    if (!bin || opts.noAutoInstall || ptyManager.isCommandAvailable(bin)) pendingCliMissing.delete(opts.id);
     if (bin && !opts.noAutoInstall && !ptyManager.isCommandAvailable(bin)) {
       // The installer commands are `npm install -g …`. Probe for npm the same way
       // we probe for the engine CLI, so a no-Node machine gets the node-free rung
@@ -2696,6 +2728,13 @@ async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebConten
       // simply drops the ladder to the native/manual rung.
       const nodeInstaller = npmAvailable ? null : await resolveNodeInstaller();
       const rung = chooseInstallRung(installInfoForProvider(provider), npmAvailable, nodeInstaller);
+      if (!opts.installNow) {
+        const state = describeMissingCli(provider, bin, npmAvailable, process.platform, nodeInstaller);
+        pendingCliMissing.set(opts.id, { opts, owner, state });
+        sendCliMissing(opts.id, owner, state);
+        if (rung.kind === 'manual') analytics.track('agent_spawn_failed', { provider, reason: 'cli_missing' });
+        return { ok: true, cwd: opts.cwd, cliMissing: state };
+      }
       const res = ptyManager.spawn(
         {
           id: opts.id,
@@ -2707,29 +2746,20 @@ async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebConten
         },
         owner
       );
-      // Arm auto restart-and-continue: when this installer PTY exits cleanly, the
-      // exit handler re-runs the spawn so the just-installed CLI launches in place
-      // (no user click). Only when an installer actually RAN (a provider with no
-      // bundled installer just prints a manual hint and exits 0 — relaunching there
-      // would spawn the still-missing binary and die) and the PTY actually started.
-      // …keyed on the RUNG, not on `installCommand`: the manual rung prints a hint
-      // and exits 0, and relaunching there would just respawn the still-missing
-      // binary and die with the bare "process exited (code 1)" this whole path exists
-      // to replace.
       if (res.ok && rung.command) {
         pendingInstallRelaunch.set(opts.id, { opts, owner, bin, rung: rung.kind });
-        publishInstallNotice(opts.id, { bin, provider, manual: false }, owner);
-        // The auto-installer PTY is running; agent_install_finished on its exit says
-        // whether it actually produced an agent (rung is non-manual here by construction).
+        // Card flow already explained the install; skip the legacy banner so the
+        // person sees the scrolling installer PTY without a second install strip.
+        if (!pendingCliMissing.has(opts.id)) {
+          publishInstallNotice(opts.id, { bin, provider, manual: false }, owner);
+        }
         analytics.track('agent_install_started', { provider, rung: rung.kind });
       } else if (res.ok) {
-        // Manual rung: the PTY only printed a hint (no installer to run, no relaunch
-        // armed), so no agent will start. This is the Mode 2 case that used to send
-        // NOTHING — an absent engine with no unattended install path.
-        publishInstallNotice(opts.id, { bin, provider, manual: true }, owner);
+        if (!pendingCliMissing.has(opts.id)) {
+          publishInstallNotice(opts.id, { bin, provider, manual: true }, owner);
+        }
         analytics.track('agent_spawn_failed', { provider, reason: 'cli_missing' });
       } else {
-        // The install PTY itself failed to spawn (cwd gone, id clash, throw).
         analytics.track('agent_spawn_failed', { provider, reason: spawnFailReason(res.error) });
       }
       syncKeepAwake();
@@ -2818,9 +2848,8 @@ async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebConten
       opts.args = [...(opts.args ?? []), ...inj.args];
       seedPrompt = inj.seedPrompt;
       // A degraded spawn (proxy bridge never bound) is told to the user the same
-      // way breaker escalations are: a native toast, gated on the notifications
-      // setting. The hive already logged it and pushed hive:degraded to the floor.
-      if (inj.degraded) breakerToast('Agent running degraded', inj.degraded);
+      // hive:degraded is queued for DegradedToast via degradedPending (no native
+      // breakerToast here — that duplicated the same notice).
       // Point the agent's mempalace CLI at the shared palace + the `kg` CLI at the
       // enterprise knowledge store (both no-ops / empty when their flags are off).
       opts.env = { ...(opts.env ?? {}), ...inj.env, ...memory.env(), ...knowledge.env() };
@@ -3074,6 +3103,27 @@ ipcMain.handle('pty:installState', (_evt, id: unknown) => {
   if (typeof id !== 'string') return null;
   return installNotices.get(id) ?? null;
 });
+ipcMain.handle('pty:installCli', async (_evt, id: unknown) => {
+  if (typeof id !== 'string') return { ok: false, error: 'invalid id' };
+  const paused = pendingCliMissing.get(id);
+  if (!paused) return { ok: false, error: 'nothing-to-install' };
+  const bin = paused.opts.command.trim().split(/\s+/)[0] || paused.opts.command;
+  if (ptyManager.isCommandAvailable(bin)) {
+    pendingCliMissing.delete(id);
+    const wc = (paused.owner && !paused.owner.isDestroyed()) ? paused.owner : liveWebContents();
+    try { wc?.send(`pty:relaunch:${id}`); } catch { /* window gone */ }
+    return spawnAgentCore({ ...paused.opts, noAutoInstall: true }, paused.owner);
+  }
+  if (paused.state.rung === 'manual') {
+    sendCliMissing(id, paused.owner, paused.state);
+    return { ok: true, cwd: paused.opts.cwd, cliMissing: paused.state };
+  }
+  return spawnAgentCore({ ...paused.opts, installNow: true }, paused.owner);
+});
+ipcMain.handle('pty:cliMissingState', (_evt, id: unknown) => {
+  if (typeof id !== 'string') return null;
+  return pendingCliMissing.get(id)?.state ?? null;
+});
 
 // ─── IPC: analytics (the ONE renderer-facing seam) ──────────────────────────
 /** Count one human-sent message (TELEMETRY.md → `message_sent`). A COUNT, and
@@ -3214,6 +3264,18 @@ ipcMain.handle('integrations:test', async (_evt, payload: unknown) => {
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : String(e) };
   }
+});
+
+// The settings file, agent list or board that exists but does not read: each is
+// kept as it is with a copy beside it, and writes to it pause (damagedFile.ts).
+// The window polls this for its banner.
+ipcMain.handle('integrity:issues', () => [...configIntegrityIssues(), ...hive.integrityIssues()]);
+ipcMain.handle('integrity:reveal', (_evt, name: unknown) => {
+  if (typeof name !== 'string' || !name || basename(name) !== name) return { ok: false, error: 'not-listed' };
+  const p = configDamagedPath(name) ?? hive.damagedPath(name);
+  if (!p) return { ok: false, error: 'not-listed' };
+  shell.showItemInFolder(p);
+  return { ok: true };
 });
 
 // ─── IPC: config ────────────────────────────────────────────────────────────
@@ -3496,6 +3558,8 @@ ipcMain.handle('roster:read', () => roster.read());
 ipcMain.handle('roster:write', (_evt, snap: unknown) => roster.write(snap));
 
 // ─── IPC: hive (multi-agent coordination) ───────────────────────────────────
+// Needs-a-fix notices waiting for DegradedToast (sign-in door, onboarding). Taking clears them.
+ipcMain.handle('hive:takeDegraded', () => degradedPending.take());
 ipcMain.handle('hive:registry', () => hive.registry());
 ipcMain.handle('hive:renameAgent', (_evt, id: unknown, name: unknown) => {
   if (typeof id !== 'string' || typeof name !== 'string') {

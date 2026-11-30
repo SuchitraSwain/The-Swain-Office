@@ -7,10 +7,36 @@
  */
 import type { AgentProvider, ProviderInstallInfo } from '../shared/agentProvider';
 import { installInfoForProvider } from '../shared/agentProvider';
+import type { CliMissingState } from '../shared/cliMissing';
 import type { NodeInstaller } from './nodeInstall';
 import { buildNodeInstallScript } from './nodeInstall';
 
 export type InstallRungKind = 'npm' | 'node-then-npm' | 'native' | 'manual';
+
+/** Card state for a missing CLI: same inputs as buildMissingCliScript so the
+ *  promise on the card matches what Install runs. */
+export function describeMissingCli(
+  provider: AgentProvider,
+  bin: string,
+  npmAvailable: boolean,
+  platform: string = process.platform,
+  nodeInstaller?: NodeInstaller | null
+): CliMissingState {
+  const info = installInfoForProvider(provider, platform);
+  const rung = chooseInstallRung(info, npmAvailable, nodeInstaller);
+  const safeBin = (bin || provider).replace(/[^A-Za-z0-9._-]/g, '') || provider;
+  return {
+    provider,
+    label: info.label,
+    bin: safeBin,
+    rung: rung.kind,
+    command: rung.command ?? null,
+    manualCommand: rung.kind === 'manual' ? (info.command ?? null) : null,
+    nodeMissing: rung.nodeMissing,
+    ...(rung.kind === 'node-then-npm' && nodeInstaller ? { nodeVersion: nodeInstaller.version } : {}),
+    ...(info.docsUrl ? { docsUrl: info.docsUrl } : {})
+  };
+}
 
 /** Pick which rung of the install ladder to run, given what this machine has.
  *

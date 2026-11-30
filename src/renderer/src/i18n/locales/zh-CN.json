@@ -1212,6 +1212,20 @@
     "tempFailed": "没能提交这个请求。",
     "tempNeedAgent": "先在楼层上选一个智能体。临时工人使用该智能体的文件夹和引擎。"
   },
+  "integrity": {
+    "paused": "已暂停",
+    "title": "无法读取{{file}}，对它的更改已暂停。",
+    "body": "应用没有覆盖它，并保留了一份副本：{{copy}}。修好文件或放回一份完好的副本后，更改会自动恢复。",
+    "bodyNoCopy": "应用没有覆盖它。修好文件或放回一份完好的副本后，更改会自动恢复。",
+    "defaults": "在此之前，应用使用默认设置运行。",
+    "show": "显示文件",
+    "file": {
+      "config": "你的设置文件（config.json）",
+      "tasks": "任务看板（tasks.json）",
+      "registry": "智能体列表（registry.json）"
+    },
+    "saveBlocked": "未保存：无法读取你的设置文件，所以更改已暂停。"
+  },
   "installCard": {
     "installingTitle": "正在安装 {{engine}}",
     "installingBody": "这个终端正在安装。如果它要求登录，就在这里完成。安装结束后智能体会自己启动。",
@@ -1219,6 +1233,25 @@
     "manualBody": "这一项没有自动安装。请自行安装，然后重新启动智能体。终端里写着具体步骤。",
     "failedTitle": "{{engine}} 没有安装完成",
     "failedBody": "终端里写着失败原因。处理之后再重新启动智能体。"
+  },
+  "terminal": {
+    "cliMissing": {
+      "title": "这台电脑未安装 {{label}}。",
+      "customTitle": "未找到命令 {{bin}}。",
+      "npmWhat": "安装会在下方终端运行这条命令。完成后智能体会自动启动。",
+      "nodeWhat": "这台电脑没有 Node.js。安装会先装 Node.js {{version}}，再运行这条命令。完成后智能体会自动启动。",
+      "nativeWhat": "安装会运行 {{label}} 自带的安装程序，无需 Node.js。完成后智能体会自动启动。",
+      "manualNodeWhat": "这台电脑没有 Node.js，应用也无法代为安装。请从 nodejs.org 安装 Node.js，在终端运行下方命令，然后点“再次检查”。",
+      "manualWhat": "应用无法为 {{label}} 提供安装程序。请按官方文档安装，然后点“再次检查”。",
+      "customWhat": "请检查智能体设置中的命令，安装所需内容，然后点“再次检查”。",
+      "failed": "安装以代码 {{code}} 结束。最后几行：",
+      "refused": "未执行：{{error}}。",
+      "install": "安装",
+      "retry": "重试",
+      "check": "再次检查",
+      "working": "处理中…",
+      "docs": "打开文档"
+    }
   },
   "memoryGraph": {
     "topics": "主题",

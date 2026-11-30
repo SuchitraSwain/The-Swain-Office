@@ -1220,6 +1220,39 @@
     "failedTitle": "{{engine}} did not finish installing",
     "failedBody": "The terminal has what went wrong. Fix that, then start the agent again."
   },
+  "integrity": {
+    "paused": "paused",
+    "title": "{{file}} could not be read. Changes to it are paused.",
+    "body": "The app has not written over it and keeps a copy as {{copy}}. Fix the file or put a good copy back; changes start again on their own.",
+    "bodyNoCopy": "The app has not written over it. Fix the file or put a good copy back; changes start again on their own.",
+    "defaults": "Until then the app runs on default settings.",
+    "show": "show the file",
+    "file": {
+      "config": "Your settings (config.json)",
+      "tasks": "The task board (tasks.json)",
+      "registry": "The agent list (registry.json)"
+    },
+    "saveBlocked": "Not saved: your settings file could not be read, so changes are paused."
+  },
+  "terminal": {
+    "cliMissing": {
+      "title": "{{label}} is not installed on this computer.",
+      "customTitle": "The command {{bin}} was not found on this computer.",
+      "npmWhat": "Install runs this in the terminal below. When it finishes, the agent starts on its own.",
+      "nodeWhat": "Node.js is not on this computer. Install puts Node.js {{version}} on first, then runs this. When it finishes, the agent starts on its own.",
+      "nativeWhat": "Install runs {{label}}'s own installer, no Node.js needed. When it finishes, the agent starts on its own.",
+      "manualNodeWhat": "Node.js is not on this computer and there is no installer the app can run for it here. Install Node.js from nodejs.org, run the line below in a terminal, then press Check again.",
+      "manualWhat": "The app has no installer for {{label}}. Install it the way its docs say, then press Check again.",
+      "customWhat": "Check the command in the agent's settings, install what it needs, then press Check again.",
+      "failed": "The install ended with code {{code}}. Its last lines:",
+      "refused": "Nothing happened: {{error}}.",
+      "install": "Install",
+      "retry": "Try again",
+      "check": "Check again",
+      "working": "Working…",
+      "docs": "Open the docs"
+    }
+  },
   "memoryGraph": {
     "topics": "topics",
     "refresh": "refresh",

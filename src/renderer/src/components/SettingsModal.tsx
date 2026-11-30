@@ -32,6 +32,7 @@ import {
 import { notifyArabicTerminalChangeAll } from '@/components/terminalPool';
 import { isComposingKey } from '@shared/imeGuard';
 import { LANGUAGES, setLanguage } from '@/i18n';
+import { useIntegrityIssues } from './integrityIssues';
 
 export interface SettingsModalProps {
   config: HarnessConfig;
@@ -196,6 +197,7 @@ const NAV_SECTION_KEYS: Record<Section, string> = {
 export function SettingsModal({ config, onClose, initialSection }: SettingsModalProps) {
   const { t, i18n } = useTranslation();
   const godName = useStore((s) => s.agents.find((a) => a.isGod)?.name) ?? 'the orchestrator';
+  const settingsPaused = useIntegrityIssues().some((i) => (i.file.split(/[\\/]/).pop() ?? i.file) === 'config.json');
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [activeSection, setActiveSection] = useState<Section>(initialSection ?? 'General');
@@ -2104,11 +2106,13 @@ export function SettingsModal({ config, onClose, initialSection }: SettingsModal
                 {saveNote && (
                   <span style={{ fontSize: 12, color: 'var(--cth-mint)' }}>{saveNote}</span>
                 )}
-                {dirty && !saveNote && (
+                {settingsPaused ? (
+                  <span style={{ fontSize: 12, color: 'var(--cth-ink-700)' }} data-save-blocked>{t('integrity.saveBlocked')}</span>
+                ) : dirty && !saveNote && (
                   <span style={{ fontSize: 12, color: 'var(--cth-ink-500)' }}>{t('settings.unsavedChanges')}</span>
                 )}
                 <PixelButton variant="secondary" size="md" onClick={requestClose}>{t('settings.close')}</PixelButton>
-                <PixelButton variant="primary" size="md" onClick={() => void saveAll()} disabled={saveBusy}>
+                <PixelButton variant="primary" size="md" onClick={() => void saveAll()} disabled={saveBusy || !dirty || settingsPaused}>
                   {saveBusy ? t('settings.saving') : t('common.save')}
                 </PixelButton>
               </div>

@@ -40,6 +40,7 @@ import {
   type TerminalAutomationBlock
 } from './terminalAutomation';
 import { sanitizeTerminalSelection } from './terminalSelection';
+import type { CliMissingState } from '@shared/cliMissing';
 import '@xterm/xterm/css/xterm.css';
 
 export interface TerminalEntry {
@@ -89,6 +90,8 @@ export interface TerminalEntry {
   /** Live Arabic/RTL rendering handles, present only while it is ON. Held so
    *  the mode can be switched off again without disposing the terminal. */
   arabic?: { joiner: number; detachSpacing: () => void };
+  cliMissing: CliMissingState | null;
+  cliMissingListeners: Set<(s: CliMissingState | null) => void>;
 }
 
 const pool = new Map<string, TerminalEntry>();
@@ -181,7 +184,9 @@ export function acquireTerminal(ptyId: string, theme?: ThemeMap, fontSize = 14):
     inputDirtyAt: 0,
     automationSettleUntil: 0,
     lineBuf: '',
-    generation: 0
+    generation: 0,
+    cliMissing: null,
+    cliMissingListeners: new Set()
   };
 
   // Subscribe to the pty stream ONCE for the terminal's whole lifetime, so the
@@ -217,8 +222,16 @@ export function acquireTerminal(ptyId: string, theme?: ThemeMap, fontSize = 14):
   entry.unsub.push(window.cth.onPtyRelaunch(ptyId, () => {
     entry.exited = false;
     entry.exitCode = undefined;
+    setCliMissing(entry, null);
     try { term.reset(); } catch { /* not yet open */ }
   }));
+  entry.unsub.push(window.cth.onPtyCliMissing(ptyId, (state) => {
+    entry.exited = false;
+    setCliMissing(entry, state);
+  }));
+  void window.cth.cliMissingState?.(ptyId).then((state) => {
+    if (state && !entry.cliMissing) { entry.exited = false; setCliMissing(entry, state); }
+  }).catch(() => { /* older main */ });
 
   // ── Copy / paste ──────────────────────────────────────────────────────────
   // With an accelerated renderer there is no DOM text, so the browser's native
@@ -1038,4 +1051,30 @@ function registerMarkdownLinkProvider(term: Terminal, ptyId: string): void {
       }
     });
   } catch { /* proposed API unavailable — feature silently off */ }
+}
+
+function setCliMissing(entry: TerminalEntry, state: CliMissingState | null): void {
+  entry.cliMissing = state;
+  for (const l of entry.cliMissingListeners) l(state);
+}
+
+export function useCliMissing(ptyId: string | undefined): CliMissingState | null {
+  const [state, setState] = useState<CliMissingState | null>(() => (ptyId ? pool.get(ptyId)?.cliMissing ?? null : null));
+  useEffect(() => {
+    if (!ptyId) { setState(null); return; }
+    const entry = acquireTerminal(ptyId);
+    setState(entry.cliMissing);
+    entry.cliMissingListeners.add(setState);
+    return () => { entry.cliMissingListeners.delete(setState); };
+  }, [ptyId]);
+  return state;
+}
+
+export async function installMissingCli(ptyId: string): Promise<{ ok: boolean; error?: string }> {
+  const entry = pool.get(ptyId);
+  const before = entry?.cliMissing ?? null;
+  if (entry) setCliMissing(entry, null);
+  const res = await window.cth.installCli(ptyId);
+  if (!res.ok && entry && !entry.cliMissing) setCliMissing(entry, before);
+  return res;
 }

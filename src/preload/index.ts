@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer, webUtils, type IpcRendererEvent } from 'electron';
 import type { AgentProvider } from '../shared/agentProvider';
+import type { CliMissingState } from '../shared/cliMissing';
 import type { HireManifest } from '../shared/hire';
 export type { HireManifest } from '../shared/hire';
 import type { IntegrationRecord, IntegrationTemplate } from '../shared/integrations';
@@ -589,8 +590,10 @@ const api = {
   // ─── PTY ─────────────────────────────────────────────────────────────────
   /** `cwd` in the result is the TILDE-EXPANDED absolute path main actually spawned
    *  into — the renderer stores that, not the raw `~/…` the user typed. */
-  spawnPty: (opts: SpawnPtyOptions): Promise<{ ok: boolean; error?: string; cwd?: string; worktreePath?: string; resumeNotFound?: boolean; resumed?: boolean; seedPrompt?: string }> =>
+  spawnPty: (opts: SpawnPtyOptions): Promise<{ ok: boolean; error?: string; cwd?: string; worktreePath?: string; resumeNotFound?: boolean; resumed?: boolean; seedPrompt?: string; cliMissing?: CliMissingState }> =>
     ipcRenderer.invoke('pty:spawn', opts),
+  installCli: (id: string): Promise<{ ok: boolean; error?: string; cliMissing?: CliMissingState }> =>
+    ipcRenderer.invoke('pty:installCli', id),
   writePty: (id: string, data: string): Promise<{ ok: boolean; error?: string }> =>
     ipcRenderer.invoke('pty:write', id, data),
   resizePty: (id: string, cols: number, rows: number): Promise<{ ok: boolean; error?: string }> =>
@@ -642,6 +645,14 @@ const api = {
     ipcRenderer.on(channel, listener);
     return () => ipcRenderer.removeListener(channel, listener);
   },
+  onPtyCliMissing: (id: string, cb: (state: CliMissingState) => void): (() => void) => {
+    const channel = `pty:cli-missing:${id}`;
+    const listener = (_e: IpcRendererEvent, state: CliMissingState) => cb(state);
+    ipcRenderer.on(channel, listener);
+    return () => ipcRenderer.removeListener(channel, listener);
+  },
+  cliMissingState: (id: string): Promise<CliMissingState | null> =>
+    ipcRenderer.invoke('pty:cliMissingState', id),
 
   // ─── Dialog ──────────────────────────────────────────────────────────────
   chooseFolder: (): Promise<{ ok: true; path: string } | { ok: false; error: string }> =>
@@ -914,6 +925,25 @@ const api = {
     const listener = (_e: IpcRendererEvent, payload: HiveRouteEvent) => cb(payload);
     ipcRenderer.on('hive:message', listener);
     return () => ipcRenderer.removeListener('hive:message', listener);
+  },
+  /** Settings, agent list or board files that exist but do not read. Each is
+   *  kept as it is, `copy` names the copy saved beside it, and writes to it are
+   *  paused until it reads again. Empty when all is well. */
+  integrityIssues: (): Promise<Array<{ file: string; copy: string | null; error: string }>> =>
+    ipcRenderer.invoke('integrity:issues'),
+  /** The banner's "show the file": select a listed damaged file (by its `file`
+   *  name from integrityIssues) in the file manager. Any other name: not-listed. */
+  revealDamagedFile: (file: string): Promise<{ ok: boolean; error?: string }> =>
+    ipcRenderer.invoke('integrity:reveal', file),
+  /** Needs-a-fix notices no floor has shown yet; taking them clears them. */
+  hiveTakeDegraded: (): Promise<Array<{ agentId: string; name: string; reason: string; message: string }>> =>
+    ipcRenderer.invoke('hive:takeDegraded').then((v) => (Array.isArray(v) ? v : []), () => []),
+  /** An agent started without something it needs — hooks or proxy bridge. Shown in-app;
+   *  the native toast stays gated on notifications. */
+  onHiveDegraded: (cb: (e: { agentId: string; name: string; reason: string; message: string }) => void): (() => void) => {
+    const listener = (_e: IpcRendererEvent, payload: { agentId: string; name: string; reason: string; message: string }) => cb(payload);
+    ipcRenderer.on('hive:degraded', listener);
+    return () => ipcRenderer.removeListener('hive:degraded', listener);
   },
   /** Register a listener for hive tasks routed to non-Claude agents (e.g.
    *  Codex). Main emits this instead of bouncing; the renderer enqueues the

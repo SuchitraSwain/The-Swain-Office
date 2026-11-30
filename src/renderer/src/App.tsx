@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { useStore, selectedAgent } from '@/store/store';
 import { startMockLoop, stopMockLoop } from '@/store/mockEvents';
 import type { HarnessConfig } from '@/store/config';
@@ -19,6 +19,7 @@ import { HivePicker } from '@/components/HivePicker';
 import { QuitWarningModal, type ClosingTimeState } from '@/components/QuitWarningModal';
 import { CompletionToast } from '@/realtime/CompletionToast';
 import { UpdateToast } from '@/components/UpdateToast';
+import { DegradedToast } from '@/components/DegradedToast';
 import { UpdateBadge } from '@/components/UpdateBadge';
 import { useAppTheme, toggleAppTheme, appTheme } from '@/design/theme';
 import { SettingsModal, type Section as SettingsSection } from '@/components/SettingsModal';
@@ -29,6 +30,8 @@ import { SidebarSplitter } from '@/components/SidebarSplitter';
 import { acquireTerminal, notifyThemeChangeAll } from '@/components/terminalPool';
 import { FullscreenTerminal } from '@/components/FullscreenTerminal';
 import { TaskDetailOverlay } from '@/components/TaskDetailOverlay';
+import { holdForRecords, releaseIfDoor } from '@/components/bootSplash';
+import { BootSplashGate } from '@/components/BootSplashGate';
 import { IdePanel } from '@/ide/IdePanel';
 import { useHoldOptionToTalk } from '@/freeflow/holdOption';
 import brandLogo from '@brand/logo.png?url';
@@ -257,8 +260,11 @@ export function App() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  // After every commit: no blank hold and no shell means a door (onboarding, hive picker).
+  useEffect(releaseIfDoor);
+
   if (!config) {
-    return <div style={{ width: '100vw', height: '100vh', background: 'var(--cth-cream-100)' }} />;
+    return <BootHold />;
   }
 
   if (!config.onboardingComplete) {
@@ -279,12 +285,14 @@ export function App() {
       width: '100vw', height: '100vh',
       overflow: 'hidden'
     }}>
+      <BootSplashGate />
       {/* rt-12: global fixed-overlay toast for voice-Michael completions ("Oscar
           finished X"). Self-positions bottom-right; renders null until one arrives. */}
       <CompletionToast />
       {/* v0.3.4: background-update toast ("restart to update"); renders null until
           main's updater pushes a status. */}
       <UpdateToast />
+      <DegradedToast />
       {/* Title bar */}
       <div
         className="cth-titlebar-drag"
@@ -519,6 +527,12 @@ export function App() {
       <TaskDetailOverlay />
     </div>
   );
+}
+
+/** App still waiting for its config. A blank page; the start loader stays over it. */
+function BootHold() {
+  useLayoutEffect(holdForRecords, []);
+  return <div style={{ width: '100vw', height: '100vh', background: 'var(--cth-cream-100)' }} />;
 }
 
 /* ── Title-bar glyphs ────────────────────────────────────────────────────────

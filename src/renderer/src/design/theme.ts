@@ -1,6 +1,6 @@
 /**
- * App-wide theme — ONE light/dark switch for the whole UI, not just
- * the terminal. Default is soft dusk dark (`cth.theme.v2`).
+ * App-wide theme (v0.3.4) — ONE light/dark switch for the whole UI, not just
+ * the terminal.
  *
  * The entire renderer is styled through the `--cth-*` tokens, so dark mode is
  * a token swap: this module stamps `data-cth-theme` on <html> and tokens.css
@@ -15,16 +15,16 @@ import { useSyncExternalStore } from 'react';
 
 export type AppTheme = 'light' | 'dark';
 
-/** v2 defaults to After Hours dark. Bumped so a stale `cth.theme=light` does
- *  not hide the new night-office look on upgrade. */
-const LS_KEY = 'cth.theme.v2';
+const LS_KEY = 'cth.theme';
+/** Pre-0.3.4 the terminal had its own theme key — honor it once as the seed. */
+const LEGACY_LS_KEY = 'cth.ptyTheme';
 
 function load(): AppTheme {
   try {
-    const v = window.localStorage.getItem(LS_KEY);
+    const v = window.localStorage.getItem(LS_KEY) ?? window.localStorage.getItem(LEGACY_LS_KEY);
     if (v === 'dark' || v === 'light') return v;
   } catch { /* noop */ }
-  return 'dark';
+  return 'light';
 }
 
 let theme: AppTheme = load();
@@ -43,6 +43,16 @@ export function setAppTheme(next: AppTheme): void {
   if (next === theme) return;
   theme = next;
   try { window.localStorage.setItem(LS_KEY, next); } catch { /* noop */ }
+  apply();
+  subscribers.forEach((fn) => fn());
+}
+
+/** Take the theme another window of this office chose, WITHOUT writing it
+ *  back: the detached IDE (0.5.5 rc2, Track D) follows its owner through the
+ *  shared localStorage's `storage` event and must never be the one to change it. */
+export function adoptAppTheme(next: AppTheme): void {
+  if (next === theme) return;
+  theme = next;
   apply();
   subscribers.forEach((fn) => fn());
 }

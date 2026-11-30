@@ -7,6 +7,15 @@
  * of it is saved beside it under a dated name, and writes to it pause until it
  * reads again: a hand repair in place resumes them by itself. The window shows
  * a banner from `integrity:issues`.
+ *
+ * The copy is made once per spell of damage (from the first bad read until the
+ * file reads good again), so a hand repair saved many times leaves one copy.
+ * A file that cannot be READ (EMFILE, EBUSY, an offline cloud file, a mode
+ * change) is listed and paused the same way but has no identity: every read
+ * tries again, and the owner keeps its last good value meanwhile.
+ *
+ * Ported from Prozzta/guppyos 02d0d50b (MIT): config.ts noteCorruptConfig and
+ * hive.ts readAuthoritativeJson.
  */
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
@@ -120,6 +129,8 @@ export class DamagedFiles {
     try {
       raw = readFileSync(p, 'utf8');
     } catch (error) {
+      // A passing error (EMFILE, EBUSY, an offline cloud file) has no identity
+      // to wait on: noted with none, so the next read tries again.
       this.note(p, null, null, error instanceof Error ? error.message : String(error));
       return { ok: false, why: 'unreadable' };
     }
@@ -168,6 +179,7 @@ export class DamagedFiles {
   private note(p: string, id: string | null, raw: string | null, error: string): void {
     const prev = this.issues.get(p);
     let copy = prev?.copy ?? null;
+    // One copy per spell of damage, of exactly the text that was judged.
     if (raw !== null && !this.copied.has(p)) {
       this.copied.add(p);
       const to = damagedCopyPath(p);

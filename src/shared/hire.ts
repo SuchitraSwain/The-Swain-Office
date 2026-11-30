@@ -4,11 +4,15 @@
  * A hire manifest is a small JSON document that describes a role-configured
  * agent (name, provider, model, flags, goal, budget) so it can be shared as a
  * file or hosted in a community gallery and imported with one click via the
- * `swainoffice://hire?src=<https-url>` deep link or an in-app file picker.
+ * `munderdifflin://hire?src=<https-url>` deep link or an in-app file picker.
  *
  * SECURITY MODEL — a manifest is untrusted input:
- *   - It can NEVER auto-spawn an agent. Importing only pre-fills the Add-Agent
- *     modal; the human reviews the final command and clicks spawn.
+ *   - It can NEVER auto-spawn an agent from a link or an import. Importing only
+ *     pre-fills the Add-Agent modal; the human reviews the final command and
+ *     clicks spawn. The one exception (founder 26 Oct 2026): a file the
+ *     orchestrator writes into <hive>/hire-requests/ while the human's lasting
+ *     agents switch allows it (core/hireRequests.ts). It takes only what that
+ *     review opens ticked, so the rule below still holds there.
  *   - It cannot carry a raw executable/command. The spawn binary always comes
  *     from the locally configured provider preset; a manifest may only append
  *     flag-shaped arguments (validated below), which the modal shows in full.
@@ -21,19 +25,10 @@
  *     auto-enabled (consistent with "import only pre-fills; human clicks spawn").
  */
 
-import { mcpCatalogEntry } from './mcpCatalog';
+import { isRetiredMcp, mcpCatalogEntry, resolveMcpId } from './mcpCatalog';
 import { MAX_AGENT_TOKEN_CAP } from './tokenCaps';
 
-export const HIRE_SPEC_V1 = 'the-swain-office/hire@1';
-/** Older manifests still carry the pre-rebrand spec tag. */
-export const HIRE_SPEC_ALIASES: ReadonlySet<string> = new Set([
-  HIRE_SPEC_V1,
-  'munder-difflin/hire@1'
-]);
-export const HIRE_PROTOCOLS: ReadonlySet<string> = new Set([
-  'swainoffice:',
-  'munderdifflin:'
-]);
+export const HIRE_SPEC_V1 = 'munder-difflin/hire@1';
 
 /** Skill ids bundled in app resources (the only values a hire manifest may request
  *  in the `skills` field). A manifest can never name an arbitrary skill path —
@@ -50,7 +45,7 @@ export const BUNDLED_SKILL_IDS: ReadonlySet<string> = new Set([
 export type HireProvider = 'claude' | 'antigravity' | 'codex' | 'cursor';
 
 export interface HireManifest {
-  /** Spec tag; exactly `the-swain-office/hire@1` for this version. */
+  /** Spec tag; exactly `munder-difflin/hire@1` for this version. */
   spec: typeof HIRE_SPEC_V1;
   /** Agent display name (also seeds the hive id). Required. */
   name: string;
@@ -74,7 +69,9 @@ export interface HireManifest {
   capabilities?: string[];
   /** Spawn in an isolated git worktree. */
   isolate?: boolean;
-  /** Per-agent total-token ceiling, applied to agentTokenCaps after spawn. */
+  /** A token cap with no period. Still read, so a hire link made before
+   *  0.5.6 opens, and no longer applied: those caps were removed on 16 Oct
+   *  2026 for token limits per period (shared/tokenLimits). */
   tokenCap?: number;
   /** Attribution shown in the import preview. */
   author?: string;
@@ -183,7 +180,7 @@ export function validateHireManifest(raw: unknown): HireValidation {
   }
   const o = raw as Record<string, unknown>;
 
-  if (typeof o.spec !== 'string' || !HIRE_SPEC_ALIASES.has(o.spec)) {
+  if (o.spec !== HIRE_SPEC_V1) {
     return { ok: false, errors: [`unsupported spec "${String(o.spec)}" (expected "${HIRE_SPEC_V1}")`] };
   }
 
@@ -302,11 +299,16 @@ export function validateHireManifest(raw: unknown): HireValidation {
       mcpServers = [];
       for (const s of o.mcpServers) {
         if (!str(s) || !s.trim()) { errors.push('"mcpServers" entries must be non-empty strings'); continue; }
-        const id = s.trim();
-        const entry = mcpCatalogEntry(id);
-        if (!entry) {
-          errors.push(`"mcpServers" entry ${JSON.stringify(id)} is not a known catalog id — a hire may only reference built-in MCP servers`);
-        } else {
+        const named = s.trim();
+        // A link made for an older build may name a server since replaced
+        // (RETIRED_MCP_IDS): it reads as the replacement, and one with no
+        // replacement is left out. Nothing retired is ever started.
+        const id = resolveMcpId(named);
+        if (!id && isRetiredMcp(named)) continue;
+        const entry = id ? mcpCatalogEntry(id) : undefined;
+        if (!id || !entry) {
+          errors.push(`"mcpServers" entry ${JSON.stringify(named)} is not a known catalog id — a hire may only reference built-in MCP servers`);
+        } else if (!mcpServers.includes(id)) {
           mcpServers.push(id);
           if (entry.tier !== 'safe-readonly') consentRequired.push(id);
         }
@@ -326,13 +328,13 @@ export function validateHireManifest(raw: unknown): HireValidation {
   };
 }
 
-/** Parse a `swainoffice://hire?src=<https-url>` deep link. Returns the https
+/** Parse a `munderdifflin://hire?src=<https-url>` deep link. Returns the https
  *  manifest URL, or null if the link is not a well-formed hire link. */
 export function parseHireDeepLink(link: string): string | null {
   let u: URL;
   try { u = new URL(link); } catch { return null; }
-  if (!HIRE_PROTOCOLS.has(u.protocol)) return null;
-  // Both swainoffice://hire?src= (host) and swainoffice:hire?src= (path).
+  if (u.protocol !== 'munderdifflin:') return null;
+  // Both munderdifflin://hire?src= (host) and munderdifflin:hire?src= (path).
   const action = (u.host || u.pathname.replace(/^\/+/, '')).toLowerCase();
   if (action !== 'hire') return null;
   const src = u.searchParams.get('src');

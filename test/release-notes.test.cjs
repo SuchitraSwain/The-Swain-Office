@@ -97,7 +97,7 @@ test("the 'What's new' section wins over the release template's preamble", () =>
     '',
     '**A local hive of agents that run themselves** — the product tagline.',
     '',
-    '### → [**the-swain-office.vercel.app**](https://the-swain-office.vercel.app/) — see it in action',
+    '### → [**github.com/SuchitraSwain/The-Swain-Office**](https://github.com/SuchitraSwain/The-Swain-Office/) — see it in action',
     '',
     '---',
     '',

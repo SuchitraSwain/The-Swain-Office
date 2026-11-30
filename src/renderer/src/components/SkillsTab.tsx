@@ -11,6 +11,7 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { skillInstallError } from './skillInstallError';
 import { PixelButton } from './PixelButton';
 import type { LocalSkill, CatalogSkill } from '../../../preload';
 
@@ -25,8 +26,8 @@ const PROVIDER_LABEL: Record<LocalSkill['provider'], string> = {
 function Chip({ text, tone = 'quiet' }: { text: string; tone?: 'quiet' | 'accent' }) {
   return (
     <span style={{
-      fontSize: 11, fontWeight: 600, fontFamily: 'var(--cth-font-display)',
-      padding: '2px 6px', flexShrink: 0,
+      fontSize: 10, fontFamily: 'var(--cth-font-display)', letterSpacing: 0.4,
+      padding: '2px 6px', flexShrink: 0, textTransform: 'uppercase',
       color: 'var(--cth-ink-900)',
       background: tone === 'accent' ? 'var(--cth-mint-light)' : 'var(--cth-cream-200)',
       boxShadow: `inset 0 0 0 1px ${tone === 'accent' ? 'var(--cth-mint)' : 'var(--cth-ink-300)'}`
@@ -123,7 +124,7 @@ export function SkillsTab({ agentCwd }: { agentCwd?: string }) {
         setAction((a) => ({ ...a, [c.url]: { done: t('skillsTab.installed') } }));
         void loadLocal(); // the installed pane must reflect it immediately
       } else {
-        setAction((a) => ({ ...a, [c.url]: { error: res.error } }));
+        setAction((a) => ({ ...a, [c.url]: { error: skillInstallError(t, res, t('skillsTab.installFailed')) } }));
       }
     } catch (e) {
       setAction((a) => ({ ...a, [c.url]: { error: e instanceof Error ? e.message : t('skillsTab.installFailed') } }));
@@ -242,7 +243,7 @@ export function SkillsTab({ agentCwd }: { agentCwd?: string }) {
                 <div key={s.id + s.path} style={rowStyle}>
                   <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                     <span style={{ fontFamily: 'var(--cth-font-display)', fontSize: 11, flex: 1, minWidth: 0 }}>
-                      {s.name}
+                      {s.name.toUpperCase()}
                     </span>
                     <Chip text={PROVIDER_LABEL[s.provider]} />
                     <Chip text={s.scope} tone={s.scope === 'project' ? 'accent' : 'quiet'} />
@@ -311,7 +312,7 @@ export function SkillsTab({ agentCwd }: { agentCwd?: string }) {
                 <div key={s.url + s.name} style={rowStyle}>
                   <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                     <span style={{ fontFamily: 'var(--cth-font-display)', fontSize: 11, flex: 1, minWidth: 0 }}>
-                      {s.name}
+                      {s.name.toUpperCase()}
                     </span>
                     <Chip text={s.category} />
                     <Chip text={s.owner} />

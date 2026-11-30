@@ -27,8 +27,9 @@ export function RecentText({ accent, text, seed }: RecentTextProps) {
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         fontFamily: 'var(--cth-font-display)',
-        fontSize: 11, fontWeight: 600, lineHeight: '16px',
-        color: 'var(--cth-ink-700)'
+        fontSize: 8, lineHeight: '12px',
+        color: 'var(--cth-ink-700)',
+        textTransform: 'uppercase'
       }}>
         <span>recent</span>
         <span style={{

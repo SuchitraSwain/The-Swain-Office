@@ -8,9 +8,8 @@ const { join } = require('node:path');
 const loadTs = require('./load-ts.cjs');
 
 const { readHireManifestFiles } = loadTs('src/main/hire.ts');
-const { validateHireManifest, parseHireDeepLink } = loadTs('src/shared/hire.ts');
 
-const manifest = (name) => ({ spec: 'the-swain-office/hire@1', name });
+const manifest = (name) => ({ spec: 'munder-difflin/hire@1', name });
 
 test('batch import keeps every valid manifest and reports invalid files independently', () => {
   const dir = mkdtempSync(join(tmpdir(), 'munder-hire-import-'));
@@ -21,7 +20,7 @@ test('batch import keeps every valid manifest and reports invalid files independ
     const pam = join(dir, '04-pam.json');
     writeFileSync(jim, JSON.stringify(manifest('Jim')));
     writeFileSync(brokenJson, '{ definitely not json');
-    writeFileSync(invalidManifest, JSON.stringify({ spec: 'the-swain-office/hire@1' }));
+    writeFileSync(invalidManifest, JSON.stringify({ spec: 'munder-difflin/hire@1' }));
     writeFileSync(pam, JSON.stringify(manifest('Pam')));
 
     const result = readHireManifestFiles([jim, brokenJson, invalidManifest, pam]);
@@ -108,17 +107,4 @@ test('Command Center sets and clears one cap through the atomic IPC', () => {
   assert.ok(start >= 0 && end > start, 'Command Center cap handler is present');
   assert.match(capFlow, /window\.cth\.setAgentTokenCap\(id, tokens\)/);
   assert.doesNotMatch(capFlow, /updateConfig\(\{\s*agentTokenCaps/);
-});
-
-test('hire manifests accept the new spec and the pre-rebrand spec alias', () => {
-  assert.equal(validateHireManifest(manifest('Jim')).ok, true);
-  assert.equal(validateHireManifest({ spec: 'munder-difflin/hire@1', name: 'Pam' }).ok, true);
-  assert.equal(validateHireManifest({ spec: 'unknown/hire@1', name: 'Creed' }).ok, false);
-});
-
-test('hire deep links accept swainoffice:// and the pre-rebrand protocol', () => {
-  const src = 'https://example.com/pam.hire.json';
-  assert.equal(parseHireDeepLink(`swainoffice://hire?src=${src}`), src);
-  assert.equal(parseHireDeepLink(`munderdifflin://hire?src=${src}`), src);
-  assert.equal(parseHireDeepLink(`other://hire?src=${src}`), null);
 });

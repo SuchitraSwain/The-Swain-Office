@@ -1,3 +1,4 @@
+// Ported from Prozzta/guppyos 02d0d50b (MIT).
 /**
  * The files main reports as not reading, read on mount
  * and every few seconds, as main sends no change event. Its own file so that

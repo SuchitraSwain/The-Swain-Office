@@ -1,9 +1,11 @@
 /**
- * Needs-a-fix notices kept until the floor reads them. Main pushes `hive:degraded`
- * once, to whatever window is listening. Each notice is also kept here until a floor
- * takes it: DegradedToast takes what is waiting when it mounts and again on every push,
- * so a notice is shown once and cleared as it is taken. Duplicates while one waits
- * are kept once. At most MAX_PENDING wait; the oldest go first.
+ * NEEDS A FIX NOTICES KEPT UNTIL A FLOOR READS THEM (0.5.8; god, 7 Nov 2026, after Kevin's live run of the Claude
+ * guard: the agent was stopped while the window sat at the sign in door, so the person never saw why).
+ *
+ * Main pushes `hive:degraded` once, to whatever window is listening. Each notice is also kept here until a floor takes
+ * it: the floor's DegradedToast takes what is waiting when it mounts and again on
+ * every push, so a notice is shown once, by whichever floor is up, and cleared as it is taken. A notice raised again
+ * while one like it waits is kept once. At most MAX_PENDING wait; the oldest go first.
  */
 
 export interface DegradedNotice { agentId: string; name: string; reason: string; message: string }

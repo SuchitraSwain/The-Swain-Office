@@ -13,11 +13,17 @@
  *   - the ceiling, 10 s after the page started, so it never hangs: the app shows as before.
  * It fades out after the frame under it has painted, so the empty app never flashes.
  *
- * THE SHELL'S FIRST DATA, four one way facts (noteSplashFact), fed by BootSplashGate.tsx:
- *   roster        the agent list is in (store has agents)
- *   orchestrator  godStatus has left 'booting'
- *   board         noted with screen (no separate task-ledger gate yet)
+ * THE SHELL'S FIRST DATA, four one way facts (noteSplashFact), fed by BootSplashGate.tsx and the screens:
+ *   roster        the agent list: roster.json (read when the store loads) reconciled with the terminals main has
+ *                 running (App's listPtys read; store/bootGate.ts markReconciled)
+ *   orchestrator  the orchestrator's row is up: his name read from the registry and his terminal found running or
+ *                 started (godStatus has left 'booting'). His program printing is NOT waited for: a resume of a
+ *                 long session prints minutes later, and his terminal says it is starting instead of a blank pane
+ *   board         the first read of the task ledger (tasks.json, the board's cards in the sidebar) landed or failed
  *   screen        the shell is up (noted by BootSplashGate at once)
+ *
+ * The markup, its words and the brand logo swap in main.tsx are unchanged; only where the
+ * element lives and how it leaves.
  */
 
 /** No start waits longer than this for its data; then the app shows as it is. */
@@ -51,6 +57,7 @@ export function holdBootSplash(doc: Document = document, ceilingMs = SPLASH_CEIL
   splash.style.zIndex = SPLASH_Z;
   doc.body.appendChild(splash);
   ceiling = setTimeout(() => releaseBootSplash('ceiling'), ceilingMs);
+  // The root's crash box ("Reload the window") must not wait under the loader.
   const root = doc.getElementById('root');
   const MO = (doc.defaultView as (Window & typeof globalThis) | null)?.MutationObserver;
   if (root && MO) {
@@ -86,11 +93,6 @@ export function releaseBootSplash(why: SplashRelease): void {
 /** Why the loader left; null while it is up (or was never held). */
 export function bootSplashReleasedBy(): SplashRelease | null {
   return releasedBy;
-}
-
-/** Whether the loader has been released (for tests). */
-export function isBootSplashReleased(): boolean {
-  return releasedBy !== null;
 }
 
 /** Whether the loader is still over the window. */
@@ -134,7 +136,7 @@ export function releaseIfDoor(): void {
 }
 
 /** Test seam. Nothing in the app calls this. */
-export function __resetBootSplashForTests(): void {
+export function _resetBootSplashForTests(): void {
   if (ceiling !== null) clearTimeout(ceiling);
   watch?.disconnect();
   el = null;

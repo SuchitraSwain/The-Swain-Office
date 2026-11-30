@@ -1,57 +1,38 @@
 // The Office cast — roster metadata + sprite frames.
 //
-// Both the static portraits (cards / picker) and the in-scene walking sprites
-// are drawn from the same per-character recipes in portraitArt.ts: the scene
-// sprite reuses the portrait's exact head/face/clothing and adds legs, so an
-// agent on the office floor looks identical to its card.
+// Both the static portraits (cards / picker) and the in-scene walking sprites are
+// fully custom-drawn from the same per-character recipes in portraitArt.ts:
+// the scene sprite reuses the portrait's exact head/face/clothing and adds legs,
+// so an agent on the office floor looks identical to its card. The LimeZu base
+// sheets are no longer used for the cast. See assets/ATTRIBUTION.md.
+//
+// A `custom:<id>` or `preset:<n>` character goes through the same path: the
+// painter resolves the name to a recipe, so the floor never has to know which
+// kind of character it is drawing.
 
 import { Texture } from 'pixi.js';
-import { paintPortrait, sceneFrameBufs, SCENE_W, SCENE_H } from './portraitArt';
+import { recipeKey } from '@shared/avatars';
+import { paintPortrait, resolveRecipe, sceneFrameBufs, costumeOf, SCENE_W, SCENE_H } from './portraitArt';
 
-export type OfficeCharacterName =
-  | 'michael' | 'jim' | 'pam' | 'dwight' | 'kevin' | 'angela'
-  | 'oscar' | 'stanley' | 'phyllis' | 'andy' | 'kelly' | 'ryan'
-  | 'toby' | 'creed' | 'meredith';
+import {
+  OFFICE_CAST,
+  CAST_BY_NAME,
+  DEFAULT_CHARACTER,
+  castMemberFor,
+  hexToNumber,
+  type OfficeCharacterName,
+  type CastMember
+} from './castRoster';
 
-export interface CastMember {
-  name: OfficeCharacterName;
-  displayName: string;
-  /** Signature accent color (hex) — used for the in-scene selection glow. */
-  shirt: string;
-  /** Blurb shown when this character is picked / has no description yet. */
-  blurb: string;
-}
-
-/** Selectable roster, in display order. */
-export const OFFICE_CAST: CastMember[] = [
-  { name: 'michael',  displayName: 'Morgan',   shirt: '#6a5e4e', blurb: 'Keeps the board moving' },
-  { name: 'jim',      displayName: 'Jules',    shirt: '#5f8aaa', blurb: 'Account executive' },
-  { name: 'pam',      displayName: 'Piper',    shirt: '#7e8f6e', blurb: 'Product designer' },
-  { name: 'dwight',   displayName: 'Drake',    shirt: '#c9a85a', blurb: 'Sales development' },
-  { name: 'kevin',    displayName: 'Kai',      shirt: '#4f6f94', blurb: 'QA engineer' },
-  { name: 'angela',   displayName: 'Avery',    shirt: '#7a7488', blurb: 'Bookkeeper' },
-  { name: 'oscar',    displayName: 'Omar',     shirt: '#7a4b5c', blurb: 'Research analyst' },
-  { name: 'stanley',  displayName: 'Sam',      shirt: '#8a5a48', blurb: 'Operations' },
-  { name: 'phyllis',  displayName: 'Paige',    shirt: '#9a7a9e', blurb: 'Social media' },
-  { name: 'andy',     displayName: 'Arlo',     shirt: '#6a8a62', blurb: 'Growth marketer' },
-  { name: 'kelly',    displayName: 'Kira',     shirt: '#c47a96', blurb: 'Customer support' },
-  { name: 'ryan',     displayName: 'Remy',     shirt: '#3a3632', blurb: 'Orchestrator' },
-  { name: 'toby',     displayName: 'Tess',     shirt: '#8a7c56', blurb: 'HR and recruiting' },
-  { name: 'creed',    displayName: 'Cole',     shirt: '#6a6e4e', blurb: 'Security engineer' },
-  { name: 'meredith', displayName: 'Mira',     shirt: '#a85a50', blurb: 'Community manager' },
-];
-
-export const CAST_BY_NAME: Record<OfficeCharacterName, CastMember> =
-  Object.fromEntries(OFFICE_CAST.map((c) => [c.name, c])) as Record<OfficeCharacterName, CastMember>;
-
-export const DEFAULT_CHARACTER: OfficeCharacterName = 'jim';
-
-export function hexToNumber(hex: string): number {
-  return parseInt(hex.replace('#', ''), 16);
-}
+// Re-exported so scene code keeps a single import site for roster + frames.
+export { OFFICE_CAST, CAST_BY_NAME, DEFAULT_CHARACTER, castMemberFor, hexToNumber };
+export type { OfficeCharacterName, CastMember };
 
 // ─── scene frames ────────────────────────────────────────────────────────────
-const frameCache = new Map<OfficeCharacterName, Texture[][]>();
+// Keyed by name AND recipe content: editing a custom avatar changes its key,
+// so the next getCastFrames for that name builds fresh textures instead of
+// serving the ones drawn before the edit.
+const frameCache = new Map<string, Texture[][]>();
 
 function bufToTexture(buf: Uint8ClampedArray): Texture {
   const canvas = document.createElement('canvas');
@@ -73,7 +54,11 @@ function bufToTexture(buf: Uint8ClampedArray): Texture {
  * three walk frames are stand / step-left / step-right.
  */
 export async function getCastFrames(name: OfficeCharacterName): Promise<Texture[][]> {
-  const cached = frameCache.get(name);
+  // The costume is part of the key: turning the season off or on hands out
+  // fresh textures instead of the ones drawn for the other look.
+  const recipe = resolveRecipe(name);
+  const key = `${name}|${recipeKey(recipe)}|${costumeOf(recipe) ?? ''}`;
+  const cached = frameCache.get(key);
   if (cached) return cached;
   const { front, back } = sceneFrameBufs(name);
   const toRow = (bufs: Uint8ClampedArray[]): Texture[] => {
@@ -82,12 +67,13 @@ export async function getCastFrames(name: OfficeCharacterName): Promise<Texture[
   };
   const frontRow = toRow(front);
   const frames: Texture[][] = [frontRow, toRow(back), frontRow]; // down, up, right
-  frameCache.set(name, frames);
+  frameCache.set(key, frames);
   return frames;
 }
 
 /**
- * Paint a character's static portrait for cards / the picker.
+ * Paint a character's static portrait for cards / the picker (delegates to the
+ * custom procedural composer in portraitArt.ts).
  */
 export async function paintCastPortrait(
   ctx: CanvasRenderingContext2D,

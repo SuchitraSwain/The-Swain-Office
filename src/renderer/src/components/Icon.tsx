@@ -7,7 +7,7 @@ export type IconName =
   | 'gear' | 'plus' | 'x' | 'check' | 'arrow-right' | 'pause' | 'play'
   | 'bell' | 'folder' | 'terminal' | 'code' | 'web' | 'mcp' | 'sparkle'
   | 'expand' | 'minimize' | 'clock' | 'mic' | 'ledger' | 'info' | 'sidebar'
-  | 'image' | 'edit' | 'git' | 'sun' | 'moon' | 'chat';
+  | 'image' | 'edit' | 'git';
 
 interface IconDef {
   ink: string;     // primary color path d
@@ -145,21 +145,6 @@ const paths: Record<IconName, IconDef> = {
   sidebar: {
     accentColor: 'var(--cth-ink-300)',
     ink:   'M1 3h14v10H1z M2 4h12v8H2z M2 4h4v8H2z'
-  },
-  // Lamp-sun: a disc with eight block rays. Used on the theme toggle (dark → light).
-  sun: {
-    accentColor: 'var(--cth-lemon)',
-    ink:   'M7 1h2v2H7zM12 2h2v2h-2zM13 7h2v2h-2zM12 12h2v2h-2zM7 13h2v2H7zM2 12h2v2H2zM1 7h2v2H1zM2 2h2v2H2zM6 5h4v1h1v4H10v1H6V10H5V6h1z'
-  },
-  // Crescent via evenodd: full disc minus a shifted disc.
-  moon: {
-    accentColor: 'var(--cth-sky)',
-    ink:   'M5 1h6v1h2v2h1v2h1v4h-1v2h-1v2h-2v1H5v-1H3v-2H2V8H1V6h1V4h1V2h2z M8 3h3v1h1v1h1v6h-1v1h-1v1H8V3z'
-  },
-  // Speech bubble. Settings Discord button; same hairline family as the rest.
-  chat: {
-    accentColor: 'var(--cth-sky)',
-    ink:   'M2 2h12v8H8l-3 3v-3H2z M3 3v6h3v2l2-2h5V3z'
   }
 };
 

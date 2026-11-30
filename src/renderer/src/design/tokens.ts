@@ -52,57 +52,13 @@ export const colors = {
   }
 } as const;
 
-/** Soft dusk dark — Pixi / JS consumers that cannot read CSS tokens. */
-export const colorsDark = {
-  cream: {
-    50: 0x221f1b,
-    100: 0x2a2723,
-    200: 0x35312c,
-    300: 0x454038
-  },
-  paper: {
-    100: 0x2e2b26,
-    200: 0x38342e
-  },
-  ink: {
-    900: 0xd2cbc0,
-    700: 0xb3aca0,
-    500: 0x8f887c,
-    300: 0x6e6860,
-    100: 0x4a453e
-  },
-  accent: {
-    coral: 0xd9928a,
-    coralLight: 0x3f322f,
-    mint: 0x7bb396,
-    mintLight: 0x2a3830,
-    sky: 0x75a8b6,
-    skyLight: 0x2a363a,
-    lemon: 0xc9a85a,
-    lemonLight: 0x3d3728,
-    lilac: 0xa898d0,
-    lilacLight: 0x332f3e,
-    peach: 0xd4a07c,
-    peachLight: 0x3c332c
-  },
-  world: {
-    grassLight: 0x3a4a28,
-    grassDark: 0x2a361c,
-    woodLight: 0x6b4e2e,
-    woodDark: 0x4a341c,
-    path: 0x3a3228,
-    wall: 0x2a2016
-  }
-} as const;
-
 export const space = {
   0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 24, 6: 32, 7: 48, 8: 64
 } as const;
 
 export const type = {
-  display: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Geeza Pro", "Noto Naskh Arabic", "Segoe UI Historic", sans-serif',
+  display: '"Press Start 2P", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Geeza Pro", "Noto Naskh Arabic", "Segoe UI Historic", monospace',
   ui: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Geeza Pro", "Noto Naskh Arabic", "Segoe UI Historic", sans-serif',
-  brand: '"Press Start 2P", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Geeza Pro", "Noto Naskh Arabic", "Segoe UI Historic", monospace',
   mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, "PingFang SC", "Microsoft YaHei", "Noto Sans Mono CJK SC", "Noto Sans CJK SC", "Geeza Pro", "Noto Naskh Arabic", "Segoe UI Historic", monospace'
 } as const;
 

@@ -6,6 +6,7 @@ const { dirname, join } = require('node:path');
 const ROOT = join(__dirname, '..');
 const MAIN_ASSETS = [
   ['src/main/slack-trigger.cjs', 'out/main/slack-trigger.cjs'],
+  ['src/main/slack-poll.cjs', 'out/main/slack-poll.cjs'],
   // Knowledge Graph core (pure-JS, no native deps) — required by knowledge.ts.
   ['src/main/kg-core.cjs', 'out/main/kg-core.cjs'],
 ];

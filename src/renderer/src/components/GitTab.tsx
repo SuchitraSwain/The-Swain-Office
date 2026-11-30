@@ -172,7 +172,7 @@ export function GitTab({ cwd }: GitTabProps) {
                   padding: '0 6px', fontSize: 12,
                   background: b === branch ? 'var(--cth-lemon)' : 'var(--cth-cream-100)',
                   boxShadow: 'inset 0 0 0 1px var(--cth-ink-100)',
-                  color: b === branch ? 'var(--cth-on-accent)' : 'var(--cth-ink-900)'
+                  color: 'var(--cth-ink-900)'
                 }}>{b}</span>
               ))}
               {branches.remote.map(b => (
@@ -206,7 +206,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <div style={{ marginBottom: 4 }}>
       <div style={{
-        fontFamily: 'var(--cth-font-display)', fontSize: 11, fontWeight: 600, lineHeight: '16px',
+        fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px',
+        textTransform: 'uppercase',
         color: 'var(--cth-ink-700)',
         padding: '8px 10px 4px',
         background: 'var(--cth-cream-50)',
@@ -226,7 +227,8 @@ function StatusGroup({ label, entries }: {
   return (
     <div style={{ padding: '4px 0' }}>
       <div style={{
-        padding: '0 12px', fontSize: 11, fontWeight: 600, color: 'var(--cth-ink-500)'
+        padding: '0 12px', fontSize: 11, color: 'var(--cth-ink-500)',
+        textTransform: 'uppercase', letterSpacing: 0
       }}>{label}</div>
       {entries.map(e => (
         <div key={`${label}-${e.path}-${e.code}`} style={{

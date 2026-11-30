@@ -71,6 +71,6 @@ export function hasOssQuickPicks(provider: AgentProvider): boolean {
 
 /** Canonical blog URLs the local-setup UI hyperlinks to (ondev-c part-3). */
 export const OSS_BLOG_LINKS = {
-  openModels: 'https://the-swain-office.vercel.app/blog/run-munder-difflin-on-open-models/',
-  macMini: 'https://the-swain-office.vercel.app/blog/run-munder-difflin-on-a-mac-mini/'
+  openModels: 'https://github.com/SuchitraSwain/The-Swain-Office/blog/run-munder-difflin-on-open-models/',
+  macMini: 'https://github.com/SuchitraSwain/The-Swain-Office/blog/run-munder-difflin-on-a-mac-mini/'
 } as const;

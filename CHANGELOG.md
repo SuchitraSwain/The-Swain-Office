@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-11-30
+
+**The engine of 0.5.10, under The Swain Office brand.** Synced from open-source munder-difflin 0.6.0: sleep/wake, temps, integrations broker and live secrets (`md-secret`), worktrees, HTTP hooks, two floors, crash recovery, top-bar limits, CLI login, notice-only updates. Free Flow and the office theme picker are not carried forward. Free-first; no commercial Sign-in/Pro.
+
 ### Added
 
 - **A missing engine shows a card on its terminal.** If `claude`, `codex`, or another engine is not installed, the terminal already runs that engine's installer. The card says what is happening, including a sign-in the installer may ask for, and it stays up when the install has to be finished by hand.

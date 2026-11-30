@@ -108,7 +108,7 @@ export function ThreadsPanel({ agentId }: ThreadsPanelProps) {
             >
               <span style={{ width: 12, flexShrink: 0 }}>{open ? '▾' : '▸'}</span>
               <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {thread.subject}
+                {thread.subject.toUpperCase()}
               </span>
               <span style={{ fontSize: 12, color: 'var(--cth-ink-500)' }}>{thread.messages.length}</span>
             </button>

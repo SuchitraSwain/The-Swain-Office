@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <title>The Swain Office</title>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.openai.com https://*.openai.com wss://api.openai.com wss://*.openai.com; media-src 'self' blob: mediastream:;" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.openai.com https://*.openai.com wss://api.openai.com wss://*.openai.com; media-src 'self' blob: mediastream:;" />
     <!-- v0.3.4 type revamp: Press Start 2P stays as the BRAND display face
          (small caps labels only); body/UI moves to Inter and code/terminal to
          JetBrains Mono. The pixel body fonts (Pixelify/VT323) read as toy-like
@@ -15,7 +15,7 @@
       #cth-splash {
         position: fixed; inset: 0; display: flex; flex-direction: column;
         align-items: center; justify-content: center; gap: 14px;
-        background: #2A2723; color: #D2CBC0;
+        background: #FFF8E7; color: #1A1320;
         font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
       }
       #cth-splash .mk {
@@ -24,15 +24,15 @@
         font-family: "Press Start 2P", monospace; font-size: 16px; letter-spacing: -2px;
         box-shadow: 4px 4px 0 rgba(26,19,32,0.25);
       }
-      #cth-splash .title { font-family: "Press Start 2P", monospace; font-size: 13px; } /* brand mark */
-      #cth-splash .hint { font-size: 15px; color: #8F887C; }
+      #cth-splash .title { font-family: "Press Start 2P", monospace; font-size: 13px; }
+      #cth-splash .hint { font-size: 15px; color: #6B5878; }
     </style>
   </head>
   <body>
     <div id="root">
       <div id="cth-splash">
         <div class="mk">MD</div>
-        <div class="title">THE SWAIN OFFICE</div>
+        <div class="title">MUNDER DIFFLIN</div>
         <div class="hint">booting the hive…</div>
       </div>
     </div>

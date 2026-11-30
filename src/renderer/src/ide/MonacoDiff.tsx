@@ -1,6 +1,5 @@
 import { DiffEditor } from '@monaco-editor/react';
-import { useAppTheme } from '@/design/theme';
-import { setupMonaco, monacoThemeFor, languageForPath } from './monaco';
+import { setupMonaco, useMonacoTheme, languageForPath } from './monaco';
 
 setupMonaco();
 
@@ -16,13 +15,15 @@ export interface MonacoDiffProps {
 /** Read-only side-by-side diff (working tree vs HEAD) backed by Monaco's
  *  built-in DiffEditor — the same dependency as the editor, no extra view layer. */
 export function MonacoDiff({ path, original, modified }: MonacoDiffProps) {
-  const appThemeNow = useAppTheme();
+  const monacoTheme = useMonacoTheme();
   return (
     <DiffEditor
-      theme={monacoThemeFor(appThemeNow)}
+      theme={monacoTheme}
       language={languageForPath(path)}
       original={original}
       modified={modified}
+      // Left to right in every language, as the editor (MonacoEditor.tsx).
+      wrapperProps={{ dir: 'ltr' }}
       loading={<div style={{ padding: 12, color: 'var(--cth-ink-500)', fontFamily: 'var(--cth-font-ui)' }}>loading diff…</div>}
       options={{
         readOnly: true,

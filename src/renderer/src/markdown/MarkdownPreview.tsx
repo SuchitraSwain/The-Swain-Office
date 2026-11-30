@@ -18,7 +18,6 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useWorkspaceImage } from '@/hooks/useWorkspaceImage';
 import { isExternal, isRelativeMd, resolveLocalImageRel, resolveRel } from './mdLinks';
-import { Icon } from '@/components/Icon';
 import { remarkSoftBreaks } from './remarkSoftBreaks';
 import { rehypeAutoDir } from './rehypeAutoDir';
 import { useRtl } from '@/i18n/useDirection';
@@ -120,8 +119,7 @@ export const MarkdownPreview = memo(function MarkdownPreview({
 function ImageChip({ alt, src, note }: { alt?: string; src?: string; note?: string }) {
   return (
     <span className="cth-md-img" title={src}>
-      <Icon name="image" style={{ width: 12, height: 12, verticalAlign: 'middle', marginRight: 4 }} />
-      {alt || 'image'}{note ? ` — ${note}` : ''}
+      🖼 {alt || 'image'}{note ? ` — ${note}` : ''}
     </span>
   );
 }

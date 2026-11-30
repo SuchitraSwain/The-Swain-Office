@@ -35,10 +35,10 @@ const wrap: React.CSSProperties = {
 };
 const labelStyle: React.CSSProperties = {
   fontFamily: 'var(--cth-font-display)',
-  fontSize: 11,
-  fontWeight: 600,
-  lineHeight: '16px',
-  color: 'var(--cth-ink-500)'
+  fontSize: 8,
+  lineHeight: '12px',
+  color: 'var(--cth-ink-500)',
+  textTransform: 'uppercase'
 };
 const capInputStyle: React.CSSProperties = {
   width: 92,

@@ -1,8 +1,10 @@
 /**
- * In-app notice when an agent started degraded: hooks cannot run on this machine,
- * or its proxy bridge never bound. Main pushes `hive:degraded` once per launch per
- * problem; the native toast stays gated on notifications, so without this the person
- * never hears of it. Each notice names a fix — it waits to be dismissed.
+ * Classic's notice for an agent that started degraded (plan F, gate of #190 W2):
+ * its hooks cannot run on this machine, or its proxy bridge never bound. Main
+ * pushes `hive:degraded` once per launch per problem; the native toast it also
+ * raises is off with default settings, so without this the person never hears
+ * of it. Each notice names a fix the person has to make, so it waits to be
+ * dismissed.
  */
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,6 +22,7 @@ export function DegradedToast(): JSX.Element | null {
   const { t } = useTranslation();
 
   useEffect(() => {
+    // What waited for the floor shows on mount, once; later ones as they come (degradedFeed.ts).
     return followDegraded((evt) => {
       const key = `${evt.agentId}:${evt.reason}:${evt.message}`;
       setNotices((prev) => (prev.some((n) => n.key === key) ? prev : [...prev, { key, name: evt.name, message: degradedText(t, evt.reason, evt.message) }].slice(-MAX_VISIBLE)));
@@ -30,19 +33,7 @@ export function DegradedToast(): JSX.Element | null {
   const dismiss = (key: string): void => setNotices((prev) => prev.filter((n) => n.key !== key));
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        right: 16,
-        bottom: 16,
-        zIndex: 9998,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 8,
-        maxWidth: 360,
-        pointerEvents: 'none'
-      }}
-    >
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 360, pointerEvents: 'none' }}>
       {notices.map((n) => (
         <div
           key={n.key}

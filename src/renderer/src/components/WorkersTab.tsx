@@ -1,8 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PixelButton } from './PixelButton';
-import { TempSpawnBox } from './TempSpawnBox';
-import { selectedAgent, useStore } from '@/store/store';
+import { useStore } from '@/store/store';
 
 /**
  * WORKERS — live god-triggered ephemeral Slack workers (the Phase-1 spawn loop):
@@ -45,8 +44,8 @@ const metaRow: React.CSSProperties = {
   fontSize: 11, color: 'var(--cth-ink-700)'
 };
 const sectionHead: React.CSSProperties = {
-  fontFamily: 'var(--cth-font-ui)', fontSize: 12, fontWeight: 700,
-  color: 'var(--cth-ink-900)', margin: '2px 0'
+  fontFamily: 'var(--cth-font-ui)', fontSize: 12, fontWeight: 700, textTransform: 'uppercase',
+  letterSpacing: 0.5, color: 'var(--cth-ink-900)', margin: '2px 0'
 };
 
 function StatusBadge({ w }: { w: WorkerSnapshot }) {
@@ -68,7 +67,6 @@ function StatusBadge({ w }: { w: WorkerSnapshot }) {
 export function WorkersTab() {
   const { t } = useTranslation();
   const godName = useStore((s) => s.agents.find((a) => a.isGod)?.name) ?? 'the orchestrator';
-  const agent = useStore(selectedAgent) ?? null;
   const [data, setData] = useState<WorkersData | null>(null);
   const [stopping, setStopping] = useState<Record<string, boolean>>({});
 
@@ -95,10 +93,6 @@ export function WorkersTab() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14, padding: '12px 14px 16px', overflow: 'auto' }}>
-      <div style={card}>
-        <span style={sectionHead}>{t('workersTab.startTempTitle')}</span>
-        <TempSpawnBox agent={agent} prominent />
-      </div>
       <div>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
           <span style={sectionHead}>{t('workersTab.liveWorkers')}</span>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { hiveFolderName } from '@shared/hivePaths';
 import { PixelPanel } from './PixelPanel';
 import { PixelButton } from './PixelButton';
 import { Icon } from './Icon';
@@ -15,9 +16,9 @@ export interface HivePickerProps {
 // hive they just chose. App.tsx reads + clears it on mount.
 const SKIP_KEY = 'cth.skipHivePickerOnce';
 
-function folderName(path: string): string {
-  return path.split('/').filter(Boolean).pop() ?? path;
-}
+// 0.5.3, bug 12: both separators, or a Windows row shows its whole path as
+// its name. The rule is shared with the other picker (@shared/hivePaths).
+const folderName = hiveFolderName;
 
 /**
  * HivePicker — the launch-time workspace selector. A "hive" is a harness home
@@ -66,13 +67,15 @@ export function HivePicker({ config, onOpenCurrent }: HivePickerProps) {
   return (
     <div style={{
       position: 'fixed', inset: 0,
-      background: 'var(--cth-cream-100)',
+      background: 'var(--cth-cream-200)',
+      backgroundImage:
+        `repeating-linear-gradient(45deg, rgba(232, 217, 160, 0.4) 0 1px, transparent 1px 8px)`,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       zIndex: 200,
       padding: 32
     }}>
       <div style={{ width: 560, maxWidth: '94vw' }}>
-        <PixelPanel variant="dialog" title="Select a harness config" noPadding>
+        <PixelPanel variant="dialog" title="SELECT A HARNESS CONFIG" noPadding>
           <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <p style={{ margin: 0, fontSize: 12, lineHeight: '19px', color: 'var(--cth-ink-700)' }}>
               A <strong>harness config</strong> is the folder where the app keeps everything for one
@@ -84,8 +87,8 @@ export function HivePicker({ config, onOpenCurrent }: HivePickerProps) {
             {/* CURRENT — the last-used home, the one-click default. */}
             {current && (
               <div>
-                <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 11, fontWeight: 600, color: 'var(--cth-ink-500)', marginBottom: 4 }}>
-                  Current
+                <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 9, color: 'var(--cth-ink-500)', marginBottom: 4 }}>
+                  CURRENT
                 </div>
                 <div style={{
                   display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px',
@@ -93,7 +96,7 @@ export function HivePicker({ config, onOpenCurrent }: HivePickerProps) {
                 }}>
                   <Icon name="folder" />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 13, fontWeight: 600, lineHeight: '18px' }}>
+                    <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 11, lineHeight: '15px' }}>
                       {folderName(current)}
                     </div>
                     <div style={{
@@ -111,8 +114,8 @@ export function HivePicker({ config, onOpenCurrent }: HivePickerProps) {
             {/* RECENTS — other homes this install has opened before. */}
             {recents.length > 0 && (
               <div>
-                <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 11, fontWeight: 600, color: 'var(--cth-ink-500)', marginBottom: 4 }}>
-                  Recent
+                <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 9, color: 'var(--cth-ink-500)', marginBottom: 4 }}>
+                  RECENT
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 220, overflowY: 'auto' }}>
                   {recents.map((h) => (

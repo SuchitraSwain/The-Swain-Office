@@ -65,8 +65,6 @@ export function PixelPanel({
             color: 'var(--cth-ink-900)',
             fontFamily: 'var(--cth-font-display)',
             fontSize: 'var(--cth-text-display-md)',
-            fontWeight: 600,
-            letterSpacing: '0.01em',
             lineHeight: 'var(--cth-lh-display-md)',
             boxShadow: 'inset 0 -1px 0 var(--cth-ink-900)'
           }}

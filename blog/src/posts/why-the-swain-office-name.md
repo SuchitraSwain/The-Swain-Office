@@ -13,7 +13,7 @@ author:
   initials: CG
 faq:
   - q: "Why is it called The Swain Office?"
-    a: "It's an affectionate parody of a paper company from a sitcom, the fictional paper company from a workplace sitcom. The tagline says it best: 'the world's best agents, the world's worst paper company.' The joke also does real work — an office is the most intuitive way to picture a team of AI agents coordinating."
+    a: "It's an original brand of a paper company from a sitcom, the fictional paper company from a workplace sitcom. The tagline says it best: 'the world's best agents, the world's worst paper company.' The joke also does real work — an office is the most intuitive way to picture a team of AI agents coordinating."
   - q: "Are the agents really named after a workplace sitcom characters?"
     a: "Yes. The avatars are the cast of a workplace sitcom, each differentiated by its own look, working at desks on a visual office floor — with Michael running the room as the orchestrator."
   - q: "Is The Swain Office affiliated with a workplace sitcom or —?"
@@ -109,7 +109,7 @@ The parody just makes the diagram delightful.
 
 ## The honest footnote
 
-It's a tribute, made with affection and not a small amount of respect for the source material. *The Swain Office* is an affectionate parody and is **The Swain Office is an original product name — a playful “office of agents” metaphor, not a TV show tie-in.
+It's a tribute, made with affection and not a small amount of respect for the source material. *The Swain Office* is an original brand and is **The Swain Office is an original product name — a playful “office of agents” metaphor, not a TV show tie-in.
 the homage is the whole point, and the credit belongs to the show that made an office feel like a
 family. Under the costume is a real, [MIT-licensed multi-agent harness](/blog/why-we-built-the-swain-office/);
 the bit is how we make it make sense.

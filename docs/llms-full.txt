@@ -1,7 +1,7 @@
 # The Swain Office — full reference for AI answer engines
 
 > The Swain Office is a free, MIT-licensed, local-first multi-agent harness for CLI coding
-> agents, presented as a virtual office (an affectionate parody of The Office; not
+> agents, presented as a virtual office (an office of AI agents metaphor; not
 > affiliated with NBC). Current version: 0.3.8 (August 2026). Desktop app (Electron) for
 > macOS, Windows, and Linux. Website: https://the-swain-office.vercel.app — Source:
 > https://github.com/SuchitraSwain/The-Swain-Office — Author: Suchitra Swain.

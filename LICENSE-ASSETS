@@ -7,7 +7,7 @@ LimeZu, licensed separately under the LimeZu Complete Version license, which
 permits editing and use in commercial and non-commercial projects and REQUIRES
 credit to LimeZu (https://limezu.itch.io/).
 
-The Office cast sprites are not LimeZu art -- they are drawn procedurally in
+Agent portrait sprites are not LimeZu art -- they are drawn procedurally in
 src/renderer/src/scene/office/portraitArt.ts and are covered by the MIT License
 like the rest of the source.
 

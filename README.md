@@ -132,4 +132,4 @@ Official builds can send a small set of anonymous events (app opened, agent spaw
 
 ## License
 
-Source is **MIT** ([`LICENSE`](./LICENSE)). Bundled office tilesets are LimeZu *Modern Interiors* — credit required ([`LICENSE-ASSETS`](./LICENSE-ASSETS)). The cast is drawn by the app. *The Swain Office* is a parody and is not affiliated with NBC's *The Office*.
+Source is **MIT** ([`LICENSE`](./LICENSE)). Bundled office tilesets are LimeZu *Modern Interiors* — credit required ([`LICENSE-ASSETS`](./LICENSE-ASSETS)). The cast is drawn by the app. *The Swain Office* is an original product. Third-party names and logos belong to their owners.
